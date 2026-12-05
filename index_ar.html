@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
-     <link rel="icon" href="/favicon.ico" type="image/x-icon">
+     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>كمال القزاح – الأصول الجينية لسكان مساكن</title>
 
@@ -15,60 +15,164 @@
     <meta name="author" content="كامل القزاح" />
     <meta name="robots" content="index, follow" />
     <meta name="language" content="Arabic" />
-    <link rel="canonical" href="https://kamelgazzah.github.io/dna/index.html" />
+    <link rel="canonical" href="https://kamelgazzah.github.io/dna/index_ar.html" />
 
     <!-- Open Graph Tags -->
     <meta property="og:title" content="الأصول الجينية لسكان مساكن – كمال القزاح" />
     <meta property="og:description"
         content="استكشاف أصول الحمض النووي لعائلات مساكن من خلال تحليل Y-DNA وmtDNA والحمض النووي الجسمي، بما في ذلك الروابط مع الصين." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://kamelgazzah.github.io/dna/index.html" />
-    <meta property="og:image" content="https://kamelgazzah.github.io/dna/images/cover.jpg" />
+    <meta property="og:url" content="https://kamelgazzah.github.io/dna/index_ar.html" />
+    <meta property="og:image" content="https://kamelgazzah.github.io/dna/cover.jpg" />
 
-    <link rel="stylesheet" href="styles.css?id=718" />
+    <link rel="stylesheet" href="styles.css?v=2.0" />
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-M5R0HK2H98"></script>
     <script src="js/analytics.js"></script>
-    <script src="js/scripts.js"></script>
+    <script src="js/track.js" defer></script>
+    <script src="js/scripts.js?v=2.0"></script>
+    <link rel="alternate" hreflang="en" href="https://kamelgazzah.github.io/dna/index.html" />
+    <link rel="alternate" hreflang="fr" href="https://kamelgazzah.github.io/dna/index_fr.html" />
+    <link rel="alternate" hreflang="ar" href="https://kamelgazzah.github.io/dna/index_ar.html" />
+    <link rel="alternate" hreflang="zh" href="https://kamelgazzah.github.io/dna/index_cn.html" />
+    <link rel="alternate" hreflang="tr" href="https://kamelgazzah.github.io/dna/index_tur.html" />
+    <link rel="alternate" hreflang="x-default" href="https://kamelgazzah.github.io/dna/index.html" />
 </head>
 
-<body>
+<body class="home-page">
+    <a class="skip-link" href="#content">Skip to content</a>
     <div id="header"></div>
-
-    
 
     <nav>
         <ul>
-             <li><a href="intro_ar.html">بحث لا ينتهي...</a></li>
-              <li><a href="ijbic_paper_msaken.html">Msaken DNA Paper</a></li>
+            <li><a href="intro_ar.html">بحث لا ينتهي...</a></li>
+            <li><a href="ijbic_paper_msaken_ar.html">المقال العلمي عن مساكن</a></li>
             <li><a href="search_ar.html">البحث عن أصولي</a></li>
-            <li><a href="j_l192.html">مصادر J-L192</a></li>
-            <li><a href="jl192_map.html">خريطة J-L192</a></li>
+            <li><a href="j_l192_ar.html">مصادر J-L192</a></li>
+            <li><a href="jl192_map_ar.html">خريطة J-L192</a></li>
             <li><a href="salar_ar.html">صلة مساكن - الصين</a></li>
         </ul>
     </nav>
 
-    <main>
-        <section>
-             <div><img src="img/door.png" alt="Illustration" class="right-image"></div>
-            <h2>حول هذا المشروع</h2>
-            <p>
-                يعرض هذا الموقع الشخصي نتائج بحثي حول الأصول الجينية لسكان
-                <strong>مساكن، تونس</strong>، من خلال دراسة <strong>الحمض النووي Y-DNA</strong> (وخاصة الهابلوغروبات
-                J-L192 وR1a1 الموجودة لدى عائلة كرامصة)، والهابلوغروبات الخاصة بـ<strong>mtDNA</strong> والموجودة في السلالات
-                الأمومية المحلية، إضافة إلى <strong>تحليل الحمض النووي الجسمي</strong> بالمقارنة مع شعوب مجاورة.
-            </p>
-            <p>
-                كما أدرس التوقيعات الجينية لكل <strong>لقب عائلي في مساكن</strong>.
-            </p>
+    <main class="home" id="content">
+        <section class="hero">
+            <canvas class="hero-helix" id="helix" aria-hidden="true"></canvas>
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <p class="eyebrow"><span class="dot"></span>علم الأنساب الجيني · مساكن، تونس</p>
+                    <h1>الأصول الجينية لسكان <span class="accent">مساكن</span></h1>
+                    <p class="lead">رحلة بحث شخصية في الحمض النووي — من مقال قرأته في الصين إلى جدّ أبوي مشترك عبر القارات.</p>
+                    <div class="hero-cta">
+                        <a class="btn btn-primary" href="search_ar.html">اقرأ القصة <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3l6.7 6.7-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg></a>
+                        <a class="btn btn-ghost" href="ijbic_paper_msaken_ar.html">المقال العلمي</a>
+                        <button class="btn btn-ghost btn-about" type="button" data-open-about>حول المشروع</button>
+                    </div>
+                    <dl class="hero-stats">
+                        <div><dt>~6000 <small>سنة</small></dt><dd>عمر J-L192</dd></div>
+                        <div><dt>L271</dt><dd>طفرة خاصة بمساكن</dd></div>
+                        <div><dt>+3000 <small>سنة</small></dt><dd>جدّ مشترك مع السالار</dd></div>
+                        <div><dt>5</dt><dd>لغات</dd></div>
+                    </dl>
+                </div>
+                <nav class="tiles" aria-label="استكشف البحث">
+                    <a class="tile" href="intro_ar.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></span>
+                        <h3>بحث لا ينتهي</h3>
+                        <p>لماذا نبحث: الفضول والعلم ومعنى الأصول.</p>
+                    </a>
+                    <a class="tile" href="ijbic_paper_msaken_ar.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+                        <h3>المقال العلمي عن مساكن</h3>
+                        <p>جدّ أبوي مشترك تؤكده تحاليل الكروموسوم Y (IJBIC، 2024).</p>
+                    </a>
+                    <a class="tile" href="search_ar.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+                        <h3>البحث عن أصولي</h3>
+                        <p>من مقال في ناشيونال جيوغرافيك في الصين إلى اكتشاف L192 وL271.</p>
+                    </a>
+                    <a class="tile" href="j_l192_ar.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg></span>
+                        <h3>مصادر J-L192</h3>
+                        <p>أشجار ومشاريع ودراسات ومجموعات حول الهابلوغروب J-L192.</p>
+                    </a>
+                    <a class="tile" href="jl192_map_ar.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span>
+                        <h3>خريطة J-L192</h3>
+                        <p>أماكن العثور على عينات J-L192 من تونس إلى آسيا الوسطى.</p>
+                    </a>
+                    <a class="tile" href="salar_ar.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></span>
+                        <h3>صلة مساكن - الصين</h3>
+                        <p>رجل من السالار في تشينغهاي يشترك في أكثر من 20 طفرة مع مساكن.</p>
+                    </a>
+                </nav>
+            </div>
         </section>
-
-       
     </main>
 
-    <footer>
-        <p>&copy; 2026 كمال القزاح – جميع الحقوق محفوظة.</p>
+    <dialog class="about-dialog" id="aboutDialog" aria-labelledby="aboutTitle">
+        <button class="dialog-close" type="button" data-close-about aria-label="إغلاق">&times;</button>
+        <div class="dialog-inner">
+            <div class="dialog-head">
+                <img src="img/door.png" alt="Msaken — door illustration" loading="lazy">
+                <div>
+                    <h2 id="aboutTitle">حول هذا المشروع</h2>
+                    <p>يعرض هذا الموقع الشخصي نتائج بحثي حول الأصول الجينية لسكان <strong>مساكن، تونس</strong>، من خلال دراسة <strong>الحمض النووي Y-DNA</strong> (وخاصة الهابلوغروبات J-L192 وR1a1 الموجودة لدى عائلة كرامصة)، والهابلوغروبات الخاصة بـ<strong>mtDNA</strong> والموجودة في السلالات الأمومية المحلية، إضافة إلى <strong>تحليل الحمض النووي الجسمي</strong> بالمقارنة مع شعوب مجاورة.</p>
+                    <p>كما أدرس التوقيعات الجينية لكل <strong>لقب عائلي في مساكن</strong>.</p>
+                    <ul class="chips">
+                        <li>Y-DNA</li><li>J-L192</li><li>J-L271</li><li>R1a1</li><li>mtDNA</li><li>Autosomal DNA</li>
+                    </ul>
+                </div>
+            </div>
+            <h3 class="tl-title">رحلة عبر الزمن</h3>
+            <ol class="timeline">
+            <li>
+                <span class="when">2008</span>
+                <h4>مجلة في الصين</h4>
+                <p>مقال في ناشيونال جيوغرافيك عن الكروموسوم Y يطلق البحث. النتيجة الأولى: الهابلوغروب J2.</p>
+            </li>
+            <li>
+                <span class="when">مساكن</span>
+                <h4>اختبار الأصدقاء في الوطن</h4>
+                <p>اختُبر نحو عشرة رجال من مساكن — جميعهم ينتمون إلى الهابلوغروب J2.</p>
+            </li>
+            <li>
+                <span class="when">WTY</span>
+                <h4>طفرتان جديدتان</h4>
+                <p>كشف اختبار «Walk Through the Y» من Family Tree DNA عن L192 وL271، والأخيرة خاصة بمساكن.</p>
+            </li>
+            <li>
+                <span class="when">حمض نووي قديم</span>
+                <h4>صدى من العصر البرونزي</h4>
+                <p>رجل من العصر البرونزي في جنوب أوزبكستان ينتمي إلى J-L192.</p>
+            </li>
+            <li>
+                <span class="when">2023</span>
+                <h4>الصلة مع السالار</h4>
+                <p>دراسة جينومية لجامعة فودان تحدد عينة من السالار تشترك في أكثر من 20 طفرة مع مساكن.</p>
+            </li>
+            <li>
+                <span class="when">2024</span>
+                <h4>مقال علمي محكّم</h4>
+                <p>نُشر في مجلة IJBIC: جدّ أبوي مشترك تؤكده تحاليل Y-DNA.</p>
+            </li>
+            </ol>
+            <div class="cta-band">
+                <div>
+                    <h3>هل أنت من مساكن؟</h3>
+                    <p>انضم إلى المجموعة وشارك نتائجك وساهم في إكمال الخريطة الجينية لعائلات مساكن.</p>
+                </div>
+                <a class="btn btn-primary" href="https://www.facebook.com/groups/msaken.dna" target="_blank" rel="noopener">انضم إلى مجموعة الحمض النووي <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3l6.7 6.7-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg></a>
+            </div>
+        </div>
+    </dialog>
+
+    <footer class="home-footer">
+        <div class="container">
+            <p>&copy; <span id="year">2026</span> Kamel El Gazzah — جميع الحقوق محفوظة.</p>
+            <p><button class="link-btn" type="button" data-open-about>حول المشروع</button> · Msaken, Tunisia</p>
+        </div>
     </footer>
 
     <script>

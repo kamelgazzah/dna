@@ -1,40 +1,98 @@
-<html>
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
 
 <head>
-  <meta charset="UTF-8" />
-  <link rel="icon" href="/favicon.ico" type="image/x-icon">
-  <script src="js/scripts.js"></script>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Msaken, Tunisia: A Common Paternal Ancestor Confirmed by Y Chromosome DNA Analysis</title>
-  <link rel="stylesheet" href="styles.css" />
-
-
+    <!-- Language redirect: browser language (or the visitor's saved choice) -> translated page; default English -->
+    <script>
+        (function () {
+            try {
+                var family = "ijbic_paper_msaken";
+                var map = { fr: "fr", ar: "ar", zh: "cn", tr: "tur" };
+                var target = null;
+                var pref = localStorage.getItem("langPref");
+                if (pref) {
+                    if (pref !== "en") target = pref;
+                } else {
+                    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+                    for (var i = 0; i < langs.length; i++) {
+                        var c = String(langs[i] || "").slice(0, 2).toLowerCase();
+                        if (c === "en") break;
+                        if (map[c]) { target = map[c]; break; }
+                    }
+                }
+                if (target && /^(fr|ar|cn|tur)$/.test(target)) {
+                    window.__langRedirect = true;
+                    location.replace((family === "index" ? "index_" : family + "_") + target + ".html" + location.search + location.hash);
+                }
+            } catch (e) { }
+        })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <title>Msaken, Tunisia: a common paternal ancestor confirmed by Y-chromosome DNA analysis</title>
+    <meta name="description" content="Peer-reviewed paper (IJBIC, 2024) by Kamel El Gazzah: a common paternal ancestor among Msaken families confirmed by Y-chromosome DNA analysis (J-L192 / J-L271).">
+    <meta name="keywords" content="J-L192, J-L271, Y-DNA, haplogroup, DNA genealogy, Msaken Tunisia, J2 haplogroup, FamilyTreeDNA, YFull, Kamel El Gazzah">
+    <meta name="author" content="Kamel El Gazzah">
+    <link rel="canonical" href="https://kamelgazzah.github.io/dna/ijbic_paper_msaken.html" />
+    <link rel="alternate" hreflang="en" href="https://kamelgazzah.github.io/dna/ijbic_paper_msaken.html" />
+    <link rel="alternate" hreflang="fr" href="https://kamelgazzah.github.io/dna/ijbic_paper_msaken_fr.html" />
+    <link rel="alternate" hreflang="ar" href="https://kamelgazzah.github.io/dna/ijbic_paper_msaken_ar.html" />
+    <link rel="alternate" hreflang="zh" href="https://kamelgazzah.github.io/dna/ijbic_paper_msaken_cn.html" />
+    <link rel="alternate" hreflang="tr" href="https://kamelgazzah.github.io/dna/ijbic_paper_msaken_tur.html" />
+    <link rel="alternate" hreflang="x-default" href="https://kamelgazzah.github.io/dna/ijbic_paper_msaken.html" />
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Msaken, Tunisia: a common paternal ancestor confirmed by Y-chromosome DNA analysis">
+    <meta property="og:description" content="Peer-reviewed paper (IJBIC, 2024) by Kamel El Gazzah: a common paternal ancestor among Msaken families confirmed by Y-chromosome DNA analysis (J-L192 / J-L271).">
+    <meta property="og:url" content="https://kamelgazzah.github.io/dna/ijbic_paper_msaken.html">
+    <meta property="og:image" content="https://kamelgazzah.github.io/dna/cover.jpg">
+    <meta name="theme-color" content="#0b1a2a">
+    <link rel="stylesheet" href="styles.css?v=2.0" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M5R0HK2H98"></script>
+    <script src="js/scripts.js?v=2.0"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/track.js" defer></script>
 </head>
 
 <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div id="header"></div>
+    <nav>
+        <ul>
+            <li><a href="intro_en.html">An Endless Quest...</a></li>
+            <li><a href="ijbic_paper_msaken.html">Msaken DNA Paper</a></li>
+            <li><a href="search_en.html">Searching my origins</a></li>
+            <li><a href="j_l192.html">Resources about J-L192</a></li>
+            <li><a href="jl192_map.html">J-L192 Map</a></li>
+            <li><a href="salar_en.html">Msaken–China link</a></li>
+        </ul>
+    </nav>
 
-  <div id="header"></div>
-  <nav>
-    <ul>
-      <li><a href="intro_en.html">An Endless Quest...</a></li>
-      <li><a href="ijbic_paper_msaken.html">Msaken DNA Paper</a> </li>
-      <li><a href="search_en.html">Searching my origins</a></li>
-      <li><a href="j_l192.html">Ressources about J-L192</a></li>
-      <li><a href="jl192_map.html">J-L192 Map</a></li>
-      <li><a href="salar_en.html">Msaken–China link</a></li>
-    </ul>
-  </nav>
-  <div class="main-content">
-    <div class="responsive-map">
-      <iframe src="docs\292-Article Text-2835-2-10-20240220.pdf#toolbar=1&navpanes=0&scrollbar=1" width="100%" height="900px">
-      </iframe>
-      <!--<iframe src="https://researchlakejournals.com/index.php/IJBIC/article/view/292" allowfullscreen loading="lazy"    referrerpolicy="no-referrer-when-downgrade" width="100%" height="900"></iframe>-->
-    </div>
-  </div>
+    <main class="wide" id="content">
+        <h1>Msaken, Tunisia: a common paternal ancestor confirmed by Y-chromosome DNA analysis</h1>
+        <ul class="meta-line">
+            <li>IJBIC</li>
+            <li>2024</li>
+            <li>Y-DNA · J-L192 · J-L271</li>
+        </ul>
+        <div class="actions">
+            <a class="btn btn-primary" href="docs/292-Article%20Text-2835-2-10-20240220.pdf" target="_blank" rel="noopener">Open the PDF</a>
+            <a class="btn btn-outline" href="docs/292-Article%20Text-2835-2-10-20240220.pdf" download>Download</a>
+            <a class="btn btn-outline" href="https://researchlakejournals.com/index.php/IJBIC/article/view/292" target="_blank" rel="noopener">View on the journal site</a>
+        </div>
+        <div class="embed-card embed-pdf">
+            <iframe src="docs/292-Article%20Text-2835-2-10-20240220.pdf#toolbar=1&amp;navpanes=0&amp;scrollbar=1" title="Msaken, Tunisia: a common paternal ancestor confirmed by Y-chromosome DNA analysis (PDF)" loading="lazy"></iframe>
+        </div>
+    </main>
 
-  <script>
-    menu();
-  </script>
+    <footer>
+        <p>&copy; 2026 Kamel El Gazzah — All rights reserved.</p>
+    </footer>
+    <script>
+        menu();
+    </script>
 </body>
 
 </html>

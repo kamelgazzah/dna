@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <!-- Language redirect: browser language (or the visitor's saved choice) -> translated page; default English -->
+    <script>
+        (function () {
+            try {
+                var family = "privacy";
+                var map = { fr: "fr", ar: "ar", zh: "cn", tr: "tur" };
+                var target = null;
+                var pref = localStorage.getItem("langPref");
+                if (pref) {
+                    if (pref !== "en") target = pref;
+                } else {
+                    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+                    for (var i = 0; i < langs.length; i++) {
+                        var c = String(langs[i] || "").slice(0, 2).toLowerCase();
+                        if (c === "en") break;
+                        if (map[c]) { target = map[c]; break; }
+                    }
+                }
+                if (target && /^(fr|ar|cn|tur)$/.test(target)) {
+                    window.__langRedirect = true;
+                    location.replace((family === "index" ? "index_" : family + "_") + target + ".html" + location.search + location.hash);
+                }
+            } catch (e) { }
+        })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <title>Privacy &amp; visit statistics</title>
+    <meta name="description" content="This is a personal, non-commercial website. To understand how it is used, a few technical details are recorded for every page viewed.">
+    <meta name="keywords" content="J-L192, J-L271, Y-DNA, haplogroup, DNA genealogy, Msaken Tunisia, J2 haplogroup, FamilyTreeDNA, YFull, Kamel El Gazzah">
+    <meta name="author" content="Kamel El Gazzah">
+    <link rel="canonical" href="https://kamelgazzah.github.io/dna/privacy.html" />
+    <link rel="alternate" hreflang="en" href="https://kamelgazzah.github.io/dna/privacy.html" />
+    <link rel="alternate" hreflang="fr" href="https://kamelgazzah.github.io/dna/privacy_fr.html" />
+    <link rel="alternate" hreflang="ar" href="https://kamelgazzah.github.io/dna/privacy_ar.html" />
+    <link rel="alternate" hreflang="zh" href="https://kamelgazzah.github.io/dna/privacy_cn.html" />
+    <link rel="alternate" hreflang="tr" href="https://kamelgazzah.github.io/dna/privacy_tur.html" />
+    <link rel="alternate" hreflang="x-default" href="https://kamelgazzah.github.io/dna/privacy.html" />
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Privacy &amp; visit statistics">
+    <meta property="og:description" content="This is a personal, non-commercial website. To understand how it is used, a few technical details are recorded for every page viewed.">
+    <meta property="og:url" content="https://kamelgazzah.github.io/dna/privacy.html">
+    <meta property="og:image" content="https://kamelgazzah.github.io/dna/cover.jpg">
+    <meta name="theme-color" content="#0b1a2a">
+    <link rel="stylesheet" href="styles.css?v=2.0" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M5R0HK2H98"></script>
+    <script src="js/scripts.js?v=2.0"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/track.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div id="header"></div>
+    <nav>
+        <ul>
+            <li><a href="intro_en.html">An Endless Quest...</a></li>
+            <li><a href="ijbic_paper_msaken.html">Msaken DNA Paper</a></li>
+            <li><a href="search_en.html">Searching my origins</a></li>
+            <li><a href="j_l192.html">Resources about J-L192</a></li>
+            <li><a href="jl192_map.html">J-L192 Map</a></li>
+            <li><a href="salar_en.html">Msaken–China link</a></li>
+        </ul>
+    </nav>
+
+    <article id="content">
+        <h1>Privacy & visit statistics</h1>
+        <p>This is a personal, non-commercial website. To understand how it is used, a few technical details are recorded for every page viewed.</p>
+        <h2>What is recorded</h2>
+        <ul>
+            <li>Date and time of the visit</li>
+            <li>Your IP address</li>
+            <li>The page visited, its title and language</li>
+            <li>The page you came from (referrer), if any</li>
+        </ul>
+        <h2>Why</h2>
+        <p>Only to measure the audience of the site: number of visits, pages read, approximate geographic origin. No data is sold or shared, and no advertising profile is built.</p>
+        <h2>Where the data is stored</h2>
+        <p>In a Google Sheet (Google LLC) that only the author of the site can access. To obtain the IP address, your browser queries the ipify service (api.ipify.org). The site also uses Google Analytics for audience statistics.</p>
+        <h2>How long</h2>
+        <p>12 months, after which the data is deleted automatically.</p>
+        <h2>Legal basis</h2>
+        <p>The legitimate interest of the site’s author in measuring its audience.</p>
+        <h2>Your rights</h2>
+        <p>You can ask for access to your data, its correction or deletion, or object to its collection, by writing to <a href="mailto:kamelgazzah@gmail.com">kamelgazzah@gmail.com</a>.</p>
+        <h2>Not being counted</h2>
+        <p>Open any page of the site with <code>?notrack</code> at the end of the address: your browser will no longer be counted. To undo, use <code>?track</code>.</p>
+        <p><a class="btn btn-outline" href="privacy.html?notrack">Stop counting my visits</a></p>
+        <footer>
+            <p>Data controller: Kamel El Gazzah — kamelgazzah@gmail.com</p>
+            <p>Last updated: 5 December 2026</p>
+        </footer>
+    </article>
+
+    <footer>
+        <p>&copy; 2026 Kamel El Gazzah — All rights reserved.</p>
+    </footer>
+    <script>
+        menu();
+    </script>
+</body>
+
+</html>

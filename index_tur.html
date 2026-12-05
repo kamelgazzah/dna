@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-     <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <title>Kemal Al Gazzah – Msaken, Tunus’un Genetik Kökenleri</title>
+     <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <title>Kamel El Gazzah – Msaken, Tunus’un Genetik Kökenleri</title>
 
     <!-- SEO Meta Tags -->
     <meta name="description"
@@ -15,60 +15,164 @@
     <meta name="author" content="Kamel El Gazzah" />
     <meta name="robots" content="index, follow" />
     <meta name="language" content="Turkish" />
-    <link rel="canonical" href="https://kamelgazzah.github.io/dna/index.html" />
+    <link rel="canonical" href="https://kamelgazzah.github.io/dna/index_tur.html" />
 
     <!-- Open Graph Tags -->
     <meta property="og:title" content="Msaken’in Genetik Kökenleri – Kamel El Gazzah" />
     <meta property="og:description"
         content="Y-DNA, mtDNA ve otozomal analizler ile Msaken ailelerinin DNA kökenlerini keşfedin. Çin ile bağlantılar da dahil." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://kamelgazzah.github.io/dna/index.html" />
-    <meta property="og:image" content="https://kamelgazzah.github.io/dna/images/cover.jpg" />
+    <meta property="og:url" content="https://kamelgazzah.github.io/dna/index_tur.html" />
+    <meta property="og:image" content="https://kamelgazzah.github.io/dna/cover.jpg" />
 
-    <link rel="stylesheet" href="styles.css?id=7" />
+    <link rel="stylesheet" href="styles.css?v=2.0" />
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-M5R0HK2H98"></script>
     <script src="js/analytics.js"></script>
-    <script src="js/scripts.js"></script>
+    <script src="js/track.js" defer></script>
+    <script src="js/scripts.js?v=2.0"></script>
+    <link rel="alternate" hreflang="en" href="https://kamelgazzah.github.io/dna/index.html" />
+    <link rel="alternate" hreflang="fr" href="https://kamelgazzah.github.io/dna/index_fr.html" />
+    <link rel="alternate" hreflang="ar" href="https://kamelgazzah.github.io/dna/index_ar.html" />
+    <link rel="alternate" hreflang="zh" href="https://kamelgazzah.github.io/dna/index_cn.html" />
+    <link rel="alternate" hreflang="tr" href="https://kamelgazzah.github.io/dna/index_tur.html" />
+    <link rel="alternate" hreflang="x-default" href="https://kamelgazzah.github.io/dna/index.html" />
 </head>
 
-<body>
+<body class="home-page">
+    <a class="skip-link" href="#content">Skip to content</a>
     <div id="header"></div>
 
     <nav>
         <ul>
             <li><a href="intro_tur.html">Bitmeyen Bir Arayış</a></li>
-             <li><a href="ijbic_paper_msaken.html">Msaken DNA Paper</a></li>
+            <li><a href="ijbic_paper_msaken_tur.html">Msaken DNA Makalesi</a></li>
             <li><a href="search_tur.html">Kökenlerimi Arıyorum</a></li>
-            <li><a href="j_l192.html">J-L192 Kaynakları</a></li>
-            <li><a href="jl192_map.html">J-L192 Haritası</a></li>
+            <li><a href="j_l192_tur.html">J-L192 Kaynakları</a></li>
+            <li><a href="jl192_map_tur.html">J-L192 Haritası</a></li>
             <li><a href="salar_tur.html">Msaken–Çin Bağlantısı</a></li>
         </ul>
     </nav>
 
-    <main>
-        <section>
-             <div><img src="img/door.png" alt="Illustration" class="left-image"></div>
-            <h2>Bu Proje Hakkında</h2>
-            <p>
-                Bu kişisel web sitesi, <strong>Tunus’un Msaken</strong> nüfusunun genetik kökenlerine ilişkin
-                araştırmalarımın
-                sonuçlarını sunmaktadır. Araştırma; <strong>Y-DNA</strong> (özellikle Keramsa ailesinde bulunan J-L192
-                ve R1a1 haplogrupları),
-                <strong>mtDNA</strong> ile tespit edilen anne soy hatları ve çevre halklarla yapılan <strong>otozomal
-                    DNA</strong> karşılaştırmalarını içermektedir.
-            </p>
-            <p>
-                Ayrıca <strong>Msaken’deki her soyadın genetik imzasını</strong> da araştırıyorum.
-            </p>
+    <main class="home" id="content">
+        <section class="hero">
+            <canvas class="hero-helix" id="helix" aria-hidden="true"></canvas>
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <p class="eyebrow"><span class="dot"></span>Genetik soybilim · Msaken, Tunus</p>
+                    <h1><span class="accent">Msaken</span>’in genetik kökenleri</h1>
+                    <p class="lead">Kişisel bir DNA araştırma yolculuğu — Çin’de okunan bir makaleden kıtalar arası ortak bir baba soyu atasına.</p>
+                    <div class="hero-cta">
+                        <a class="btn btn-primary" href="search_tur.html">Hikâyeyi oku <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3l6.7 6.7-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg></a>
+                        <a class="btn btn-ghost" href="ijbic_paper_msaken_tur.html">Bilimsel makale</a>
+                        <button class="btn btn-ghost btn-about" type="button" data-open-about>Proje hakkında</button>
+                    </div>
+                    <dl class="hero-stats">
+                        <div><dt>~6.000 <small>yıl</small></dt><dd>J-L192’nin yaşı</dd></div>
+                        <div><dt>L271</dt><dd>Msaken’e özgü SNP</dd></div>
+                        <div><dt>3.000+ <small>yıl</small></dt><dd>Salarlarla ortak ata</dd></div>
+                        <div><dt>5</dt><dd>Dil</dd></div>
+                    </dl>
+                </div>
+                <nav class="tiles" aria-label="Araştırmayı keşfedin">
+                    <a class="tile" href="intro_tur.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></span>
+                        <h3>Bitmeyen bir arayış</h3>
+                        <p>Neden arıyoruz: merak, bilim ve kökenlerin anlamı.</p>
+                    </a>
+                    <a class="tile" href="ijbic_paper_msaken_tur.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+                        <h3>Msaken DNA makalesi</h3>
+                        <p>Y kromozomu analiziyle doğrulanan ortak bir baba soyu atası (IJBIC, 2024).</p>
+                    </a>
+                    <a class="tile" href="search_tur.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+                        <h3>Kökenlerimi arıyorum</h3>
+                        <p>Çin’de bir National Geographic makalesinden L192 ve L271’in keşfine.</p>
+                    </a>
+                    <a class="tile" href="j_l192_tur.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg></span>
+                        <h3>J-L192 kaynakları</h3>
+                        <p>J-L192 haplogrubu etrafındaki ağaçlar, projeler, çalışmalar ve topluluklar.</p>
+                    </a>
+                    <a class="tile" href="jl192_map_tur.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span>
+                        <h3>J-L192 haritası</h3>
+                        <p>Tunus’tan Orta Asya’ya J-L192 örneklerinin bulunduğu yerler.</p>
+                    </a>
+                    <a class="tile" href="salar_tur.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></span>
+                        <h3>Msaken–Çin bağlantısı</h3>
+                        <p>Qinghai’den bir Salar erkeği Msaken ile 20’den fazla SNP paylaşıyor.</p>
+                    </a>
+                </nav>
+            </div>
         </section>
-
-
     </main>
 
-    <footer>
-        <p>&copy; 2026 Kemal Al Gazzah – Tüm hakları saklıdır.</p>
+    <dialog class="about-dialog" id="aboutDialog" aria-labelledby="aboutTitle">
+        <button class="dialog-close" type="button" data-close-about aria-label="Kapat">&times;</button>
+        <div class="dialog-inner">
+            <div class="dialog-head">
+                <img src="img/door.png" alt="Msaken — door illustration" loading="lazy">
+                <div>
+                    <h2 id="aboutTitle">Bu Proje Hakkında</h2>
+                    <p>Bu kişisel web sitesi, <strong>Tunus’un Msaken</strong> nüfusunun genetik kökenlerine ilişkin araştırmalarımın sonuçlarını sunmaktadır. Araştırma; <strong>Y-DNA</strong> (özellikle Keramsa ailesinde bulunan J-L192 ve R1a1 haplogrupları), <strong>mtDNA</strong> ile tespit edilen anne soy hatları ve çevre halklarla yapılan <strong>otozomal DNA</strong> karşılaştırmalarını içermektedir.</p>
+                    <p>Ayrıca <strong>Msaken’deki her soyadın genetik imzasını</strong> da araştırıyorum.</p>
+                    <ul class="chips">
+                        <li>Y-DNA</li><li>J-L192</li><li>J-L271</li><li>R1a1</li><li>mtDNA</li><li>Autosomal DNA</li>
+                    </ul>
+                </div>
+            </div>
+            <h3 class="tl-title">Zaman içinde bir yolculuk</h3>
+            <ol class="timeline">
+            <li>
+                <span class="when">2008</span>
+                <h4>Çin’de bir dergi</h4>
+                <p>Y kromozomu üzerine bir National Geographic makalesi arayışı başlatır. İlk sonuç: J2 haplogrubu.</p>
+            </li>
+            <li>
+                <span class="when">Msaken</span>
+                <h4>Memlekette arkadaşlar test edildi</h4>
+                <p>Msaken’den yaklaşık on erkek test edildi — hepsi J2 haplogrubuna ait.</p>
+            </li>
+            <li>
+                <span class="when">WTY</span>
+                <h4>İki yeni SNP</h4>
+                <p>Family Tree DNA’nın “Walk Through the Y” testi L192 ve Msaken’e özgü L271’i ortaya çıkardı.</p>
+            </li>
+            <li>
+                <span class="when">Antik DNA</span>
+                <h4>Tunç Çağı’ndan bir yankı</h4>
+                <p>Güney Özbekistan’da Tunç Çağı’na ait bir erkeğin J-L192 taşıdığı belirlendi.</p>
+            </li>
+            <li>
+                <span class="when">2023</span>
+                <h4>Salar bağlantısı</h4>
+                <p>Fudan Üniversitesi’nin pangenom çalışması, Msaken ile 20+ SNP paylaşan bir Salar örneği belirledi.</p>
+            </li>
+            <li>
+                <span class="when">2024</span>
+                <h4>Hakemli makale</h4>
+                <p>IJBIC’de yayımlandı: Y-DNA analiziyle doğrulanan ortak baba soyu atası.</p>
+            </li>
+            </ol>
+            <div class="cta-band">
+                <div>
+                    <h3>Msakenli misiniz?</h3>
+                    <p>Topluluğa katılın, sonuçlarınızı paylaşın ve Msaken ailelerinin genetik haritasını tamamlamaya yardım edin.</p>
+                </div>
+                <a class="btn btn-primary" href="https://www.facebook.com/groups/msaken.dna" target="_blank" rel="noopener">DNA grubuna katıl <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3l6.7 6.7-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg></a>
+            </div>
+        </div>
+    </dialog>
+
+    <footer class="home-footer">
+        <div class="container">
+            <p>&copy; <span id="year">2026</span> Kamel El Gazzah — Tüm hakları saklıdır.</p>
+            <p><button class="link-btn" type="button" data-open-about>Proje hakkında</button> · Msaken, Tunisia</p>
+        </div>
     </footer>
 
     <script>

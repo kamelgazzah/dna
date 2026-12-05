@@ -2,11 +2,36 @@
 <html lang="en">
 
 <head>
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
-     <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <!-- Language redirect: browser language (or the visitor's saved choice) -> translated page; default English -->
+    <script>
+        (function () {
+            try {
+                var family = "index";
+                var map = { fr: "fr", ar: "ar", zh: "cn", tr: "tur" };
+                var target = null;
+                var pref = localStorage.getItem("langPref");
+                if (pref) {
+                    if (pref !== "en") target = pref;
+                } else {
+                    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+                    for (var i = 0; i < langs.length; i++) {
+                        var c = String(langs[i] || "").slice(0, 2).toLowerCase();
+                        if (c === "en") break;
+                        if (map[c]) { target = map[c]; break; }
+                    }
+                }
+                if (target && /^(fr|ar|cn|tur)$/.test(target)) {
+                    window.__langRedirect = true;
+                    location.replace((family === "index" ? "index_" : family + "_") + target + ".html" + location.search + location.hash);
+                }
+            } catch (e) { }
+        })();
+    </script>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kemal Al Gazzah – Genetic Origins of Msaken</title>
+    <title>Kamel El Gazzah – Genetic Origins of Msaken</title>
 
     <!-- SEO Meta Tags -->
     <meta name="description"
@@ -24,52 +49,158 @@
         content="Explore the DNA origins of Msaken families through Y-DNA, mtDNA, and autosomal analysis, including links to China." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://kamelgazzah.github.io/dna/index.html" />
-    <meta property="og:image" content="https://kamelgazzah.github.io/dna/images/cover.jpg" />
+    <meta property="og:image" content="https://kamelgazzah.github.io/dna/cover.jpg" />
 
-    <link rel="stylesheet" href="styles.css?id=701" />
+    <link rel="stylesheet" href="styles.css?v=2.0" />
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-M5R0HK2H98"></script>
     <script src="js/analytics.js"></script>
-    <script src="js/scripts.js?id=710"></script>
+    <script src="js/track.js" defer></script>
+    <script src="js/scripts.js?v=2.0"></script>
 
 
+    <link rel="alternate" hreflang="en" href="https://kamelgazzah.github.io/dna/index.html" />
+    <link rel="alternate" hreflang="fr" href="https://kamelgazzah.github.io/dna/index_fr.html" />
+    <link rel="alternate" hreflang="ar" href="https://kamelgazzah.github.io/dna/index_ar.html" />
+    <link rel="alternate" hreflang="zh" href="https://kamelgazzah.github.io/dna/index_cn.html" />
+    <link rel="alternate" hreflang="tr" href="https://kamelgazzah.github.io/dna/index_tur.html" />
+    <link rel="alternate" hreflang="x-default" href="https://kamelgazzah.github.io/dna/index.html" />
 </head>
 
-<body>
+<body class="home-page">
+    <a class="skip-link" href="#content">Skip to content</a>
     <div id="header"></div>
-    
+
     <nav>
         <ul>
             <li><a href="intro_en.html">An Endless Quest...</a></li>
-             <li><a href="ijbic_paper_msaken.html">Msaken DNA Paper</a></li>
+            <li><a href="ijbic_paper_msaken.html">Msaken DNA Paper</a></li>
             <li><a href="search_en.html">Searching my origins</a></li>
-            <li><a href="j_l192.html">Ressources about J-L192</a></li>
+            <li><a href="j_l192.html">Resources about J-L192</a></li>
             <li><a href="jl192_map.html">J-L192 Map</a></li>
             <li><a href="salar_en.html">Msaken–China link</a></li>
         </ul>
     </nav>
 
-
-    <main>
-        <section>
-             <div><img src="img/door.png" alt="Illustration" class="left-image"></div>
-            <h2>About This Project</h2>
-            <p>
-                This personal website presents the results of my research on the genetic origins of the population of
-                <strong>Msaken, Tunisia</strong>, through the study of <strong>Y-DNA</strong> (notably haplogroups
-                J-L192 and R1a1 found among the Keramsa family), <strong>mtDNA</strong> haplogroups identified in local
-                maternal lineages, and <strong>autosomal DNA</strong> comparisons with surrounding populations.
-            </p>
-            <p>
-                I also investigate the genetic signatures of each <strong>family surname in Msaken</strong>,
-            </p>
+    <main class="home" id="content">
+        <section class="hero">
+            <canvas class="hero-helix" id="helix" aria-hidden="true"></canvas>
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <p class="eyebrow"><span class="dot"></span>Genetic genealogy · Msaken, Tunisia</p>
+                    <h1>The genetic origins of <span class="accent">Msaken</span></h1>
+                    <p class="lead">A personal DNA research journey — from a magazine article read in China to a paternal ancestor shared across continents.</p>
+                    <div class="hero-cta">
+                        <a class="btn btn-primary" href="search_en.html">Read the story <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3l6.7 6.7-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg></a>
+                        <a class="btn btn-ghost" href="ijbic_paper_msaken.html">Scientific paper</a>
+                        <button class="btn btn-ghost btn-about" type="button" data-open-about>About the project</button>
+                    </div>
+                    <dl class="hero-stats">
+                        <div><dt>~6,000 <small>yrs</small></dt><dd>Age of J-L192</dd></div>
+                        <div><dt>L271</dt><dd>SNP unique to Msaken</dd></div>
+                        <div><dt>3,000+ <small>yrs</small></dt><dd>Ancestor shared with the Salar</dd></div>
+                        <div><dt>5</dt><dd>Languages</dd></div>
+                    </dl>
+                </div>
+                <nav class="tiles" aria-label="Explore the research">
+                    <a class="tile" href="intro_en.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></span>
+                        <h3>An endless quest</h3>
+                        <p>Why we search: curiosity, science and the meaning of origins.</p>
+                    </a>
+                    <a class="tile" href="ijbic_paper_msaken.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+                        <h3>Msaken DNA paper</h3>
+                        <p>A common paternal ancestor confirmed by Y-chromosome analysis (IJBIC, 2024).</p>
+                    </a>
+                    <a class="tile" href="search_en.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+                        <h3>Searching my origins</h3>
+                        <p>From a National Geographic article in China to the discovery of L192 and L271.</p>
+                    </a>
+                    <a class="tile" href="j_l192.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg></span>
+                        <h3>J-L192 resources</h3>
+                        <p>Trees, projects, studies and communities around haplogroup J-L192.</p>
+                    </a>
+                    <a class="tile" href="jl192_map.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span>
+                        <h3>J-L192 map</h3>
+                        <p>Where J-L192 samples have been found, from Tunisia to Central Asia.</p>
+                    </a>
+                    <a class="tile" href="salar_en.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></span>
+                        <h3>Msaken–China link</h3>
+                        <p>A Salar man from Qinghai sharing more than 20 SNPs with Msaken.</p>
+                    </a>
+                </nav>
+            </div>
         </section>
-       
     </main>
 
-    <footer>
-        <p>&copy; 2025 Kemal Al Gazzah – All rights reserved.</p>
+    <dialog class="about-dialog" id="aboutDialog" aria-labelledby="aboutTitle">
+        <button class="dialog-close" type="button" data-close-about aria-label="Close">&times;</button>
+        <div class="dialog-inner">
+            <div class="dialog-head">
+                <img src="img/door.png" alt="Msaken — door illustration" loading="lazy">
+                <div>
+                    <h2 id="aboutTitle">About this project</h2>
+                    <p>This personal website presents the results of my research on the genetic origins of the population of <strong>Msaken, Tunisia</strong>, through the study of <strong>Y-DNA</strong> (notably haplogroups J-L192 and R1a1 found among the Keramsa family), <strong>mtDNA</strong> haplogroups identified in local maternal lineages, and <strong>autosomal DNA</strong> comparisons with surrounding populations.</p>
+                    <p>I also investigate the genetic signatures of each <strong>family surname in Msaken</strong>.</p>
+                    <ul class="chips">
+                        <li>Y-DNA</li><li>J-L192</li><li>J-L271</li><li>R1a1</li><li>mtDNA</li><li>Autosomal DNA</li>
+                    </ul>
+                </div>
+            </div>
+            <h3 class="tl-title">A journey through time</h3>
+            <ol class="timeline">
+            <li>
+                <span class="when">2008</span>
+                <h4>A magazine in China</h4>
+                <p>A National Geographic article on the Y chromosome sparks the quest. First result: haplogroup J2.</p>
+            </li>
+            <li>
+                <span class="when">Msaken</span>
+                <h4>Testing friends back home</h4>
+                <p>About ten men from Msaken are tested — all belong to the same haplogroup J2.</p>
+            </li>
+            <li>
+                <span class="when">WTY</span>
+                <h4>Two new SNPs</h4>
+                <p>Family Tree DNA's “Walk Through the Y” reveals L192 and L271, the latter specific to Msaken.</p>
+            </li>
+            <li>
+                <span class="when">Ancient DNA</span>
+                <h4>A Bronze Age echo</h4>
+                <p>A Bronze Age man from southern Uzbekistan is found to carry J-L192.</p>
+            </li>
+            <li>
+                <span class="when">2023</span>
+                <h4>The Salar connection</h4>
+                <p>A Fudan University pangenome study identifies a Salar sample sharing 20+ SNPs with Msaken.</p>
+            </li>
+            <li>
+                <span class="when">2024</span>
+                <h4>Peer-reviewed paper</h4>
+                <p>Publication in IJBIC: a common paternal ancestor confirmed by Y-DNA analysis.</p>
+            </li>
+            </ol>
+            <div class="cta-band">
+                <div>
+                    <h3>Are you from Msaken?</h3>
+                    <p>Join the community, share your results and help complete the genetic map of Msaken families.</p>
+                </div>
+                <a class="btn btn-primary" href="https://www.facebook.com/groups/msaken.dna" target="_blank" rel="noopener">Join the DNA group <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3l6.7 6.7-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg></a>
+            </div>
+        </div>
+    </dialog>
+
+    <footer class="home-footer">
+        <div class="container">
+            <p>&copy; <span id="year">2026</span> Kamel El Gazzah — All rights reserved.</p>
+            <p><button class="link-btn" type="button" data-open-about>About the project</button> · Msaken, Tunisia</p>
+        </div>
     </footer>
 
     <script>

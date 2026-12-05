@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-     <link rel="icon" href="/favicon.ico" type="image/x-icon">
+     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <title>Kamel El Gazzah – 马萨肯的基因起源</title>
 
     <!-- SEO Meta Tags -->
@@ -12,70 +12,167 @@
         content="关于突尼斯马萨肯人口基因起源的研究，包括Y-DNA单倍群J-L192和R1a1（Keramsa）、mtDNA单倍群以及常染色体DNA分析。">
     <meta name="keywords"
         content="YDNA 马萨肯, J-L192, R1a1, Keramsa, mtDNA 马萨肯, 突尼斯 DNA, 马萨肯姓氏, 常染色体 DNA 马萨肯, 基因家谱 突尼斯, 单倍群 马萨肯, Kamel El Gazzah, Salar 中国联系">
-    <meta name="author" content="Kemal Al Gazzah" />
+    <meta name="author" content="Kamel El Gazzah" />
     <meta name="robots" content="index, follow" />
     <meta name="language" content="Chinese" />
-    <link rel="canonical" href="https://kamelgazzah.github.io/dna/index.html" />
+    <link rel="canonical" href="https://kamelgazzah.github.io/dna/index_cn.html" />
 
     <!-- Open Graph Tags -->
     <meta property="og:title" content="马萨肯的基因起源 – Kamel El Gazzah" />
     <meta property="og:description"
         content="通过Y-DNA、mtDNA和常染色体分析探索马萨肯家族的DNA起源，包括与中国的联系。" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://kamelgazzah.github.io/dna/index.html" />
-    <meta property="og:image" content="https://kamelgazzah.github.io/dna/images/cover.jpg" />
+    <meta property="og:url" content="https://kamelgazzah.github.io/dna/index_cn.html" />
+    <meta property="og:image" content="https://kamelgazzah.github.io/dna/cover.jpg" />
 
-    <link rel="stylesheet" href="styles.css?id=780" />
+    <link rel="stylesheet" href="styles.css?v=2.0" />
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-M5R0HK2H98"></script>
     <script src="js/analytics.js"></script>
-    <script src="js/scripts.js"></script>
+    <script src="js/track.js" defer></script>
+    <script src="js/scripts.js?v=2.0"></script>
+    <link rel="alternate" hreflang="en" href="https://kamelgazzah.github.io/dna/index.html" />
+    <link rel="alternate" hreflang="fr" href="https://kamelgazzah.github.io/dna/index_fr.html" />
+    <link rel="alternate" hreflang="ar" href="https://kamelgazzah.github.io/dna/index_ar.html" />
+    <link rel="alternate" hreflang="zh" href="https://kamelgazzah.github.io/dna/index_cn.html" />
+    <link rel="alternate" hreflang="tr" href="https://kamelgazzah.github.io/dna/index_tur.html" />
+    <link rel="alternate" hreflang="x-default" href="https://kamelgazzah.github.io/dna/index.html" />
 </head>
 
-<body>
+<body class="home-page">
+    <a class="skip-link" href="#content">Skip to content</a>
     <div id="header"></div>
-
-   
 
     <nav>
         <ul>
-            <li><a href="intro_cn.html">场永无止境的探索……</a></li>
-             <li><a href="ijbic_paper_msaken.html">Msaken DNA Paper</a></li>
+            <li><a href="intro_cn.html">永无止境的探索</a></li>
+            <li><a href="ijbic_paper_msaken_cn.html">马萨肯 DNA 论文</a></li>
             <li><a href="search_cn.html">寻找我的根源</a></li>
-            <li><a href="j_l192.html">J-L192 资源</a></li>
-            <li><a href="jl192_map.html">J-L192 地图</a></li>
+            <li><a href="j_l192_cn.html">J-L192 资源</a></li>
+            <li><a href="jl192_map_cn.html">J-L192 地图</a></li>
             <li><a href="salar_cn.html">马萨肯 - 中国联系</a></li>
         </ul>
     </nav>
 
-    <main>
-        <section>
-             <div><img src="img/door.png" alt="Illustration" class="left-image"></div>
-            <h2>关于本项目</h2>
-            <p>
-                本人网站展示了我对突尼斯 <strong>马萨肯</strong> 人口基因起源的研究成果，涵盖了 <strong>Y-DNA</strong>（特别是 Keramsa 家族中的 J-L192 和 R1a1 单倍群）、<strong>mtDNA</strong> 母系单倍群的识别，以及与周边人群的 <strong>常染色体 DNA</strong> 比较。
-            </p>
-            <p>
-                我还研究了<strong>马萨肯各姓氏</strong>的基因特征。
-            </p>
+    <main class="home" id="content">
+        <section class="hero">
+            <canvas class="hero-helix" id="helix" aria-hidden="true"></canvas>
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <p class="eyebrow"><span class="dot"></span>遗传谱系学 · 突尼斯马萨肯</p>
+                    <h1><span class="accent">马萨肯</span>的基因起源</h1>
+                    <p class="lead">一段个人 DNA 研究之旅——从在中国读到的一篇杂志文章，到跨越大陆的共同父系祖先。</p>
+                    <div class="hero-cta">
+                        <a class="btn btn-primary" href="search_cn.html">阅读故事 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3l6.7 6.7-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg></a>
+                        <a class="btn btn-ghost" href="ijbic_paper_msaken_cn.html">学术论文</a>
+                        <button class="btn btn-ghost btn-about" type="button" data-open-about>关于本项目</button>
+                    </div>
+                    <dl class="hero-stats">
+                        <div><dt>~6000 <small>年</small></dt><dd>J-L192 年龄</dd></div>
+                        <div><dt>L271</dt><dd>马萨肯特有 SNP</dd></div>
+                        <div><dt>3000+ <small>年</small></dt><dd>与撒拉族的共同祖先</dd></div>
+                        <div><dt>5</dt><dd>种语言</dd></div>
+                    </dl>
+                </div>
+                <nav class="tiles" aria-label="探索研究">
+                    <a class="tile" href="intro_cn.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></span>
+                        <h3>永无止境的探索</h3>
+                        <p>我们为何探索：好奇心、科学与起源的意义。</p>
+                    </a>
+                    <a class="tile" href="ijbic_paper_msaken_cn.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+                        <h3>马萨肯 DNA 论文</h3>
+                        <p>Y 染色体分析确认的共同父系祖先（IJBIC，2024）。</p>
+                    </a>
+                    <a class="tile" href="search_cn.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+                        <h3>寻找我的根源</h3>
+                        <p>从在中国读到的《国家地理》文章到 L192 与 L271 的发现。</p>
+                    </a>
+                    <a class="tile" href="j_l192_cn.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg></span>
+                        <h3>J-L192 资源</h3>
+                        <p>围绕 J-L192 单倍群的谱系树、项目、研究与社群。</p>
+                    </a>
+                    <a class="tile" href="jl192_map_cn.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span>
+                        <h3>J-L192 地图</h3>
+                        <p>从突尼斯到中亚，J-L192 样本的分布。</p>
+                    </a>
+                    <a class="tile" href="salar_cn.html">
+                        <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></span>
+                        <h3>马萨肯与中国的联系</h3>
+                        <p>一位来自青海的撒拉族男子与马萨肯共享 20 多个 SNP。</p>
+                    </a>
+                </nav>
+            </div>
         </section>
-
-        
     </main>
 
-   <footer>
-      <p>—— 一段受历史、科学与人类起源之诗意启发的个人故事</p>
-      <p>
-        <a href="https://researchlakejournals.com/index.php/IJBIC/article/view/292"
-          target="'_black">突尼斯Msaken：Y染色体DNA分析确认共同父系祖先</a>
-      </p>
-      <p>联系我：
-        <a href="https://www.facebook.com/kmlgzh" target="_blank" rel="noopener noreferrer">Facebook</a> |
-        <a href="https://www.linkedin.com/in/kamel-gazzah/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </p>
-      <br>
-      Kamel El Gazzah, 2025
+    <dialog class="about-dialog" id="aboutDialog" aria-labelledby="aboutTitle">
+        <button class="dialog-close" type="button" data-close-about aria-label="关闭">&times;</button>
+        <div class="dialog-inner">
+            <div class="dialog-head">
+                <img src="img/door.png" alt="Msaken — door illustration" loading="lazy">
+                <div>
+                    <h2 id="aboutTitle">关于本项目</h2>
+                    <p>本人网站展示了我对突尼斯 <strong>马萨肯</strong> 人口基因起源的研究成果，涵盖了 <strong>Y-DNA</strong>（特别是 Keramsa 家族中的 J-L192 和 R1a1 单倍群）、<strong>mtDNA</strong> 母系单倍群的识别，以及与周边人群的 <strong>常染色体 DNA</strong> 比较。</p>
+                    <p>我还研究了<strong>马萨肯各姓氏</strong>的基因特征。</p>
+                    <ul class="chips">
+                        <li>Y-DNA</li><li>J-L192</li><li>J-L271</li><li>R1a1</li><li>mtDNA</li><li>Autosomal DNA</li>
+                    </ul>
+                </div>
+            </div>
+            <h3 class="tl-title">穿越时间的旅程</h3>
+            <ol class="timeline">
+            <li>
+                <span class="when">2008</span>
+                <h4>在中国的一本杂志</h4>
+                <p>一篇关于 Y 染色体的《国家地理》文章开启了探索。第一个结果：J2 单倍群。</p>
+            </li>
+            <li>
+                <span class="when">马萨肯</span>
+                <h4>在家乡测试朋友</h4>
+                <p>约十位马萨肯男子接受检测——全部属于 J2 单倍群。</p>
+            </li>
+            <li>
+                <span class="when">WTY</span>
+                <h4>两个新的 SNP</h4>
+                <p>Family Tree DNA 的 “Walk Through the Y” 发现了 L192 和 L271，后者为马萨肯所特有。</p>
+            </li>
+            <li>
+                <span class="when">古 DNA</span>
+                <h4>青铜时代的回声</h4>
+                <p>乌兹别克斯坦南部一名青铜时代男子被发现属于 J-L192。</p>
+            </li>
+            <li>
+                <span class="when">2023</span>
+                <h4>撒拉族的联系</h4>
+                <p>复旦大学泛基因组研究发现一名撒拉族样本与马萨肯共享 20 多个 SNP。</p>
+            </li>
+            <li>
+                <span class="when">2024</span>
+                <h4>同行评审论文</h4>
+                <p>发表于 IJBIC：Y-DNA 分析确认共同父系祖先。</p>
+            </li>
+            </ol>
+            <div class="cta-band">
+                <div>
+                    <h3>您来自马萨肯吗？</h3>
+                    <p>加入社群，分享您的结果，帮助完善马萨肯家族的基因地图。</p>
+                </div>
+                <a class="btn btn-primary" href="https://www.facebook.com/groups/msaken.dna" target="_blank" rel="noopener">加入 DNA 小组 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3l6.7 6.7-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg></a>
+            </div>
+        </div>
+    </dialog>
+
+    <footer class="home-footer">
+        <div class="container">
+            <p>&copy; <span id="year">2026</span> Kamel El Gazzah — 保留所有权利。</p>
+            <p><button class="link-btn" type="button" data-open-about>关于本项目</button> · Msaken, Tunisia</p>
+        </div>
     </footer>
 
     <script>
