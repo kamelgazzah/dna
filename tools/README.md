@@ -1,0 +1,24 @@
+# Outils de génération du site statique
+
+Scripts Python (3.10+, bibliothèque standard uniquement) ayant servi à générer et corriger les pages multilingues.
+Ils prennent tous **le dossier du dépôt en premier argument** : `python tools/<script>.py .`
+
+> Les pages HTML du dépôt sont la référence : elles ont parfois été retouchées après génération.
+> Relancer un générateur **écrase** les pages concernées — vérifier le `git diff` avant de committer.
+
+| Script | Rôle |
+|---|---|
+| `gen_index2.py` | Génère les 5 pages d'accueil `index*.html` (une seule hauteur d'écran) |
+| `gen_pages.py` | Génère les pages localisées : article IJBIC, ressources J-L192, carte J-L192, confidentialité (5 langues) |
+| `gen_tail.py`, `privacy_part.py` | Fragments utilisés par `gen_pages.py` (fin de page, textes de confidentialité) |
+| `articles_data.py` | Les 6 articles Medium (titres, résumés, icônes) dans les 5 langues |
+| `patch_read_also.py` | Ajoute les cartes « À lire aussi » en bas des pages |
+| `add_redirect.py` | Insère le script de redirection selon la langue du navigateur dans les pages anglaises |
+| `fix_pages.py`, `patch_pages.py`, `patch_gen.py`, `patch_gen2.py`, `splice_css.py` | Correctifs ponctuels déjà appliqués (historique) |
+| `check_links.py` | Vérifie que tous les liens internes pointent vers des fichiers existants |
+| `home.css` | Brouillon CSS de l'accueil, intégré depuis dans `styles.css` |
+
+Contrôle rapide après une modification :
+```bash
+python tools/check_links.py .
+```
