@@ -3,7 +3,7 @@
    Opt-out: open any page with ?notrack (undo with ?track). */
 (function () {
     // Paste here the Web App URL of your Apps Script deployment (ends with /exec)
-    var ENDPOINT = "";
+    var ENDPOINT = "https://script.google.com/macros/s/AKfycbzPLEABYuNrjJ41-iJ4MfvkJnWcKIoEdz8n-i9PWcKzCuWB--A5awd4nwifz9e1Rvz1iA/exec";
 
     try {
         var q = location.search;
