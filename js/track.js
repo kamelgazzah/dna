@@ -13,6 +13,8 @@
         if (/[?&]track\b/.test(q)) localStorage.removeItem("noTrack");
         if (localStorage.getItem("noTrack") === "1") return;   // owner / opted-out visitor
         if (location.protocol === "file:" || navigator.webdriver) return;  // local preview, bots
+        if (/^(localhost|127\.\d+\.\d+\.\d+|0\.0\.0\.0|\[::1\])$/i.test(location.hostname) ||
+            /\.localhost$/i.test(location.hostname)) return;     // local copy (python -m http.server, Live Server…)
         if (window.__langRedirect) return;                      // page is redirecting to its translation
     } catch (e) { return; }
 
