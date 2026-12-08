@@ -28,11 +28,11 @@ const RESOURCES = {
 const BARE_EN = ["index", "ijbic_paper_msaken", "j_l192", "jl192_map", "privacy"];
 
 const UI = {
-    en: { privacy: "Privacy", home: "Home", menu: "Menu", language: "Language", contact: "Contact", top: "Back to top", title: "Kamel El Gazzah", sub: "Msaken · DNA Research" },
-    fr: { privacy: "Confidentialité", home: "Accueil", menu: "Menu", language: "Langue", contact: "Contact", top: "Haut de page", title: "Kamel El Gazzah", sub: "Msaken · Recherche ADN" },
-    ar: { privacy: "الخصوصية", home: "الرئيسية", menu: "القائمة", language: "اللغة", contact: "تواصل", top: "إلى الأعلى", title: "كمال القزاح", sub: "مساكن · أبحاث الحمض النووي" },
-    zh: { privacy: "隐私政策", home: "首页", menu: "菜单", language: "语言", contact: "联系", top: "返回顶部", title: "Kamel El Gazzah", sub: "马萨肯 · DNA 研究" },
-    tr: { privacy: "Gizlilik", home: "Ana sayfa", menu: "Menü", language: "Dil", contact: "İletişim", top: "Yukarı", title: "Kamel El Gazzah", sub: "Msaken · DNA Araştırması" }
+    en: { search: "Search the site", privacy: "Privacy", home: "Home", menu: "Menu", language: "Language", contact: "Contact", top: "Back to top", title: "Kamel El Gazzah", sub: "Msaken · DNA Research" },
+    fr: { search: "Rechercher dans le site", privacy: "Confidentialité", home: "Accueil", menu: "Menu", language: "Langue", contact: "Contact", top: "Haut de page", title: "Kamel El Gazzah", sub: "Msaken · Recherche ADN" },
+    ar: { search: "ابحث في الموقع", privacy: "الخصوصية", home: "الرئيسية", menu: "القائمة", language: "اللغة", contact: "تواصل", top: "إلى الأعلى", title: "كمال القزاح", sub: "مساكن · أبحاث الحمض النووي" },
+    zh: { search: "搜索本站", privacy: "隐私政策", home: "首页", menu: "菜单", language: "语言", contact: "联系", top: "返回顶部", title: "Kamel El Gazzah", sub: "马萨肯 · DNA 研究" },
+    tr: { search: "Sitede ara", privacy: "Gizlilik", home: "Ana sayfa", menu: "Menü", language: "Dil", contact: "İletişim", top: "Yukarı", title: "Kamel El Gazzah", sub: "Msaken · DNA Araştırması" }
 };
 
 /* Home icon: a house whose door is a DNA double helix (unique gradient id per instance) */
@@ -194,8 +194,35 @@ function buildHeader() {
 
     initLangDropdown();
     initResourcesMenu();
+    initSearch(ui);
     initHamburger();
     initScrollEffects(ui);
+}
+
+/* Site search: js/search.js (+ MiniSearch) is loaded on first use — button in the header, « / » or Ctrl+K */
+let searchLoading = null;
+function openSearch() {
+    if (!searchLoading) searchLoading = new Promise((res, rej) => {
+        const s = document.createElement("script");
+        s.src = "js/search.js?v=1";
+        s.onload = res; s.onerror = () => { searchLoading = null; rej(); };
+        document.head.appendChild(s);
+    });
+    searchLoading.then(() => window.SiteSearch && window.SiteSearch.open()).catch(() => {});
+}
+function initSearch(ui) {
+    const btn = document.getElementById("searchBtn");
+    if (!btn) return;
+    btn.setAttribute("aria-label", ui.search);
+    btn.title = ui.search + "  ( / )";
+    btn.addEventListener("click", openSearch);
+    document.addEventListener("keydown", e => {
+        const t = e.target, typing = t && (t.isContentEditable || /^(input|textarea|select)$/i.test(t.tagName));
+        if ((e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) {
+            e.preventDefault();
+            openSearch();
+        }
+    });
 }
 
 /* « Resources » group: a drop-down on the desktop row, an always-open sub-list in the mobile drawer */
