@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <!-- Language redirect: browser language (or the visitor's saved choice) -> translated page; default English -->
+    <script>
+        (function () {
+            try {
+                var family = "scientific_articles";
+                var map = { fr: "fr", ar: "ar", zh: "cn", tr: "tur" };
+                var target = null;
+                var pref = localStorage.getItem("langPref");
+                if (pref) {
+                    if (pref !== "en") target = pref;
+                } else {
+                    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+                    for (var i = 0; i < langs.length; i++) {
+                        var c = String(langs[i] || "").slice(0, 2).toLowerCase();
+                        if (c === "en") break;
+                        if (map[c]) { target = map[c]; break; }
+                    }
+                }
+                if (target && /^(fr|ar|cn|tur)$/.test(target)) {
+                    window.__langRedirect = true;
+                    location.replace((family === "index" ? "index_" : family + "_") + target + ".html" + location.search + location.hash);
+                }
+            } catch (e) { }
+        })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <title>Scientific articles | Kamel El Gazzah</title>
+    <meta name="description" content="Peer-reviewed studies on Msaken, Tunisia, North Africa and the populations linked to J-L192.">
+    <meta name="author" content="Kamel El Gazzah">
+    <link rel="canonical" href="https://kamelgazzah.github.io/dna/scientific_articles_en.html" />
+    <link rel="alternate" hreflang="en" href="https://kamelgazzah.github.io/dna/scientific_articles_en.html" />
+    <link rel="alternate" hreflang="fr" href="https://kamelgazzah.github.io/dna/scientific_articles_fr.html" />
+    <link rel="alternate" hreflang="ar" href="https://kamelgazzah.github.io/dna/scientific_articles_ar.html" />
+    <link rel="alternate" hreflang="zh" href="https://kamelgazzah.github.io/dna/scientific_articles_cn.html" />
+    <link rel="alternate" hreflang="tr" href="https://kamelgazzah.github.io/dna/scientific_articles_tur.html" />
+    <link rel="alternate" hreflang="x-default" href="https://kamelgazzah.github.io/dna/scientific_articles_en.html" />
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Scientific articles | Kamel El Gazzah">
+    <meta property="og:description" content="Peer-reviewed studies on Msaken, Tunisia, North Africa and the populations linked to J-L192.">
+    <meta property="og:url" content="https://kamelgazzah.github.io/dna/scientific_articles_en.html">
+    <meta property="og:image" content="https://kamelgazzah.github.io/dna/cover.jpg">
+    <meta name="theme-color" content="#0b1a2a">
+    <link rel="stylesheet" href="styles.css?v=2.0" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M5R0HK2H98"></script>
+    <script src="js/scripts.js?v=2.0"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/track.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div id="header"></div>
+    <nav>
+        <ul>
+            <li><a href="intro_en.html">An Endless Quest...</a></li>
+            <li><a href="ijbic_paper_msaken.html">Msaken DNA Paper</a></li>
+            <li><a href="search_en.html">Searching my origins</a></li>
+            <li><a href="j_l192.html">Resources about J-L192</a></li>
+            <li><a href="jl192_map.html">J-L192 Map</a></li>
+            <li><a href="salar_en.html">Msaken–China link</a></li>
+        </ul>
+    </nav>
+
+    <main class="wide" id="content">
+        <!-- smartdna:content -->
+        <h1>Scientific articles</h1>
+        <p class="page-intro">Peer-reviewed studies on Msaken, Tunisia, North Africa and the populations linked to J-L192.</p>
+
+        <div class="res-tools" data-res-tools hidden>
+            <input type="search" class="res-search" placeholder="Search the links…" aria-label="Search the links…">
+            <div class="res-chips" role="group" aria-label="Sections">
+                <button type="button" class="res-chip" data-res-filter="" aria-pressed="true">All</button>
+                <button type="button" class="res-chip" data-res-filter="msaken" aria-pressed="false">Msaken</button>
+                <button type="button" class="res-chip" data-res-filter="tunisia-north-africa" aria-pressed="false">Tunisia and North Africa</button>
+                <button type="button" class="res-chip" data-res-filter="china-central-asia" aria-pressed="false">China and Central Asia</button>
+            </div>
+            <p class="res-count" aria-live="polite" data-one="{n} result" data-many="{n} results" data-none="No link matches."></p>
+        </div>
+
+        <section data-res-section="msaken">
+            <h2>Msaken</h2>
+            <ul class="link-grid">
+                <li data-search="msaken, tunisia: a common paternal ancestor confirmed by y chromosome dna analysis researchlakejournals.com msaken, tunisia: a common paternal ancestor confirmed by y chromosome dna analysis researchlakejournals.com msaken, tunisia: a common paternal ancestor confirmed by y chromosome dna analysis researchlakejournals.com msaken, tunisia: a common paternal ancestor confirmed by y chromosome dna analysis researchlakejournals.com msaken, tunisia: a common paternal ancestor confirmed by y chromosome dna analysis researchlakejournals.com https://researchlakejournals.com/index.php/ijbic/article/view/292"><a href="https://researchlakejournals.com/index.php/IJBIC/article/view/292" target="_blank" rel="noopener"><strong>Msaken, Tunisia: A Common Paternal Ancestor Confirmed by Y Chromosome DNA Analysis</strong><span>researchlakejournals.com</span></a></li>
+                <li data-search="the msaken dna article — presentation on this site this site l’article adn de msaken — présentation sur ce site ce site مقال الحمض النووي لمساكن — عرض على هذا الموقع هذا الموقع 马萨肯 dna 论文 — 本站介绍 本站 msaken dna makalesi — bu sitedeki tanıtım bu site"><a href="ijbic_paper_msaken.html"><strong>The Msaken DNA article — presentation on this site</strong><span>this site</span></a></li>
+            </ul>
+        </section>
+        <section data-res-section="tunisia-north-africa">
+            <h2>Tunisia and North Africa</h2>
+            <ul class="link-grid">
+                <li data-search="haplotypes for 13 y-chromosomal str loci in south tunisian population (sfax region) pubmed.ncbi.nlm.nih.gov haplotypes for 13 y-chromosomal str loci in south tunisian population (sfax region) pubmed.ncbi.nlm.nih.gov haplotypes for 13 y-chromosomal str loci in south tunisian population (sfax region) pubmed.ncbi.nlm.nih.gov haplotypes for 13 y-chromosomal str loci in south tunisian population (sfax region) pubmed.ncbi.nlm.nih.gov haplotypes for 13 y-chromosomal str loci in south tunisian population (sfax region) pubmed.ncbi.nlm.nih.gov https://pubmed.ncbi.nlm.nih.gov/16293385/"><a href="https://pubmed.ncbi.nlm.nih.gov/16293385/" target="_blank" rel="noopener"><strong>Haplotypes for 13 Y-chromosomal STR loci in South Tunisian population (Sfax region)</strong><span>pubmed.ncbi.nlm.nih.gov</span></a></li>
+                <li data-search="sousse: extreme genetic heterogeneity in north africa nature.com sousse: extreme genetic heterogeneity in north africa nature.com sousse: extreme genetic heterogeneity in north africa nature.com sousse: extreme genetic heterogeneity in north africa nature.com sousse: extreme genetic heterogeneity in north africa nature.com https://www.nature.com/articles/jhg201499"><a href="https://www.nature.com/articles/jhg201499" target="_blank" rel="noopener"><strong>Sousse: extreme genetic heterogeneity in North Africa</strong><span>nature.com</span></a></li>
+                <li data-search="a predominantly neolithic origin for y-chromosomal dna variation in north africa am. j. hum. genet. — 2004 a predominantly neolithic origin for y-chromosomal dna variation in north africa am. j. hum. genet. — 2004 a predominantly neolithic origin for y-chromosomal dna variation in north africa am. j. hum. genet. — 2004 a predominantly neolithic origin for y-chromosomal dna variation in north africa am. j. hum. genet. — 2004 a predominantly neolithic origin for y-chromosomal dna variation in north africa am. j. hum. genet. — 2004 https://pmc.ncbi.nlm.nih.gov/articles/pmc1216069/"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1216069/" target="_blank" rel="noopener"><strong>A predominantly neolithic origin for Y-chromosomal DNA variation in North Africa</strong><span>Am. J. Hum. Genet. — 2004</span></a></li>
+                <li data-search="genome-wide and paternal diversity reveal a recent origin of human populations in north africa plos one — 2013 genome-wide and paternal diversity reveal a recent origin of human populations in north africa plos one — 2013 genome-wide and paternal diversity reveal a recent origin of human populations in north africa plos one — 2013 genome-wide and paternal diversity reveal a recent origin of human populations in north africa plos one — 2013 genome-wide and paternal diversity reveal a recent origin of human populations in north africa plos one — 2013 https://pmc.ncbi.nlm.nih.gov/articles/pmc3842387/"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3842387/" target="_blank" rel="noopener"><strong>Genome-wide and paternal diversity reveal a recent origin of human populations in North Africa</strong><span>PLoS ONE — 2013</span></a></li>
+            </ul>
+        </section>
+        <section data-res-section="china-central-asia">
+            <h2>China and Central Asia</h2>
+            <ul class="link-grid">
+                <li data-search="a pangenome reference of 36 chinese populations nature.com a pangenome reference of 36 chinese populations nature.com a pangenome reference of 36 chinese populations nature.com a pangenome reference of 36 chinese populations nature.com a pangenome reference of 36 chinese populations nature.com https://www.nature.com/articles/s41586-023-06173-7"><a href="https://www.nature.com/articles/s41586-023-06173-7" target="_blank" rel="noopener"><strong>A pangenome reference of 36 Chinese populations</strong><span>nature.com</span></a></li>
+            </ul>
+        </section>
+        <script src="js/resources.js" defer></script>
+        <!-- /smartdna:content -->
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Kamel El Gazzah — All rights reserved.</p>
+    </footer>
+    <script>
+        menu();
+    </script>
+</body>
+
+</html>

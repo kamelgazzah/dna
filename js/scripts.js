@@ -11,7 +11,20 @@ const LANGS = [
 
 /* Pages that exist in every language: <family>_<suffix>.html.
    For BARE_EN families the English version has no suffix (index.html, j_l192.html, ...). */
-const LOCALIZED_FAMILIES = ["index", "intro", "search", "salar", "ijbic_paper_msaken", "j_l192", "jl192_map", "privacy"];
+const LOCALIZED_FAMILIES = ["index", "intro", "search", "salar", "ijbic_paper_msaken", "j_l192", "jl192_map", "privacy",
+    "ftdna_projects", "dna_tests", "scientific_articles", "my_articles"];
+
+/* « Resources » menu: replaces the J-L192 links item of the page's <nav> (pages managed from SmartDNA) */
+const RESOURCES = {
+    label: { en: "Resources", fr: "Ressources", ar: "مصادر", zh: "资源", tr: "Kaynaklar" },
+    pages: [
+        { family: "j_l192", en: "J-L192 links", fr: "Liens J-L192", ar: "روابط J-L192", zh: "J-L192 链接", tr: "J-L192 bağlantıları" },
+        { family: "ftdna_projects", en: "FamilyTreeDNA projects", fr: "Projets FamilyTreeDNA", ar: "مشاريع FamilyTreeDNA", zh: "FamilyTreeDNA 项目", tr: "FamilyTreeDNA projeleri" },
+        { family: "dna_tests", en: "DNA testing companies", fr: "Sociétés de tests ADN", ar: "شركات اختبار الحمض النووي", zh: "DNA 检测公司", tr: "DNA testi şirketleri" },
+        { family: "scientific_articles", en: "Scientific articles", fr: "Articles scientifiques", ar: "مقالات علمية", zh: "科学论文", tr: "Bilimsel makaleler" },
+        { family: "my_articles", en: "My articles", fr: "Mes articles", ar: "مقالاتي", zh: "我的文章", tr: "Makalelerim" }
+    ]
+};
 const BARE_EN = ["index", "ijbic_paper_msaken", "j_l192", "jl192_map", "privacy"];
 
 const UI = {
@@ -102,6 +115,8 @@ function buildHeader() {
     [mainNav, mobileNav].forEach(n => {
         if (n) n.appendChild(pageUl ? pageUl.cloneNode(true) : document.createElement("ul"));
     });
+    if (mainNav) addResourcesGroup(mainNav.querySelector("ul"), info, false);
+    if (mobileNav) addResourcesGroup(mobileNav.querySelector("ul"), info, true);
 
     // Home link (home page of the current language): first item of both menus + icon button on mobile
     const homeHref = urlFor("index", info.lang);
@@ -178,8 +193,96 @@ function buildHeader() {
     }
 
     initLangDropdown();
+    initResourcesMenu();
     initHamburger();
     initScrollEffects(ui);
+}
+
+/* « Resources » group: a drop-down on the desktop row, an always-open sub-list in the mobile drawer */
+function addResourcesGroup(ul, info, mobile) {
+    if (!ul) return;
+    const code = info.lang.code;
+    const label = RESOURCES.label[code] || RESOURCES.label.en;
+    const old = [...ul.children].find(li => {
+        const a = li.querySelector("a");
+        return a && /^j_l192(_[a-z]+)?\.html$/i.test((a.getAttribute("href") || "").split("/").pop());
+    });
+    const g = document.createElement("li");
+    g.className = "nav-group";
+    const sub = document.createElement("ul");
+    sub.className = "nav-sub";
+    let inGroup = false;
+    RESOURCES.pages.forEach(p => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = urlFor(p.family, info.lang);
+        a.textContent = p[code] || p.en;
+        li.appendChild(a);
+        sub.appendChild(li);
+        if (p.family === info.family) inGroup = true;
+    });
+    if (mobile) {
+        const t = document.createElement("span");
+        t.className = "nav-group-title";
+        t.textContent = label;
+        g.append(t, sub);
+    } else {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-group-btn" + (inGroup ? " active" : "");
+        btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-haspopup", "true");
+        btn.innerHTML = '<span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>';
+        btn.firstChild.textContent = label;
+        sub.hidden = true;
+        g.append(btn, sub);
+    }
+    if (old) old.replaceWith(g); else ul.appendChild(g);
+}
+
+function initResourcesMenu() {
+    const g = document.querySelector("#mainNav .nav-group");
+    if (!g) return;
+    const btn = g.querySelector(".nav-group-btn");
+    const sub = g.querySelector(".nav-sub");
+    // The nav row scrolls sideways and the header uses backdrop-filter: the pop-up lives in <body>
+    sub.classList.add("res-pop");
+    sub.id = "resourcesMenu";
+    btn.setAttribute("aria-controls", sub.id);
+    document.body.appendChild(sub);
+    const place = () => {
+        const r = btn.getBoundingClientRect();
+        sub.style.top = Math.round(r.bottom + 8) + "px";
+        if (document.documentElement.dir === "rtl") { sub.style.right = Math.round(innerWidth - r.right) + "px"; sub.style.left = "auto"; }
+        else { sub.style.left = Math.round(r.left) + "px"; sub.style.right = "auto"; }
+    };
+    const set = open => {
+        if (open) place();
+        sub.hidden = !open;
+        btn.setAttribute("aria-expanded", String(open));
+    };
+    btn.addEventListener("click", e => {
+        e.stopPropagation();
+        set(sub.hidden);
+        if (!sub.hidden) { const a = sub.querySelector("a"); if (a && e.detail === 0) a.focus(); }
+    });
+    document.addEventListener("click", e => { if (!sub.hidden && !sub.contains(e.target)) set(false); });
+    document.addEventListener("keydown", e => {
+        if (sub.hidden) return;
+        if (e.key === "Escape") { set(false); btn.focus(); return; }
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            const links = [...sub.querySelectorAll("a")];
+            const i = links.indexOf(document.activeElement);
+            const next = e.key === "ArrowDown" ? (i + 1) % links.length : (i <= 0 ? links.length - 1 : i - 1);
+            links[next].focus();
+            e.preventDefault();
+        }
+    });
+    sub.addEventListener("focusout", e => { if (!sub.contains(e.relatedTarget) && e.relatedTarget !== btn) set(false); });
+    window.addEventListener("resize", () => set(false));
+    window.addEventListener("scroll", () => { if (!sub.hidden) place(); }, { passive: true });
+    const row = btn.closest("ul");
+    if (row) row.addEventListener("scroll", () => set(false), { passive: true });
 }
 
 function initLangDropdown() {

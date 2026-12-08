@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <!-- Language redirect: browser language (or the visitor's saved choice) -> translated page; default English -->
+    <script>
+        (function () {
+            try {
+                var family = "my_articles";
+                var map = { fr: "fr", ar: "ar", zh: "cn", tr: "tur" };
+                var target = null;
+                var pref = localStorage.getItem("langPref");
+                if (pref) {
+                    if (pref !== "en") target = pref;
+                } else {
+                    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+                    for (var i = 0; i < langs.length; i++) {
+                        var c = String(langs[i] || "").slice(0, 2).toLowerCase();
+                        if (c === "en") break;
+                        if (map[c]) { target = map[c]; break; }
+                    }
+                }
+                if (target && /^(fr|ar|cn|tur)$/.test(target)) {
+                    window.__langRedirect = true;
+                    location.replace((family === "index" ? "index_" : family + "_") + target + ".html" + location.search + location.hash);
+                }
+            } catch (e) { }
+        })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <title>My articles | Kamel El Gazzah</title>
+    <meta name="description" content="My research on the origins of Msaken and the J-L192 lineage: a peer-reviewed article and longer reads on Medium.">
+    <meta name="author" content="Kamel El Gazzah">
+    <link rel="canonical" href="https://kamelgazzah.github.io/dna/my_articles_en.html" />
+    <link rel="alternate" hreflang="en" href="https://kamelgazzah.github.io/dna/my_articles_en.html" />
+    <link rel="alternate" hreflang="fr" href="https://kamelgazzah.github.io/dna/my_articles_fr.html" />
+    <link rel="alternate" hreflang="ar" href="https://kamelgazzah.github.io/dna/my_articles_ar.html" />
+    <link rel="alternate" hreflang="zh" href="https://kamelgazzah.github.io/dna/my_articles_cn.html" />
+    <link rel="alternate" hreflang="tr" href="https://kamelgazzah.github.io/dna/my_articles_tur.html" />
+    <link rel="alternate" hreflang="x-default" href="https://kamelgazzah.github.io/dna/my_articles_en.html" />
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="My articles | Kamel El Gazzah">
+    <meta property="og:description" content="My research on the origins of Msaken and the J-L192 lineage: a peer-reviewed article and longer reads on Medium.">
+    <meta property="og:url" content="https://kamelgazzah.github.io/dna/my_articles_en.html">
+    <meta property="og:image" content="https://kamelgazzah.github.io/dna/cover.jpg">
+    <meta name="theme-color" content="#0b1a2a">
+    <link rel="stylesheet" href="styles.css?v=2.0" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M5R0HK2H98"></script>
+    <script src="js/scripts.js?v=2.0"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/track.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div id="header"></div>
+    <nav>
+        <ul>
+            <li><a href="intro_en.html">An Endless Quest...</a></li>
+            <li><a href="ijbic_paper_msaken.html">Msaken DNA Paper</a></li>
+            <li><a href="search_en.html">Searching my origins</a></li>
+            <li><a href="j_l192.html">Resources about J-L192</a></li>
+            <li><a href="jl192_map.html">J-L192 Map</a></li>
+            <li><a href="salar_en.html">Msaken–China link</a></li>
+        </ul>
+    </nav>
+
+    <main class="wide" id="content">
+        <!-- smartdna:content -->
+        <h1>My articles</h1>
+        <p class="page-intro">My research on the origins of Msaken and the J-L192 lineage: a peer-reviewed article and longer reads on Medium.</p>
+
+        <div class="res-tools" data-res-tools hidden>
+            <input type="search" class="res-search" placeholder="Search the links…" aria-label="Search the links…">
+            <div class="res-chips" role="group" aria-label="Sections">
+                <button type="button" class="res-chip" data-res-filter="" aria-pressed="true">All</button>
+                <button type="button" class="res-chip" data-res-filter="articles" aria-pressed="false">My articles</button>
+                <button type="button" class="res-chip" data-res-filter="publications-profiles" aria-pressed="false">Publications &amp; profiles</button>
+            </div>
+            <p class="res-count" aria-live="polite" data-one="{n} result" data-many="{n} results" data-none="No link matches."></p>
+        </div>
+
+        <section class="articles-section" data-res-section="articles">
+            <h2>My articles</h2>
+            <p class="page-intro">Longer reads published on Medium (in English).</p>
+            <div class="articles-grid">
+            <a class="article-card" data-search="the khorasanians of kairouan on the khorasanian presence in early islamic kairouan and what it may tell us about the population history of tunisia. history the khorasanians of kairouan la présence khorasanienne à kairouan aux premiers siècles de l’islam, et ce qu’elle peut révéler de l’histoire du peuplement tunisien. histoire the khorasanians of kairouan الحضور الخراساني في القيروان في القرون الإسلامية الأولى، وما قد يكشفه عن تاريخ سكان تونس. تاريخ the khorasanians of kairouan 早期伊斯兰时期凯鲁万的呼罗珊人，以及他们对突尼斯人口历史的可能启示。 历史 the khorasanians of kairouan erken i̇slam döneminde kayrevan’daki horasanlılar ve bunun tunus nüfus tarihi hakkında söyleyebilecekleri. tarih https://medium.com/@kamelgazzah/the-khorasanians-of-kairouan-98b3e8294b99" href="https://medium.com/@kamelgazzah/the-khorasanians-of-kairouan-98b3e8294b99" target="_blank" rel="noopener">
+                <span class="article-top">
+                    <span class="article-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 21h19"/><path d="M4.5 21V11.5a7.5 7.5 0 0 1 15 0V21"/><path d="M9.5 21v-4.5a2.5 2.5 0 0 1 5 0V21"/><path d="M12 4V2"/></svg></span>
+                    <span class="article-tag">History</span>
+                </span>
+                <span class="article-body">
+                    <strong class="article-title" lang="en" dir="ltr">The Khorasanians of Kairouan</strong>
+                    <span class="article-sum">On the Khorasanian presence in early Islamic Kairouan and what it may tell us about the population history of Tunisia.</span>
+                    <span class="article-meta"><span class="badge">EN</span> Read on Medium <span class="ext" aria-hidden="true">↗</span></span>
+                </span>
+            </a>
+            <a class="article-card" data-search="searching for my origins: how a dna test revealed hidden connections across continents how a magazine read in china in 2008 led to y-dna tests, the discovery of l192 and l271, and connections across continents. personal story searching for my origins: how a dna test revealed hidden connections across continents comment un magazine lu en chine en 2008 a mené aux tests y-dna, à la découverte de l192 et l271 et à des liens entre continents. récit personnel searching for my origins: how a dna test revealed hidden connections across continents كيف قاد مقال في مجلة قُرئ في الصين سنة 2008 إلى اختبارات y-dna واكتشاف l192 وl271 وروابط عبر القارات. قصة شخصية searching for my origins: how a dna test revealed hidden connections across continents 2008 年在中国读到的一本杂志，如何引出 y-dna 检测、l192 与 l271 的发现，以及跨越大陆的联系。 个人故事 searching for my origins: how a dna test revealed hidden connections across continents 2008’de çin’de okunan bir derginin y-dna testlerine, l192 ve l271’in keşfine ve kıtalar arası bağlantılara nasıl yol açtığı. kişisel hikâye https://medium.com/@kamelgazzah/searching-for-my-origins-how-a-dna-test-revealed-hidden-connections-across-continents-4ae9c61098fe" href="https://medium.com/@kamelgazzah/searching-for-my-origins-how-a-dna-test-revealed-hidden-connections-across-continents-4ae9c61098fe" target="_blank" rel="noopener">
+                <span class="article-top">
+                    <span class="article-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/><path class="dna-a" d="M8.6 7.4c0 1.6 3.8 1.6 3.8 3.1s-3.8 1.6-3.8 3.1"/><path class="dna-b" d="M12.4 7.4c0 1.6-3.8 1.6-3.8 3.1s3.8 1.6 3.8 3.1"/></svg></span>
+                    <span class="article-tag">Personal story</span>
+                </span>
+                <span class="article-body">
+                    <strong class="article-title" lang="en" dir="ltr">Searching for My Origins: How a DNA Test Revealed Hidden Connections Across Continents</strong>
+                    <span class="article-sum">How a magazine read in China in 2008 led to Y-DNA tests, the discovery of L192 and L271, and connections across continents.</span>
+                    <span class="article-meta"><span class="badge">EN</span> Read on Medium <span class="ext" aria-hidden="true">↗</span></span>
+                </span>
+            </a>
+            <a class="article-card" data-search="the bmac culture: a possible cradle of the paternal j-l192 lineage explores the bronze age bactria–margiana culture of central asia as a possible birthplace of the paternal j-l192 lineage. archaeogenetics the bmac culture: a possible cradle of the paternal j-l192 lineage la culture de bactriane-margiane (âge du bronze, asie centrale) comme berceau possible de la lignée paternelle j-l192. archéogénétique the bmac culture: a possible cradle of the paternal j-l192 lineage ثقافة باكتريا ومرغيانا في العصر البرونزي بآسيا الوسطى كمهد محتمل للسلالة الأبوية j-l192. علم الوراثة الأثرية the bmac culture: a possible cradle of the paternal j-l192 lineage 探讨中亚青铜时代的巴克特里亚—马尔吉阿纳文化是否可能是父系 j-l192 支系的发源地。 考古遗传学 the bmac culture: a possible cradle of the paternal j-l192 lineage orta asya’daki tunç çağı baktriya–margiana kültürünün, j-l192 baba soyu hattının olası beşiği olarak incelenmesi. arkeogenetik https://medium.com/@kamelgazzah/the-bmac-culture-a-possible-cradle-of-the-paternal-j-l192-lineage-4bf6476fd064" href="https://medium.com/@kamelgazzah/the-bmac-culture-a-possible-cradle-of-the-paternal-j-l192-lineage-4bf6476fd064" target="_blank" rel="noopener">
+                <span class="article-top">
+                    <span class="article-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 21h19"/><path d="M4 21V10h2.5V7.5H9V10h2V6h2v4h2V7.5h2.5V10H20v11"/><path d="M10 21v-4.5h4V21"/></svg></span>
+                    <span class="article-tag">Archaeogenetics</span>
+                </span>
+                <span class="article-body">
+                    <strong class="article-title" lang="en" dir="ltr">The BMAC Culture: A Possible Cradle of the Paternal J-L192 Lineage</strong>
+                    <span class="article-sum">Explores the Bronze Age Bactria–Margiana culture of Central Asia as a possible birthplace of the paternal J-L192 lineage.</span>
+                    <span class="article-meta"><span class="badge">EN</span> Read on Medium <span class="ext" aria-hidden="true">↗</span></span>
+                </span>
+            </a>
+            <a class="article-card" data-search="msaken’s maternal lineages: a genetic journey through africa, the mediterranean and eurasia traces the maternal (mtdna) lineages found in msaken across africa, the mediterranean and eurasia. mtdna msaken’s maternal lineages: a genetic journey through africa, the mediterranean and eurasia les lignées maternelles (mtdna) de msaken, entre afrique, méditerranée et eurasie. mtdna msaken’s maternal lineages: a genetic journey through africa, the mediterranean and eurasia تتبّع السلالات الأمومية (mtdna) في مساكن عبر أفريقيا والمتوسط وأوراسيا. mtdna msaken’s maternal lineages: a genetic journey through africa, the mediterranean and eurasia 追溯马萨肯母系（mtdna）支系在非洲、地中海与欧亚大陆之间的足迹。 mtdna msaken’s maternal lineages: a genetic journey through africa, the mediterranean and eurasia msaken’deki anne soy hatlarının (mtdna) afrika, akdeniz ve avrasya’daki izleri. mtdna https://medium.com/@kamelgazzah/msakens-maternal-lineages-a-genetic-journey-through-africa-the-mediterranean-and-eurasia-8f641897700c" href="https://medium.com/@kamelgazzah/msakens-maternal-lineages-a-genetic-journey-through-africa-the-mediterranean-and-eurasia-8f641897700c" target="_blank" rel="noopener">
+                <span class="article-top">
+                    <span class="article-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5" stroke-dasharray="2.2 2.2"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2"/></svg></span>
+                    <span class="article-tag keep-case">mtDNA</span>
+                </span>
+                <span class="article-body">
+                    <strong class="article-title" lang="en" dir="ltr">Msaken’s Maternal Lineages: A Genetic Journey Through Africa, the Mediterranean and Eurasia</strong>
+                    <span class="article-sum">Traces the maternal (mtDNA) lineages found in Msaken across Africa, the Mediterranean and Eurasia.</span>
+                    <span class="article-meta"><span class="badge">EN</span> Read on Medium <span class="ext" aria-hidden="true">↗</span></span>
+                </span>
+            </a>
+            <a class="article-card" data-search="one man for 17 women: what happened to the men of the neolithic? why male-lineage diversity collapsed during the neolithic, when roughly one man left descendants for every 17 women. neolithic one man for 17 women: what happened to the men of the neolithic? pourquoi la diversité des lignées masculines s’est effondrée au néolithique, quand un seul homme laissait une descendance pour 17 femmes. néolithique one man for 17 women: what happened to the men of the neolithic? لماذا انهار تنوّع السلالات الذكورية في العصر الحجري الحديث، حين كان رجل واحد يترك نسلًا مقابل 17 امرأة. العصر الحجري الحديث one man for 17 women: what happened to the men of the neolithic? 为何新石器时代男性支系多样性骤降——当时大约每 17 名女性才对应 1 名留下后代的男性。 新石器时代 one man for 17 women: what happened to the men of the neolithic? neolitik dönemde erkek soy çeşitliliğinin neden çöktüğü: kabaca 17 kadına karşı yalnızca bir erkek soy bırakıyordu. neolitik https://medium.com/@kamelgazzah/one-man-for-17-women-what-happened-to-the-men-of-the-neolithic-fe9d6567a64c" href="https://medium.com/@kamelgazzah/one-man-for-17-women-what-happened-to-the-men-of-the-neolithic-fe9d6567a64c" target="_blank" rel="noopener">
+                <span class="article-top">
+                    <span class="article-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="8" r="2.4"/><path d="M2.6 19v-2.2a3.4 3.4 0 0 1 6.8 0V19"/><circle cx="14.5" cy="6.5" r="1.5"/><circle cx="19.5" cy="6.5" r="1.5"/><circle cx="14.5" cy="12" r="1.5"/><circle cx="19.5" cy="12" r="1.5"/><path d="M12.5 17.5h9"/></svg></span>
+                    <span class="article-tag">Neolithic</span>
+                </span>
+                <span class="article-body">
+                    <strong class="article-title" lang="en" dir="ltr">One Man for 17 Women: What Happened to the Men of the Neolithic?</strong>
+                    <span class="article-sum">Why male-lineage diversity collapsed during the Neolithic, when roughly one man left descendants for every 17 women.</span>
+                    <span class="article-meta"><span class="badge">EN</span> Read on Medium <span class="ext" aria-hidden="true">↗</span></span>
+                </span>
+            </a>
+            <a class="article-card" data-search="the salars of china and msaken: a clue toward ancient central asia how a salar man from qinghai who shares j-l192 markers with msaken points toward ancient central asia. central asia the salars of china and msaken: a clue toward ancient central asia comment un salar du qinghai partageant des marqueurs j-l192 avec msaken oriente vers l’asie centrale ancienne. asie centrale the salars of china and msaken: a clue toward ancient central asia كيف يشير رجل من السالار في تشينغهاي يشترك مع مساكن في مؤشرات j-l192 إلى آسيا الوسطى القديمة. آسيا الوسطى the salars of china and msaken: a clue toward ancient central asia 一位与马萨肯共享 j-l192 标记的青海撒拉族男子，如何将线索指向古代中亚。 中亚 the salars of china and msaken: a clue toward ancient central asia msaken ile j-l192 belirteçlerini paylaşan qinghai’li bir salar erkeğinin eski orta asya’ya nasıl işaret ettiği. orta asya https://medium.com/@kamelgazzah/the-salars-of-china-and-msaken-a-clue-toward-ancient-central-asia-b35ca44ed239" href="https://medium.com/@kamelgazzah/the-salars-of-china-and-msaken-a-clue-toward-ancient-central-asia-b35ca44ed239" target="_blank" rel="noopener">
+                <span class="article-top">
+                    <span class="article-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="17.5" r="2.2"/><circle cx="19" cy="6.5" r="2.2"/><path d="M6.9 16.1c2.4-3.9 3.6-1.6 5.6-4.6s3-3.9 4.6-3.6" stroke-dasharray="2.4 2.4"/><path d="M3 21.5h18" opacity=".45"/></svg></span>
+                    <span class="article-tag">Central Asia</span>
+                </span>
+                <span class="article-body">
+                    <strong class="article-title" lang="en" dir="ltr">The Salars of China and Msaken: A Clue Toward Ancient Central Asia</strong>
+                    <span class="article-sum">How a Salar man from Qinghai who shares J-L192 markers with Msaken points toward ancient Central Asia.</span>
+                    <span class="article-meta"><span class="badge">EN</span> Read on Medium <span class="ext" aria-hidden="true">↗</span></span>
+                </span>
+            </a>
+            </div>
+        </section>
+
+        <section data-res-section="publications-profiles">
+            <h2>Publications &amp; profiles</h2>
+            <ul class="link-grid">
+                <li data-search="msaken, tunisia: a common paternal ancestor confirmed by y chromosome dna analysis researchlakejournals.com msaken, tunisia: a common paternal ancestor confirmed by y chromosome dna analysis researchlakejournals.com msaken, tunisia: a common paternal ancestor confirmed by y chromosome dna analysis researchlakejournals.com msaken, tunisia: a common paternal ancestor confirmed by y chromosome dna analysis researchlakejournals.com msaken, tunisia: a common paternal ancestor confirmed by y chromosome dna analysis researchlakejournals.com https://researchlakejournals.com/index.php/ijbic/article/view/292"><a href="https://researchlakejournals.com/index.php/IJBIC/article/view/292" target="_blank" rel="noopener"><strong>Msaken, Tunisia: A Common Paternal Ancestor Confirmed by Y Chromosome DNA Analysis</strong><span>researchlakejournals.com</span></a></li>
+                <li data-search="kamel el gazzah — researchgate profile researchgate.net kamel el gazzah — profil researchgate researchgate.net كمال القزاح — ملف researchgate researchgate.net kamel el gazzah — researchgate 主页 researchgate.net kamel el gazzah — researchgate profili researchgate.net https://www.researchgate.net/profile/kamel-gazzah"><a href="https://www.researchgate.net/profile/Kamel-Gazzah" target="_blank" rel="noopener"><strong>Kamel El Gazzah — ResearchGate profile</strong><span>researchgate.net</span></a></li>
+                <li data-search="kamel el gazzah — academia.edu profile academia.edu kamel el gazzah — profil academia.edu academia.edu كمال القزاح — ملف academia.edu academia.edu kamel el gazzah — academia.edu 主页 academia.edu kamel el gazzah — academia.edu profili academia.edu https://independent.academia.edu/kamelalgazzah"><a href="https://independent.academia.edu/KamelALGAZZAH" target="_blank" rel="noopener"><strong>Kamel El Gazzah — Academia.edu profile</strong><span>academia.edu</span></a></li>
+                <li data-search="kamel el gazzah — stackoverflow profile stackoverflow.com kamel el gazzah — profil stackoverflow stackoverflow.com كمال القزاح — ملف stackoverflow stackoverflow.com kamel el gazzah — stackoverflow 主页 stackoverflow.com kamel el gazzah — stackoverflow profili stackoverflow.com https://stackoverflow.com/users/6774506/kemal-al-gazzah"><a href="https://stackoverflow.com/users/6774506/kemal-al-gazzah" target="_blank" rel="noopener"><strong>Kamel El Gazzah — StackOverflow profile</strong><span>stackoverflow.com</span></a></li>
+            </ul>
+        </section>
+        <script src="js/resources.js" defer></script>
+        <!-- /smartdna:content -->
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Kamel El Gazzah — All rights reserved.</p>
+    </footer>
+    <script>
+        menu();
+    </script>
+</body>
+
+</html>

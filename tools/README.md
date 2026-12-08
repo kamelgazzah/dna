@@ -15,6 +15,7 @@ Ils prennent tous **le dossier du dépôt en premier argument** : `python tools/
 | `patch_read_also.py` | Ajoute les cartes « À lire aussi » en bas des pages |
 | `add_redirect.py` | Insère le script de redirection selon la langue du navigateur dans les pages anglaises |
 | `fix_pages.py`, `patch_pages.py`, `patch_gen.py`, `patch_gen2.py`, `splice_css.py` | Correctifs ponctuels déjà appliqués (historique) |
+| `new_resource_pages.py` | Crée l'enveloppe HTML (en-tête, menu, pied de page) des pages de ressources déclarées dans `content/site.json` qui n'existent pas encore ; leur contenu est ensuite généré par SmartDNA (V0.7.1) |
 | `check_links.py` | Vérifie que tous les liens internes pointent vers des fichiers existants |
 | `home.css` | Brouillon CSS de l'accueil, intégré depuis dans `styles.css` |
 
