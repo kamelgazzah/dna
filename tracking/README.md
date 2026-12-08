@@ -29,6 +29,10 @@ Ouvrez une fois n'importe quelle page avec `?notrack` à la fin de l'adresse, pa
 `https://kamelgazzah.github.io/dna/index_fr.html?notrack`.
 Votre navigateur n'est plus compté. À refaire sur chaque navigateur et appareil. Pour annuler : `?track`.
 
+Depuis SmartDNA V0.7.5 : **Statistiques de visites → Mes adresses et cet appareil** exclut aussi vos adresses IP
+(maison, travail…) ; l'API répond alors **202** et `js/track.js` n'envoie rien non plus à la feuille Google ni à ipify.
+Le bouton **Ne pas compter cet appareil** y ouvre une page du site avec `?notrack`.
+
 ## Bon à savoir
 
 - **Tant que `ENDPOINT` est vide, rien n'est envoyé.** Les aperçus en local (`file://`) ne sont jamais comptés non plus.

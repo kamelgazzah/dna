@@ -2,7 +2,7 @@
    Logged per page view: date, time (server side), IP, page, title, language, referrer.
    Sent to the site's own API (https://ydna.onrender.com, PostgreSQL) and, during the
    transition, also to the Google Sheet (Apps Script). Set SHEETS_ENDPOINT to "" to stop it.
-   Opt-out: open any page with ?notrack (undo with ?track). */
+   Opt-out: open any page with ?notrack (undo with ?track); SmartDNA can also exclude the owner's IP addresses. */
 (function () {
     var API_ENDPOINT = "https://ydna.onrender.com/api/visits";
     var SHEETS_ENDPOINT = "https://script.google.com/macros/s/AKfycbzPLEABYuNrjJ41-iJ4MfvkJnWcKIoEdz8n-i9PWcKzCuWB--A5awd4nwifz9e1Rvz1iA/exec";
@@ -25,30 +25,35 @@
         ref: document.referrer || ""
     };
 
-    // Fire-and-forget: text/plain + no-cors = no preflight, the visitor never waits
+    // Fire-and-forget: text/plain = "simple" request, no preflight, the visitor never waits
     // (even when the free server is waking up).
-    function post(url, payload) {
+    function post(url, payload, mode) {
         try {
-            fetch(url, {
+            return fetch(url, {
                 method: "POST",
-                mode: "no-cors",
+                mode: mode || "no-cors",
                 headers: { "Content-Type": "text/plain;charset=utf-8" },
                 body: JSON.stringify(payload),
                 keepalive: true
-            }).catch(function () { });
-        } catch (e) { }
+            });
+        } catch (e) { return Promise.reject(e); }
     }
 
-    // 1. Own API: the server reads the IP itself
-    post(API_ENDPOINT, data);
+    // 1. Own API: the server reads the IP itself. Answer 202 = an address of the site owner, not recorded
+    //    (Statistics -> My addresses in SmartDNA); the copy to the Google Sheet is then skipped too.
+    var excluded = post(API_ENDPOINT, data, "cors")
+        .then(function (r) { return r.status === 202; }, function () { return false; });
 
-    // 2. Google Sheet (transition): the IP is fetched from ipify
+    // 2. Google Sheet (transition), after the API answered: the IP is fetched from ipify
     if (SHEETS_ENDPOINT) {
-        fetch("https://api.ipify.org?format=json")
-            .then(function (r) { return r.json(); })
-            .then(function (d) { return d && d.ip; }, function () { return ""; })
-            .then(function (ip) {
-                post(SHEETS_ENDPOINT, { ip: ip || "", page: data.page, title: data.title, lang: data.lang, ref: data.ref });
-            });
+        excluded.then(function (no) {
+            if (no) return;
+            return fetch("https://api.ipify.org?format=json")
+                .then(function (r) { return r.json(); })
+                .then(function (d) { return d && d.ip; }, function () { return ""; })
+                .then(function (ip) {
+                    return post(SHEETS_ENDPOINT, { ip: ip || "", page: data.page, title: data.title, lang: data.lang, ref: data.ref });
+                });
+        }).catch(function () { });
     }
 })();
