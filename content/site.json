@@ -1,0 +1,676 @@
+{
+  "format": 2,
+  "langs": [
+    "en",
+    "fr",
+    "ar",
+    "cn",
+    "tur"
+  ],
+  "pages": [
+    {
+      "id": "j_l192",
+      "files": {
+        "en": "j_l192.html",
+        "fr": "j_l192_fr.html",
+        "ar": "j_l192_ar.html",
+        "cn": "j_l192_cn.html",
+        "tur": "j_l192_tur.html"
+      },
+      "h1": {
+        "en": "J-L192 links & resources",
+        "fr": "Liens et ressources J-L192",
+        "ar": "روابط ومصادر J-L192",
+        "cn": "J-L192 链接与资源",
+        "tur": "J-L192 bağlantıları ve kaynakları"
+      },
+      "intro": {
+        "en": "Essential links, studies and communities for the J-L192 Y-DNA haplogroup.",
+        "fr": "Liens essentiels, études et communautés autour de l’haplogroupe Y-DNA J-L192.",
+        "ar": "روابط أساسية ودراسات ومجموعات حول الهابلوغروب J-L192 للحمض النووي Y-DNA.",
+        "cn": "关于 Y-DNA 单倍群 J-L192 的重要链接、研究与社群。",
+        "tur": "J-L192 Y-DNA haplogrubu için temel bağlantılar, çalışmalar ve topluluklar."
+      },
+      "blocks": [
+        {
+          "gap": true,
+          "id": "articles",
+          "type": "articles",
+          "title": {
+            "en": "My articles",
+            "fr": "Mes articles",
+            "ar": "مقالاتي",
+            "cn": "我的文章",
+            "tur": "Makalelerim"
+          },
+          "intro": {
+            "en": "Longer reads published on Medium (in English).",
+            "fr": "Des lectures plus longues, publiées sur Medium (en anglais).",
+            "ar": "قراءات مطوّلة منشورة على Medium (باللغة الإنجليزية).",
+            "cn": "发表在 Medium 上的长文（英文）。",
+            "tur": "Medium’da yayımlanan uzun okumalar (İngilizce)."
+          },
+          "read": {
+            "en": "Read on Medium",
+            "fr": "Lire sur Medium",
+            "ar": "اقرأ على Medium",
+            "cn": "在 Medium 上阅读",
+            "tur": "Medium’da oku"
+          },
+          "items": [
+            {
+              "id": "the-khorasanians-of-kairouan",
+              "url": "https://medium.com/@kamelgazzah/the-khorasanians-of-kairouan-98b3e8294b99",
+              "icon": "<path d=\"M2.5 21h19\"/><path d=\"M4.5 21V11.5a7.5 7.5 0 0 1 15 0V21\"/><path d=\"M9.5 21v-4.5a2.5 2.5 0 0 1 5 0V21\"/><path d=\"M12 4V2\"/>",
+              "keepCase": false,
+              "tag": {
+                "en": "History",
+                "fr": "Histoire",
+                "ar": "تاريخ",
+                "cn": "历史",
+                "tur": "Tarih"
+              },
+              "title": "The Khorasanians of Kairouan",
+              "titleLang": "en",
+              "sum": {
+                "en": "On the Khorasanian presence in early Islamic Kairouan and what it may tell us about the population history of Tunisia.",
+                "fr": "La présence khorasanienne à Kairouan aux premiers siècles de l’islam, et ce qu’elle peut révéler de l’histoire du peuplement tunisien.",
+                "ar": "الحضور الخراساني في القيروان في القرون الإسلامية الأولى، وما قد يكشفه عن تاريخ سكان تونس.",
+                "cn": "早期伊斯兰时期凯鲁万的呼罗珊人，以及他们对突尼斯人口历史的可能启示。",
+                "tur": "Erken İslam döneminde Kayrevan’daki Horasanlılar ve bunun Tunus nüfus tarihi hakkında söyleyebilecekleri."
+              },
+              "badge": "EN",
+              "added": null
+            },
+            {
+              "id": "searching-for-my-origins-how-a-dna-test-",
+              "url": "https://medium.com/@kamelgazzah/searching-for-my-origins-how-a-dna-test-revealed-hidden-connections-across-continents-4ae9c61098fe",
+              "icon": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"M15.4 15.4 21 21\"/><path class=\"dna-a\" d=\"M8.6 7.4c0 1.6 3.8 1.6 3.8 3.1s-3.8 1.6-3.8 3.1\"/><path class=\"dna-b\" d=\"M12.4 7.4c0 1.6-3.8 1.6-3.8 3.1s3.8 1.6 3.8 3.1\"/>",
+              "keepCase": false,
+              "tag": {
+                "en": "Personal story",
+                "fr": "Récit personnel",
+                "ar": "قصة شخصية",
+                "cn": "个人故事",
+                "tur": "Kişisel hikâye"
+              },
+              "title": "Searching for My Origins: How a DNA Test Revealed Hidden Connections Across Continents",
+              "titleLang": "en",
+              "sum": {
+                "en": "How a magazine read in China in 2008 led to Y-DNA tests, the discovery of L192 and L271, and connections across continents.",
+                "fr": "Comment un magazine lu en Chine en 2008 a mené aux tests Y-DNA, à la découverte de L192 et L271 et à des liens entre continents.",
+                "ar": "كيف قاد مقال في مجلة قُرئ في الصين سنة 2008 إلى اختبارات Y-DNA واكتشاف L192 وL271 وروابط عبر القارات.",
+                "cn": "2008 年在中国读到的一本杂志，如何引出 Y-DNA 检测、L192 与 L271 的发现，以及跨越大陆的联系。",
+                "tur": "2008’de Çin’de okunan bir derginin Y-DNA testlerine, L192 ve L271’in keşfine ve kıtalar arası bağlantılara nasıl yol açtığı."
+              },
+              "badge": "EN",
+              "added": null
+            },
+            {
+              "id": "the-bmac-culture-a-possible-cradle-of-th",
+              "url": "https://medium.com/@kamelgazzah/the-bmac-culture-a-possible-cradle-of-the-paternal-j-l192-lineage-4bf6476fd064",
+              "icon": "<path d=\"M2.5 21h19\"/><path d=\"M4 21V10h2.5V7.5H9V10h2V6h2v4h2V7.5h2.5V10H20v11\"/><path d=\"M10 21v-4.5h4V21\"/>",
+              "keepCase": false,
+              "tag": {
+                "en": "Archaeogenetics",
+                "fr": "Archéogénétique",
+                "ar": "علم الوراثة الأثرية",
+                "cn": "考古遗传学",
+                "tur": "Arkeogenetik"
+              },
+              "title": "The BMAC Culture: A Possible Cradle of the Paternal J-L192 Lineage",
+              "titleLang": "en",
+              "sum": {
+                "en": "Explores the Bronze Age Bactria–Margiana culture of Central Asia as a possible birthplace of the paternal J-L192 lineage.",
+                "fr": "La culture de Bactriane-Margiane (âge du bronze, Asie centrale) comme berceau possible de la lignée paternelle J-L192.",
+                "ar": "ثقافة باكتريا ومرغيانا في العصر البرونزي بآسيا الوسطى كمهد محتمل للسلالة الأبوية J-L192.",
+                "cn": "探讨中亚青铜时代的巴克特里亚—马尔吉阿纳文化是否可能是父系 J-L192 支系的发源地。",
+                "tur": "Orta Asya’daki Tunç Çağı Baktriya–Margiana kültürünün, J-L192 baba soyu hattının olası beşiği olarak incelenmesi."
+              },
+              "badge": "EN",
+              "added": null
+            },
+            {
+              "id": "msaken-s-maternal-lineages-a-genetic-jou",
+              "url": "https://medium.com/@kamelgazzah/msakens-maternal-lineages-a-genetic-journey-through-africa-the-mediterranean-and-eurasia-8f641897700c",
+              "icon": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\" stroke-dasharray=\"2.2 2.2\"/><path d=\"M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2\"/>",
+              "keepCase": true,
+              "tag": {
+                "en": "mtDNA",
+                "fr": "mtDNA",
+                "ar": "mtDNA",
+                "cn": "mtDNA",
+                "tur": "mtDNA"
+              },
+              "title": "Msaken’s Maternal Lineages: A Genetic Journey Through Africa, the Mediterranean and Eurasia",
+              "titleLang": "en",
+              "sum": {
+                "en": "Traces the maternal (mtDNA) lineages found in Msaken across Africa, the Mediterranean and Eurasia.",
+                "fr": "Les lignées maternelles (mtDNA) de Msaken, entre Afrique, Méditerranée et Eurasie.",
+                "ar": "تتبّع السلالات الأمومية (mtDNA) في مساكن عبر أفريقيا والمتوسط وأوراسيا.",
+                "cn": "追溯马萨肯母系（mtDNA）支系在非洲、地中海与欧亚大陆之间的足迹。",
+                "tur": "Msaken’deki anne soy hatlarının (mtDNA) Afrika, Akdeniz ve Avrasya’daki izleri."
+              },
+              "badge": "EN",
+              "added": null
+            },
+            {
+              "id": "one-man-for-17-women-what-happened-to-th",
+              "url": "https://medium.com/@kamelgazzah/one-man-for-17-women-what-happened-to-the-men-of-the-neolithic-fe9d6567a64c",
+              "icon": "<circle cx=\"6\" cy=\"8\" r=\"2.4\"/><path d=\"M2.6 19v-2.2a3.4 3.4 0 0 1 6.8 0V19\"/><circle cx=\"14.5\" cy=\"6.5\" r=\"1.5\"/><circle cx=\"19.5\" cy=\"6.5\" r=\"1.5\"/><circle cx=\"14.5\" cy=\"12\" r=\"1.5\"/><circle cx=\"19.5\" cy=\"12\" r=\"1.5\"/><path d=\"M12.5 17.5h9\"/>",
+              "keepCase": false,
+              "tag": {
+                "en": "Neolithic",
+                "fr": "Néolithique",
+                "ar": "العصر الحجري الحديث",
+                "cn": "新石器时代",
+                "tur": "Neolitik"
+              },
+              "title": "One Man for 17 Women: What Happened to the Men of the Neolithic?",
+              "titleLang": "en",
+              "sum": {
+                "en": "Why male-lineage diversity collapsed during the Neolithic, when roughly one man left descendants for every 17 women.",
+                "fr": "Pourquoi la diversité des lignées masculines s’est effondrée au Néolithique, quand un seul homme laissait une descendance pour 17 femmes.",
+                "ar": "لماذا انهار تنوّع السلالات الذكورية في العصر الحجري الحديث، حين كان رجل واحد يترك نسلًا مقابل 17 امرأة.",
+                "cn": "为何新石器时代男性支系多样性骤降——当时大约每 17 名女性才对应 1 名留下后代的男性。",
+                "tur": "Neolitik dönemde erkek soy çeşitliliğinin neden çöktüğü: kabaca 17 kadına karşı yalnızca bir erkek soy bırakıyordu."
+              },
+              "badge": "EN",
+              "added": null
+            },
+            {
+              "id": "the-salars-of-china-and-msaken-a-clue-to",
+              "url": "https://medium.com/@kamelgazzah/the-salars-of-china-and-msaken-a-clue-toward-ancient-central-asia-b35ca44ed239",
+              "icon": "<circle cx=\"5\" cy=\"17.5\" r=\"2.2\"/><circle cx=\"19\" cy=\"6.5\" r=\"2.2\"/><path d=\"M6.9 16.1c2.4-3.9 3.6-1.6 5.6-4.6s3-3.9 4.6-3.6\" stroke-dasharray=\"2.4 2.4\"/><path d=\"M3 21.5h18\" opacity=\".45\"/>",
+              "keepCase": false,
+              "tag": {
+                "en": "Central Asia",
+                "fr": "Asie centrale",
+                "ar": "آسيا الوسطى",
+                "cn": "中亚",
+                "tur": "Orta Asya"
+              },
+              "title": "The Salars of China and Msaken: A Clue Toward Ancient Central Asia",
+              "titleLang": "en",
+              "sum": {
+                "en": "How a Salar man from Qinghai who shares J-L192 markers with Msaken points toward ancient Central Asia.",
+                "fr": "Comment un Salar du Qinghai partageant des marqueurs J-L192 avec Msaken oriente vers l’Asie centrale ancienne.",
+                "ar": "كيف يشير رجل من السالار في تشينغهاي يشترك مع مساكن في مؤشرات J-L192 إلى آسيا الوسطى القديمة.",
+                "cn": "一位与马萨肯共享 J-L192 标记的青海撒拉族男子，如何将线索指向古代中亚。",
+                "tur": "Msaken ile J-L192 belirteçlerini paylaşan Qinghai’li bir Salar erkeğinin eski Orta Asya’ya nasıl işaret ettiği."
+              },
+              "badge": "EN",
+              "added": null
+            }
+          ]
+        },
+        {
+          "gap": true,
+          "id": "about-haplogroup-j-l192",
+          "type": "text",
+          "title": {
+            "en": "About haplogroup J-L192",
+            "fr": "À propos de l’haplogroupe J-L192",
+            "ar": "حول الهابلوغروب J-L192",
+            "cn": "关于 J-L192 单倍群",
+            "tur": "J-L192 haplogrubu hakkında"
+          },
+          "text": {
+            "en": "Haplogroup J-L192 is a subclade of haplogroup J, part of the larger Y-DNA haplogroup tree. It is primarily found in populations of the Middle East, particularly in Msaken, Tunisia (via J-L271), and in parts of Europe.",
+            "fr": "L’haplogroupe J-L192 est une sous-branche de l’haplogroupe J, au sein de l’arbre des haplogroupes Y-DNA. On le trouve principalement au Moyen-Orient, en particulier à Msaken, en Tunisie (via J-L271), ainsi que dans certaines régions d’Europe.",
+            "ar": "الهابلوغروب J-L192 فرع من الهابلوغروب J ضمن شجرة هابلوغروبات الحمض النووي Y-DNA. يوجد أساسًا لدى شعوب الشرق الأوسط، وخاصة في مساكن بتونس (عبر J-L271)، وفي بعض مناطق أوروبا.",
+            "cn": "J-L192 是 Y-DNA 单倍群树中 J 单倍群的一个下游分支，主要分布于中东人群，尤其是突尼斯马萨肯（通过 J-L271），以及欧洲部分地区。",
+            "tur": "J-L192 haplogrubu, Y-DNA haplogrup ağacındaki J haplogrubunun bir alt koludur. Başta Orta Doğu halklarında, özellikle Tunus’un Msaken kentinde (J-L271 üzerinden) ve Avrupa’nın bazı bölgelerinde görülür."
+          }
+        },
+        {
+          "gap": true,
+          "id": "publications-profiles",
+          "type": "links",
+          "title": {
+            "en": "Publications & profiles",
+            "fr": "Publications et profils",
+            "ar": "منشورات وملفات شخصية",
+            "cn": "论文与个人主页",
+            "tur": "Yayınlar ve profiller"
+          },
+          "items": [
+            {
+              "id": "msaken-tunisia-a-common-paternal-ancesto",
+              "url": "https://researchlakejournals.com/index.php/IJBIC/article/view/292",
+              "title": "Msaken, Tunisia: A Common Paternal Ancestor Confirmed by Y Chromosome DNA Analysis",
+              "titleLang": "en",
+              "label": "researchlakejournals.com",
+              "added": null
+            },
+            {
+              "id": "kamel-el-gazzah-researchgate-profile",
+              "url": "https://www.researchgate.net/profile/Kamel-Gazzah",
+              "title": {
+                "en": "Kamel El Gazzah — ResearchGate profile",
+                "fr": "Kamel El Gazzah — profil ResearchGate",
+                "ar": "كمال القزاح — ملف ResearchGate",
+                "cn": "Kamel El Gazzah — ResearchGate 主页",
+                "tur": "Kamel El Gazzah — ResearchGate profili"
+              },
+              "label": "researchgate.net",
+              "added": null
+            },
+            {
+              "id": "kamel-el-gazzah-academia-edu-profile",
+              "url": "https://independent.academia.edu/KamelALGAZZAH",
+              "title": {
+                "en": "Kamel El Gazzah — Academia.edu profile",
+                "fr": "Kamel El Gazzah — profil Academia.edu",
+                "ar": "كمال القزاح — ملف Academia.edu",
+                "cn": "Kamel El Gazzah — Academia.edu 主页",
+                "tur": "Kamel El Gazzah — Academia.edu profili"
+              },
+              "label": "academia.edu",
+              "added": null
+            },
+            {
+              "id": "kamel-el-gazzah-stackoverflow-profile",
+              "url": "https://stackoverflow.com/users/6774506/kemal-al-gazzah",
+              "title": {
+                "en": "Kamel El Gazzah — StackOverflow profile",
+                "fr": "Kamel El Gazzah — profil StackOverflow",
+                "ar": "كمال القزاح — ملف StackOverflow",
+                "cn": "Kamel El Gazzah — StackOverflow 主页",
+                "tur": "Kamel El Gazzah — StackOverflow profili"
+              },
+              "label": "stackoverflow.com",
+              "added": null
+            }
+          ]
+        },
+        {
+          "gap": false,
+          "id": "trees-projects-databases",
+          "type": "links",
+          "title": {
+            "en": "Trees, projects & databases",
+            "fr": "Arbres, projets et bases de données",
+            "ar": "أشجار ومشاريع وقواعد بيانات",
+            "cn": "谱系树、项目与数据库",
+            "tur": "Ağaçlar, projeler ve veri tabanları"
+          },
+          "items": [
+            {
+              "id": "yfull-tree-for-j-l192",
+              "url": "https://www.yfull.com/tree/J-L192/",
+              "title": {
+                "en": "YFull tree for J-L192",
+                "fr": "Arbre YFull du J-L192",
+                "ar": "شجرة YFull لـ J-L192",
+                "cn": "YFull 的 J-L192 谱系树",
+                "tur": "J-L192 için YFull ağacı"
+              },
+              "label": "yfull.com",
+              "added": null
+            },
+            {
+              "id": "theytree-j-l192",
+              "url": "https://www.theytree.com/tree/J-L192",
+              "title": "TheYtree — J-L192",
+              "label": "theytree.com",
+              "added": null
+            },
+            {
+              "id": "familytreedna-j-l192-project",
+              "url": "https://www.familytreedna.com/groups/j-2-l-1922/about",
+              "title": {
+                "en": "FamilyTreeDNA J-L192 project",
+                "fr": "Projet FamilyTreeDNA J-L192",
+                "ar": "مشروع FamilyTreeDNA لـ J-L192",
+                "cn": "FamilyTreeDNA J-L192 项目",
+                "tur": "FamilyTreeDNA J-L192 projesi"
+              },
+              "label": "familytreedna.com",
+              "added": null
+            },
+            {
+              "id": "your-haplogroup-story-j-l192-familytreed",
+              "url": "https://discover.familytreedna.com/y-dna/J-L192/story",
+              "title": {
+                "en": "Your haplogroup story: J-L192 (FamilyTreeDNA)",
+                "fr": "L’histoire de l’haplogroupe J-L192 (FamilyTreeDNA)",
+                "ar": "قصة الهابلوغروب J-L192 (FamilyTreeDNA)",
+                "cn": "J-L192 单倍群故事（FamilyTreeDNA）",
+                "tur": "J-L192 haplogrup hikâyesi (FamilyTreeDNA)"
+              },
+              "label": "discover.familytreedna.com",
+              "added": null
+            },
+            {
+              "id": "l192-in-ybrowse",
+              "url": "https://ybrowse.org/gb2/gbrowse_details/chrY?ref=chrY;start=6885301;end=6885301;name=L192.2;class=Sequence;feature_id=32824;db_id=chrY%3Adatabase",
+              "title": {
+                "en": "L192 in YBrowse",
+                "fr": "L192 dans YBrowse",
+                "ar": "L192 في YBrowse",
+                "cn": "YBrowse 中的 L192",
+                "tur": "YBrowse’ta L192"
+              },
+              "label": "ybrowse.org",
+              "added": null
+            }
+          ]
+        },
+        {
+          "gap": false,
+          "id": "maps-ancient-dna",
+          "type": "links",
+          "title": {
+            "en": "Maps & ancient DNA",
+            "fr": "Cartes et ADN ancien",
+            "ar": "خرائط وحمض نووي قديم",
+            "cn": "地图与古 DNA",
+            "tur": "Haritalar ve antik DNA"
+          },
+          "items": [
+            {
+              "id": "j-l192-samples-map",
+              "page": "jl192_map",
+              "title": {
+                "en": "J-L192 samples map",
+                "fr": "Carte des échantillons J-L192",
+                "ar": "خريطة عينات J-L192",
+                "cn": "J-L192 样本地图",
+                "tur": "J-L192 örnek haritası"
+              },
+              "label": {
+                "en": "this site",
+                "fr": "ce site",
+                "ar": "هذا الموقع",
+                "cn": "本站",
+                "tur": "bu site"
+              },
+              "added": null
+            },
+            {
+              "id": "theytree-j-l192-map",
+              "url": "https://www.theytree.com/map/J-L192",
+              "title": {
+                "en": "TheYtree — J-L192 map",
+                "fr": "TheYtree — carte du J-L192",
+                "ar": "TheYtree — خريطة J-L192",
+                "cn": "TheYtree — J-L192 地图",
+                "tur": "TheYtree — J-L192 haritası"
+              },
+              "label": "theytree.com",
+              "added": null
+            },
+            {
+              "id": "j-l192-google-map",
+              "url": "https://www.google.com/maps/d/embed?mid=1FcDPJMRJMdEO36f1gV3BEXoY-x5rUyJ8&ehbc=2E312F",
+              "title": {
+                "en": "J-L192 Google map",
+                "fr": "Carte Google du J-L192",
+                "ar": "خريطة Google لـ J-L192",
+                "cn": "J-L192 谷歌地图",
+                "tur": "J-L192 Google haritası"
+              },
+              "label": "google.com/maps",
+              "added": null
+            },
+            {
+              "id": "ancient-dna-samples-uzbekistan",
+              "url": "https://haplotree.info/maps/ancient_dna/slideshow_samples.php?searchcolumn=Country&searchfor=Uzbekistan&ybp=500000,0",
+              "title": {
+                "en": "Ancient DNA samples — Uzbekistan",
+                "fr": "Échantillons d’ADN ancien — Ouzbékistan",
+                "ar": "عينات حمض نووي قديم — أوزبكستان",
+                "cn": "古 DNA 样本 — 乌兹别克斯坦",
+                "tur": "Antik DNA örnekleri — Özbekistan"
+              },
+              "label": "haplotree.info",
+              "added": null
+            }
+          ]
+        },
+        {
+          "gap": false,
+          "id": "scientific-studies",
+          "type": "links",
+          "title": {
+            "en": "Scientific studies",
+            "fr": "Études scientifiques",
+            "ar": "دراسات علمية",
+            "cn": "科学研究",
+            "tur": "Bilimsel çalışmalar"
+          },
+          "items": [
+            {
+              "id": "a-pangenome-reference-of-36-chinese-popu",
+              "url": "https://www.nature.com/articles/s41586-023-06173-7",
+              "title": "A pangenome reference of 36 Chinese populations",
+              "titleLang": "en",
+              "label": "nature.com",
+              "added": null
+            },
+            {
+              "id": "haplotypes-for-13-y-chromosomal-str-loci",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/16293385/",
+              "title": "Haplotypes for 13 Y-chromosomal STR loci in South Tunisian population (Sfax region)",
+              "titleLang": "en",
+              "label": "pubmed.ncbi.nlm.nih.gov",
+              "added": null
+            },
+            {
+              "id": "sousse-extreme-genetic-heterogeneity-in-",
+              "url": "https://www.nature.com/articles/jhg201499",
+              "title": "Sousse: extreme genetic heterogeneity in North Africa",
+              "titleLang": "en",
+              "label": "nature.com",
+              "added": null
+            }
+          ]
+        },
+        {
+          "gap": false,
+          "id": "blogs-msaken",
+          "type": "links",
+          "title": {
+            "en": "Blogs & Msaken",
+            "fr": "Blogs et Msaken",
+            "ar": "مدونات ومساكن",
+            "cn": "博客与马萨肯",
+            "tur": "Bloglar ve Msaken"
+          },
+          "items": [
+            {
+              "id": "l192-blog",
+              "url": "https://l1922.blogspot.com/",
+              "title": {
+                "en": "L192 blog",
+                "fr": "Blog L192",
+                "ar": "مدونة L192",
+                "cn": "L192 博客",
+                "tur": "L192 blogu"
+              },
+              "label": "l1922.blogspot.com",
+              "added": null
+            },
+            {
+              "id": "kamel-el-gazzah-blog",
+              "url": "https://kamelgazzah.blogspot.com/",
+              "title": {
+                "en": "Kamel El Gazzah blog",
+                "fr": "Blog de Kamel El Gazzah",
+                "ar": "مدونة كمال القزاح",
+                "cn": "Kamel El Gazzah 的博客",
+                "tur": "Kamel El Gazzah blogu"
+              },
+              "label": "kamelgazzah.blogspot.com",
+              "added": null
+            },
+            {
+              "id": "msaken-wikipedia",
+              "url": "https://en.wikipedia.org/wiki/M%27saken",
+              "title": {
+                "en": "Msaken — Wikipedia",
+                "fr": "Msaken — Wikipédia",
+                "ar": "مساكن — ويكيبيديا",
+                "cn": "马萨肯 — 维基百科",
+                "tur": "Msaken — Vikipedi"
+              },
+              "label": "wikipedia.org",
+              "added": null
+            }
+          ]
+        },
+        {
+          "gap": false,
+          "id": "discussion-forums",
+          "type": "links",
+          "title": {
+            "en": "Discussion forums",
+            "fr": "Forums de discussion",
+            "ar": "مجموعات النقاش",
+            "cn": "讨论社群",
+            "tur": "Tartışma grupları"
+          },
+          "items": [
+            {
+              "id": "facebook-msaken-dna-group",
+              "url": "https://www.facebook.com/groups/msaken.dna",
+              "title": {
+                "en": "Facebook — Msaken DNA group",
+                "fr": "Facebook — groupe Msaken DNA",
+                "ar": "فيسبوك — مجموعة Msaken DNA",
+                "cn": "Facebook — Msaken DNA 小组",
+                "tur": "Facebook — Msaken DNA grubu"
+              },
+              "label": "facebook.com",
+              "added": null
+            },
+            {
+              "id": "facebook-j-l192-group",
+              "url": "https://www.facebook.com/groups/120916564674602/",
+              "title": {
+                "en": "Facebook — J-L192 group",
+                "fr": "Facebook — groupe J-L192",
+                "ar": "فيسبوك — مجموعة J-L192",
+                "cn": "Facebook — J-L192 小组",
+                "tur": "Facebook — J-L192 grubu"
+              },
+              "label": "facebook.com",
+              "added": null
+            },
+            {
+              "id": "facebook-haplogroup-j2-group",
+              "url": "https://www.facebook.com/groups/2406627768",
+              "title": {
+                "en": "Facebook — Haplogroup J2 group",
+                "fr": "Facebook — groupe haplogroupe J2",
+                "ar": "فيسبوك — مجموعة الهابلوغروب J2",
+                "cn": "Facebook — J2 单倍群小组",
+                "tur": "Facebook — J2 haplogrubu grubu"
+              },
+              "label": "facebook.com",
+              "added": null
+            }
+          ]
+        },
+        {
+          "gap": true,
+          "id": "contact",
+          "type": "contact",
+          "title": {
+            "en": "Contact",
+            "fr": "Contact",
+            "ar": "تواصل",
+            "cn": "联系",
+            "tur": "İletişim"
+          },
+          "href": "mailto:kamelgazzah@gmail.com",
+          "button": {
+            "en": "Send an email",
+            "fr": "Envoyer un e-mail",
+            "ar": "أرسل بريدًا إلكترونيًا",
+            "cn": "发送电子邮件",
+            "tur": "E-posta gönder"
+          }
+        }
+      ],
+      "layout": "resources"
+    },
+    {
+      "id": "jl192_map",
+      "files": {
+        "en": "jl192_map.html",
+        "fr": "jl192_map_fr.html",
+        "ar": "jl192_map_ar.html",
+        "cn": "jl192_map_cn.html",
+        "tur": "jl192_map_tur.html"
+      },
+      "external": true
+    }
+  ],
+  "ui": {
+    "search": {
+      "en": "Search the links…",
+      "fr": "Rechercher dans les liens…",
+      "ar": "ابحث في الروابط…",
+      "cn": "搜索链接…",
+      "tur": "Bağlantılarda ara…"
+    },
+    "sections": {
+      "en": "Sections",
+      "fr": "Rubriques",
+      "ar": "الأقسام",
+      "cn": "栏目",
+      "tur": "Bölümler"
+    },
+    "all": {
+      "en": "All",
+      "fr": "Tout",
+      "ar": "الكل",
+      "cn": "全部",
+      "tur": "Tümü"
+    },
+    "recent": {
+      "en": "What’s new",
+      "fr": "Nouveautés",
+      "ar": "الجديد",
+      "cn": "最新内容",
+      "tur": "Yenilikler"
+    },
+    "isNew": {
+      "en": "New",
+      "fr": "Nouveau",
+      "ar": "جديد",
+      "cn": "新",
+      "tur": "Yeni"
+    },
+    "added": {
+      "en": "added",
+      "fr": "ajouté le",
+      "ar": "أُضيف في",
+      "cn": "添加于",
+      "tur": "eklenme:"
+    },
+    "one": {
+      "en": "{n} result",
+      "fr": "{n} résultat",
+      "ar": "نتيجة واحدة",
+      "cn": "{n} 个结果",
+      "tur": "{n} sonuç"
+    },
+    "many": {
+      "en": "{n} results",
+      "fr": "{n} résultats",
+      "ar": "{n} نتائج",
+      "cn": "{n} 个结果",
+      "tur": "{n} sonuç"
+    },
+    "none": {
+      "en": "No link matches.",
+      "fr": "Aucun lien ne correspond.",
+      "ar": "لا يوجد رابط مطابق.",
+      "cn": "没有匹配的链接。",
+      "tur": "Eşleşen bağlantı yok."
+    }
+  }
+}

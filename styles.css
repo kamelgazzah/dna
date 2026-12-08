@@ -807,3 +807,21 @@ html[dir="rtl"] .read-progress { transform-origin: right; }
   body > article, #main-content > article, body > main { box-shadow: none; border: 0; }
 }
 .article-tag.keep-case { text-transform: none; letter-spacing: .04em; }
+
+/* ========== Resource pages managed from SmartDNA (V0.7.0): search, filters, what's new ========== */
+.res-tools { display: grid; gap: .7rem; margin: .4rem 0 .6rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); box-shadow: var(--shadow-sm); }
+.res-tools[hidden] { display: none; }
+.res-search { width: 100%; box-sizing: border-box; font: 1rem var(--font-sans); padding: .7rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--text); }
+.res-search:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+.res-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.res-chip { font: .85rem var(--font-sans); padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); cursor: pointer; }
+.res-chip:hover { border-color: var(--teal); }
+.res-chip[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+.res-count { margin: 0; font-size: .85rem; color: var(--muted); }
+.res-count:empty { display: none; }
+.res-recent h2::after { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-inline-start: .5rem; border-radius: 50%; background: var(--gold); vertical-align: middle; }
+.res-new { display: inline-block; margin-inline-start: .35rem; padding: .05rem .45rem; border-radius: 999px; background: var(--gold); color: var(--ink); font: 600 .7rem var(--font-sans); font-style: normal; vertical-align: middle; }
+.link-grid .res-date { display: block; font-size: .75rem; color: var(--muted); }
+.link-grid li[hidden], [data-res-section][hidden], #content > section[hidden], .article-card[hidden] { display: none; }
+html[lang="ar"] .res-search, html[lang="ar"] .res-chip { font-family: var(--font-ar); }
+@media (max-width: 700px) { .res-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .2rem; scrollbar-width: thin; } .res-chip { flex: 0 0 auto; } }
