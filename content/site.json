@@ -1384,6 +1384,32 @@
       ]
     },
     {
+      "id": "stories",
+      "files": {
+        "en": "stories_en.html",
+        "fr": "stories_fr.html",
+        "ar": "stories_ar.html",
+        "cn": "stories_cn.html",
+        "tur": "stories_tur.html"
+      },
+      "layout": "stories",
+      "h1": {
+        "en": "Stories",
+        "fr": "Récits",
+        "ar": "روايات",
+        "cn": "故事",
+        "tur": "Hikâyeler"
+      },
+      "intro": {
+        "en": "Stories about the families, tribes and places of Msaken, written by the members of SmartDNA and checked before publication.",
+        "fr": "Récits sur les familles, les tribus et les lieux de Msaken, écrits par les membres de SmartDNA et relus avant publication.",
+        "ar": "روايات عن عائلات مساكن وقبائلها وأماكنها، كتبها أعضاء SmartDNA وروجعت قبل نشرها.",
+        "cn": "关于马萨肯的家族、部落和地点的故事，由 SmartDNA 成员撰写，发布前经过审阅。",
+        "tur": "Msaken'in aileleri, kabileleri ve yerleri hakkında, SmartDNA üyelerinin yazdığı ve yayımlanmadan önce gözden geçirilen hikâyeler."
+      },
+      "blocks": []
+    },
+    {
       "id": "ijbic_paper_msaken",
       "files": {
         "en": "ijbic_paper_msaken.html",

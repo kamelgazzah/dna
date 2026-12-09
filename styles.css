@@ -826,6 +826,30 @@ html[dir="rtl"] .read-progress { transform-origin: right; }
 html[lang="ar"] .res-search, html[lang="ar"] .res-chip { font-family: var(--font-ar); }
 @media (max-width: 700px) { .res-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .2rem; scrollbar-width: thin; } .res-chip { flex: 0 0 auto; } }
 
+/* ---------- « Stories » page (V0.8.5, stories of the SmartDNA Library put on the public site by the admin) ---------- */
+.stories { display: grid; gap: 1.4rem; }
+.story { padding: 1.4rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); box-shadow: var(--shadow-sm); scroll-margin-top: calc(var(--header-h) + 1rem); min-width: 0; overflow-wrap: anywhere; }
+.story[hidden] { display: none; }
+.story > h2 { margin-top: 0; }
+.story-meta { margin: -.3rem 0 .6rem; font-size: .85rem; color: var(--muted); }
+.story-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .8rem; }
+.story-tag { padding: .1rem .6rem; border-radius: 999px; background: var(--sand); color: var(--ink-3); font-size: .8rem; }
+.story-tag-branch { background: rgba(18, 165, 148, .1); color: #0b7d70; }
+.story-summary { font-style: italic; color: var(--ink-3); }
+.story-body { line-height: 1.7; }
+.story-body blockquote { margin: 1rem 0; padding: .2rem 1rem; border-inline-start: 3px solid var(--gold); color: var(--ink-3); }
+.story-body table { border-collapse: collapse; display: block; overflow-x: auto; }
+.story-body th, .story-body td { border: 1px solid var(--line); padding: .35rem .6rem; }
+.story h3 { font-size: 1rem; margin: 1.2rem 0 .4rem; }
+.story-sources { font-size: .9rem; color: var(--muted); padding-inline-start: 1.4rem; }
+.story-top { margin: 1rem 0 0; font-size: .85rem; text-align: end; }
+.story-none { color: var(--muted); }
+.story-toc { margin-bottom: 1.4rem; }
+.story-toc .link-grid span::before { content: none; }
+.story[lang="ar"], html[lang="ar"] .story:not([lang]), html[lang="ar"] .story-ui { font-family: var(--font-ar); }
+html[lang="ar"] .story[lang]:not([lang="ar"]) { font-family: var(--font-sans); }
+@media (max-width: 700px) { .story { padding: 1rem; } }
+
 /* ---------- « Resources » menu (js/scripts.js: addResourcesGroup / initResourcesMenu) ---------- */
 .main-nav .nav-group-btn {
   display: inline-flex; align-items: center; gap: .2rem; white-space: nowrap;
