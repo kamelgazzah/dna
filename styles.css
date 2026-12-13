@@ -1134,3 +1134,5 @@ html[dir="rtl"] .sd-answer { margin: .4rem 2.6rem .4rem 0; }
 .sd-answer .sd-body { margin: .25rem 0 0; padding: 0; }
 .sd-wait { color: var(--muted); font-size: .9rem; }
 @media (max-width: 600px) { .sd-answer, html[dir="rtl"] .sd-answer { margin-inline: 0; } }
+.sd-pager { display: block; margin: 1rem auto 0; }
+.sd-pager[hidden], .sd-list > li[hidden] { display: none; }

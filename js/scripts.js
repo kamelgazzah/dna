@@ -97,7 +97,9 @@ const menu = () => {
 const DEFAULT_API = "https://ydna.onrender.com";
 window.siteConfig = window.siteConfig || fetch("site-config.json", { cache: "no-cache" })
     .then(r => (r.ok ? r.json() : {})).catch(() => ({}))
-    .then(c => ({ ...c, api: String((c && c.api) || DEFAULT_API).replace(/\/+$/, "") }));
+    .then(c => ({ ...c, api: String((c && c.api) || DEFAULT_API).replace(/\/+$/, "") }))
+    // site opened locally (localhost / 127.0.0.1): the local SmartDNA ("localApi" in site-config.json, default port 3001)
+    .then(c => (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? { ...c, api: String(c.localApi || "http://localhost:3001").replace(/\/+$/, "") } : c));
 
 const SMARTDNA_TIP = { en: "SmartDNA, the members’ space: why register", fr: "SmartDNA, l’espace des membres : pourquoi s’inscrire", ar: "SmartDNA، فضاء الأعضاء: لماذا تسجّل", zh: "SmartDNA 会员空间：为什么要注册", tr: "SmartDNA üye alanı: neden kayıt olmalı" };
 
@@ -476,7 +478,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // V0.8.19: share, reactions and comments at the bottom of the page (js/social.js)
     if ((document.getElementById("content") || document.querySelector("main")) && !document.querySelector("script[src^='js/social.js']")) {
         const s = document.createElement("script");
-        s.src = "js/social.js?v=4"; s.defer = true;
+        s.src = "js/social.js?v=5"; s.defer = true;
         document.body.appendChild(s);
     }
     const y = document.getElementById("year");

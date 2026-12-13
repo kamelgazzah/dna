@@ -44,7 +44,12 @@
     //    (Statistics -> My addresses in SmartDNA); the copy to the Google Sheet is then skipped too.
     if (!window.siteConfig) window.siteConfig = fetch("site-config.json", { cache: "no-cache" })
         .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
-        .then(function (c) { c = c || {}; c.api = String(c.api || DEFAULT_API).replace(/\/+$/, ""); return c; });
+        .then(function (c) {
+            c = c || {}; c.api = String(c.api || DEFAULT_API).replace(/\/+$/, "");
+            // site opened locally (localhost / 127.0.0.1): the local SmartDNA ("localApi", default port 3001)
+            if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) c.api = String(c.localApi || "http://localhost:3001").replace(/\/+$/, "");
+            return c;
+        });
     var excluded = window.siteConfig.then(function (c) { return post(c.api + "/api/visits", data, "cors"); })
         .then(function (r) { return r.status === 202; }, function () { return false; });
 
