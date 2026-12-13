@@ -1163,3 +1163,38 @@ html[dir="rtl"] .sd-answer { margin: .4rem 2.6rem .4rem 0; }
   .sd-top-date { font-size: .76rem; }
 }
 @media print { .sd-topwrap { display: none !important; } }
+
+/* ---------- Salar page (salar_cn.html): labels of the nature of each statement, key figures, contents, invitation ---------- */
+.sl-page .sl-hero { text-align: center; margin-bottom: 1.2rem; }
+.sl-page .sl-hero .kicker { color: var(--teal); font-weight: 600; letter-spacing: .04em; margin: 0 0 .3rem; }
+.sl-page .sl-sub { font-size: 1.12rem; color: #445566; max-width: 40rem; margin: .4rem auto 1rem; }
+.sl-facts { list-style: none; padding: 0; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; max-width: 52rem; text-align: start; }
+.sl-facts li { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; display: flex; flex-direction: column; gap: .2rem; }
+.sl-facts strong { font-size: 1.25rem; color: var(--ink); }
+.sl-facts span { font-size: .86rem; color: #556677; line-height: 1.45; }
+.sl-legend { font-size: .9rem; color: #556677; border-inline-start: 3px solid var(--gold); padding: .1rem .8rem; margin: 1rem 0; }
+.sl-legend p { margin: .2rem 0; }
+.sl-tag { display: inline-block; font-size: .74rem; font-weight: 700; line-height: 1.5; padding: 0 .45rem; border-radius: 999px; vertical-align: .08em; white-space: nowrap; border: 1px solid transparent; }
+.sl-obs { background: #e3f6f3; color: #0b6b5f; border-color: #b7e6de; }
+.sl-pub { background: #e6eefb; color: #1f4f9a; border-color: #c3d4f2; }
+.sl-hyp { background: #fdf1dc; color: #8a5a00; border-color: #f0d6a4; }
+.sl-hist { background: #f3e9f7; color: #6b3a86; border-color: #dfc9ea; }
+.sl-open { background: #fde8e6; color: #9b2c22; border-color: #f4c4be; }
+.sl-toc { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .7rem 1rem; margin: 1rem 0 1.4rem; font-size: .92rem; }
+.sl-toc ol { margin: .4rem 0 0; padding-inline-start: 1.3rem; columns: 2; column-gap: 2rem; }
+.sl-toc li { margin: .15rem 0; break-inside: avoid; }
+.sl-page section { scroll-margin-top: 5rem; }
+.sl-fig { margin: 1rem 0; }
+.sl-fig img { border-radius: 12px; width: 100%; height: auto; }
+.sl-fig figcaption { font-size: .85rem; color: #667788; text-align: center; margin-top: .3rem; }
+.sl-page details { border: 1px solid var(--line); border-radius: 10px; padding: .55rem .8rem; margin: .5rem 0; background: #fff; }
+.sl-page summary { cursor: pointer; font-weight: 600; }
+.sl-page details p { margin: .5rem 0 .1rem; }
+.sl-cta { margin: 2rem 0 1rem; padding: 1.3rem 1.2rem; border-radius: 16px; background: linear-gradient(135deg, #0f2a40, #134a4f); color: #eef4f8; text-align: center; }
+.sl-cta h2 { color: #f4d58d; margin-top: 0; }
+.sl-cta p { margin: .3rem 0; }
+.sl-cta-btns { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin: 1rem 0 .6rem; }
+.sl-cta .sl-note { font-size: .82rem; opacity: .85; max-width: 38rem; margin: .4rem auto 0; }
+.sl-cta strong { color: #fff; }
+@media (max-width: 900px) { .sl-facts { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .sl-facts { gap: .5rem; } .sl-facts li { padding: .55rem .6rem; } .sl-facts strong { font-size: 1.05rem; } .sl-facts span { font-size: .8rem; } .sl-toc ol { columns: 1; } .sl-cta-btns .btn { flex: 1 1 45%; justify-content: center; white-space: nowrap; font-size: .92rem; padding-inline: .6rem; } }

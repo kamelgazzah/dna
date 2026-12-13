@@ -197,6 +197,15 @@
         }
         p.hidden = false;
     }
+    // links of a page that open the comment / question form or share the page: <a href="#comments" data-sd-go="question">
+    // (data-sd-go = comment | question | share; without this script they still lead to the comments)
+    document.addEventListener("click", e => {
+        const a = e.target.closest && e.target.closest("[data-sd-go]");
+        if (!a) return;
+        e.preventDefault();
+        if (a.dataset.sdGo === "share") cardShare(a, pageUrl, document.title);
+        else goComment(a.dataset.sdGo === "question" ? "question" : "comment");
+    });
     function topBar(title, dark) {
         const bar = el("div", "sd-top" + (dark ? " sd-top-dark" : ""));
         const sh = el("div", "sd-top-share");
