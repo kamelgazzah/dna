@@ -1,3 +1,4 @@
 # Search index: built by the GitHub Action at deploy time (python tools/build_search_index.py . to build it locally)
 search/
 test.html
+version.json

@@ -1,6 +1,6 @@
 # Builds the site search index and deploys the site to GitHub Pages.
 # The index (search/index_<lang>.json) is NOT kept in git: it is rebuilt here at every push,
-# so no automatic commit is pushed back to main (no more "pull first" after each push).
+# as is version.json (version = number of commits, date of the last commit), so no automatic commit is pushed back to main (no more "pull first" after each push).
 # Requires: Settings > Pages > Source = "GitHub Actions".
 name: Search index and Pages deploy
 
@@ -27,11 +27,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # full history: the version number is the number of commits
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Build the search index
         run: python tools/build_search_index.py .
+      - name: Version and date of the site (shown in the header)
+        run: echo "{\"version\":\"v$(git rev-list --count HEAD)\",\"date\":\"$(git log -1 --format=%cs)\"}" > version.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -4,7 +4,8 @@
    transition, also to the Google Sheet (Apps Script). Set SHEETS_ENDPOINT to "" to stop it.
    Opt-out: open any page with ?notrack (undo with ?track); SmartDNA can also exclude the owner's IP addresses. */
 (function () {
-    var API_ENDPOINT = "https://ydna.onrender.com/api/visits";
+    // V0.8.18: address of the API read from site-config.json (published from SmartDNA); same promise as js/scripts.js
+    var DEFAULT_API = "https://ydna.onrender.com";
     var SHEETS_ENDPOINT = "https://script.google.com/macros/s/AKfycbzPLEABYuNrjJ41-iJ4MfvkJnWcKIoEdz8n-i9PWcKzCuWB--A5awd4nwifz9e1Rvz1iA/exec";
 
     try {
@@ -41,7 +42,10 @@
 
     // 1. Own API: the server reads the IP itself. Answer 202 = an address of the site owner, not recorded
     //    (Statistics -> My addresses in SmartDNA); the copy to the Google Sheet is then skipped too.
-    var excluded = post(API_ENDPOINT, data, "cors")
+    if (!window.siteConfig) window.siteConfig = fetch("site-config.json", { cache: "no-cache" })
+        .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+        .then(function (c) { c = c || {}; c.api = String(c.api || DEFAULT_API).replace(/\/+$/, ""); return c; });
+    var excluded = window.siteConfig.then(function (c) { return post(c.api + "/api/visits", data, "cors"); })
         .then(function (r) { return r.status === 202; }, function () { return false; });
 
     // 2. Google Sheet (transition), after the API answered: the IP is fetched from ipify

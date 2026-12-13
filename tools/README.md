@@ -17,6 +17,7 @@ Ils prennent tous **le dossier du dépôt en premier argument** : `python tools/
 | `fix_pages.py`, `patch_pages.py`, `patch_gen.py`, `patch_gen2.py`, `splice_css.py` | Correctifs ponctuels déjà appliqués (historique) |
 | `new_resource_pages.py` | Crée l'enveloppe HTML (en-tête, menu, pied de page) des pages de ressources déclarées dans `content/site.json` qui n'existent pas encore ; leur contenu est ensuite généré par SmartDNA (V0.7.1) |
 | `build_search_index.py` | Construit l'index de la recherche du site (`search/index_<langue>.json`, hors git) ; lancé par la GitHub Action `search-index.yml` à chaque push, qui publie ensuite le site sur GitHub Pages. |
+| `gen_smartdna.py` | Génère `smartdna_<langue>.html` (5 langues) : présentation de SmartDNA et des avantages de l’inscription ; textes dans le script. |
 | `check_links.py` | Vérifie que tous les liens internes pointent vers des fichiers existants |
 | `home.css` | Brouillon CSS de l'accueil, intégré depuis dans `styles.css` |
 

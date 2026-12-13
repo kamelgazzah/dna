@@ -12,7 +12,7 @@ const LANGS = [
 /* Pages that exist in every language: <family>_<suffix>.html.
    For BARE_EN families the English version has no suffix (index.html, j_l192.html, ...). */
 const LOCALIZED_FAMILIES = ["index", "intro", "search", "salar", "ijbic_paper_msaken", "j_l192", "jl192_map", "privacy",
-    "ftdna_projects", "dna_tests", "scientific_articles", "my_articles", "stories"];
+    "ftdna_projects", "dna_tests", "scientific_articles", "my_articles", "stories", "smartdna"];
 
 /* « Resources » menu: replaces the J-L192 links item of the page's <nav> (pages managed from SmartDNA) */
 const RESOURCES = {
@@ -92,6 +92,54 @@ const menu = () => {
         .catch(err => console.error("Erreur chargement du header :", err));
 };
 
+/* Settings published from SmartDNA (Administration → Site public → Connexion): address of the API used by the site.
+   Moving the API to another host = change it there, nothing to edit here. Same promise as js/track.js. */
+const DEFAULT_API = "https://ydna.onrender.com";
+window.siteConfig = window.siteConfig || fetch("site-config.json", { cache: "no-cache" })
+    .then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    .then(c => ({ ...c, api: String((c && c.api) || DEFAULT_API).replace(/\/+$/, "") }));
+
+const SMARTDNA_TIP = { en: "SmartDNA, the members’ space: why register", fr: "SmartDNA, l’espace des membres : pourquoi s’inscrire", ar: "SmartDNA، فضاء الأعضاء: لماذا تسجّل", zh: "SmartDNA 会员空间：为什么要注册", tr: "SmartDNA üye alanı: neden kayıt olmalı" };
+
+/* Links to the app (data-app-link="/signup"…): address from site-config.json ("app", else "api") */
+function initAppLinks() {
+    const links = document.querySelectorAll("[data-app-link]");
+    if (!links.length) return;
+    window.siteConfig.then(c => {
+        const base = String(c.app || c.api).replace(/\/+$/, "");
+        links.forEach(a => { a.href = base + a.getAttribute("data-app-link"); });
+    });
+}
+
+const VIEWS = { en: "views", fr: "vues", ar: "مشاهدة", zh: "次浏览", tr: "görüntülenme" };
+
+/* Under the brand: views of this page (all its languages) · version and date of the site (version.json, written by the
+   GitHub Action at each deployment; absent in a local copy → nothing shown) */
+function initSiteMeta(info) {
+    const box = document.querySelector(".brand-text");
+    if (!box) return;
+    const code = info.lang.code;
+    const meta = document.createElement("span");
+    meta.className = "site-meta";
+    const parts = { views: "", version: "" };
+    const render = () => { meta.textContent = [parts.views, parts.version].filter(Boolean).join(" · "); meta.hidden = !meta.textContent; };
+    box.appendChild(meta);
+    render();
+    fetch("version.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : null)).then(v => {
+        if (!v || !v.version) return;
+        const d = v.date ? new Date(v.date + "T12:00:00Z").toLocaleDateString(code) : "";
+        parts.version = [v.version, d].filter(Boolean).join(" · ");
+        render();
+    }).catch(() => { });
+    const page = location.pathname.split("/").pop() || "index.html";
+    window.siteConfig.then(c => fetch(c.api + "/api/visits/count?page=" + encodeURIComponent(page)))
+        .then(r => (r.ok ? r.json() : null)).then(d => {
+            if (!d || typeof d.views !== "number") return;
+            parts.views = "👁 " + d.views.toLocaleString(code) + " " + (VIEWS[code] || VIEWS.en);
+            render();
+        }).catch(() => { });
+}
+
 function buildHeader() {
     const info = pageInfo();
     const ui = UI[info.lang.code] || UI.en;
@@ -103,6 +151,10 @@ function buildHeader() {
     const sub = document.querySelector(".brand-sub");
     if (title) title.textContent = ui.title;
     if (sub) sub.textContent = ui.sub;
+    initSiteMeta(info);
+    // SmartDNA button: page explaining the members' space, in the current language
+    const sdb = document.getElementById("smartdnaBtn");
+    if (sdb) { sdb.href = urlFor("smartdna", info.lang); sdb.title = SMARTDNA_TIP[info.lang.code] || SMARTDNA_TIP.en; }
     document.querySelectorAll("[data-i18n]").forEach(el => {
         const k = el.getAttribute("data-i18n");
         if (ui[k]) el.textContent = ui[k];
@@ -399,87 +451,6 @@ function initReveal() {
     els.forEach(el => io.observe(el));
 }
 
-/* ---------- Animated DNA double helix (home hero) ---------- */
-function initHelix() {
-    const canvas = document.getElementById("helix");
-    if (!canvas || !canvas.getContext) return;
-    const ctx = canvas.getContext("2d");
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0, h = 0, dpr = 1, t = 0, running = true, raf = 0;
-
-    const resize = () => {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const r = canvas.getBoundingClientRect();
-        w = r.width; h = r.height;
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        draw();
-    };
-
-    const draw = () => {
-        ctx.clearRect(0, 0, w, h);
-        const cx = w * 0.55;
-        const amp = Math.min(w * 0.28, 150);
-        const step = 22;
-        const turns = 0.018;
-        const pts = [];
-        for (let y = -20; y < h + 20; y += step) {
-            const phase = y * turns + t;
-            const s = Math.sin(phase), c = Math.cos(phase);
-            pts.push({ y, x1: cx + s * amp, x2: cx - s * amp, z: c });
-        }
-        // rungs
-        pts.forEach(p => {
-            const a = 0.10 + 0.22 * (1 - Math.abs(p.z));
-            const g = ctx.createLinearGradient(p.x1, p.y, p.x2, p.y);
-            g.addColorStop(0, `rgba(94,234,212,${a})`);
-            g.addColorStop(1, `rgba(243,208,138,${a})`);
-            ctx.strokeStyle = g;
-            ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.moveTo(p.x1, p.y); ctx.lineTo(p.x2, p.y); ctx.stroke();
-        });
-        // strands
-        const strand = (key, color) => {
-            ctx.beginPath();
-            pts.forEach((p, i) => (i ? ctx.lineTo(p[key], p.y) : ctx.moveTo(p[key], p.y)));
-            ctx.strokeStyle = color; ctx.lineWidth = 2.2; ctx.stroke();
-        };
-        strand("x1", "rgba(94,234,212,.55)");
-        strand("x2", "rgba(243,208,138,.55)");
-        // nucleotides
-        pts.forEach(p => {
-            const front = p.z > 0;
-            const r1 = 3 + 2.5 * ((p.z + 1) / 2);
-            const r2 = 3 + 2.5 * ((1 - p.z) / 2);
-            ctx.fillStyle = `rgba(94,234,212,${front ? 0.95 : 0.45})`;
-            ctx.beginPath(); ctx.arc(p.x1, p.y, r1, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = `rgba(243,208,138,${front ? 0.45 : 0.95})`;
-            ctx.beginPath(); ctx.arc(p.x2, p.y, r2, 0, Math.PI * 2); ctx.fill();
-        });
-    };
-
-    const loop = () => {
-        if (!running) return;
-        t += 0.012;
-        draw();
-        raf = requestAnimationFrame(loop);
-    };
-
-    window.addEventListener("resize", resize);
-    resize();
-    if (reduce) return;
-    if ("IntersectionObserver" in window) {
-        new IntersectionObserver(([e]) => {
-            running = e.isIntersecting;
-            cancelAnimationFrame(raf);
-            if (running) loop();
-        }).observe(canvas);
-    } else {
-        loop();
-    }
-}
-
 /* ---------- "About the project" dialog (home) ---------- */
 function initAboutDialog() {
     const dlg = document.getElementById("aboutDialog");
@@ -500,8 +471,8 @@ function initAboutDialog() {
 
 document.addEventListener("DOMContentLoaded", () => {
     initReveal();
-    initHelix();
     initAboutDialog();
+    initAppLinks();
     const y = document.getElementById("year");
     if (y) y.textContent = new Date().getFullYear();
 });
