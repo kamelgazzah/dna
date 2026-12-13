@@ -473,6 +473,12 @@ document.addEventListener("DOMContentLoaded", () => {
     initReveal();
     initAboutDialog();
     initAppLinks();
+    // V0.8.19: share, reactions and comments at the bottom of the page (js/social.js)
+    if (document.getElementById("content") && !document.querySelector("script[src^='js/social.js']")) {
+        const s = document.createElement("script");
+        s.src = "js/social.js?v=1"; s.defer = true;
+        document.body.appendChild(s);
+    }
     const y = document.getElementById("year");
     if (y) y.textContent = new Date().getFullYear();
 });

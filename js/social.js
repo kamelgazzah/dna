@@ -1,0 +1,335 @@
+/* V0.8.19 — Share, reactions and comments at the bottom of every page, plus a share button on each article / link card.
+   Loaded by js/scripts.js. Data: the SmartDNA API (address from site-config.json); settings, hiding and blocking are
+   done in SmartDNA → Administration → Site public → Commentaires et réactions. Comments appear at once (no prior
+   moderation). Nothing here sends data to Facebook, X… until the visitor clicks one of their buttons (plain links,
+   no third-party script). Visitor = random id kept in this browser (reactions, reports); the name is remembered too. */
+(function () {
+    "use strict";
+    const main = document.getElementById("content") || document.querySelector("main");
+    if (!main || window.__socialLoaded) return;
+    window.__socialLoaded = true;
+
+    const L = (document.documentElement.lang || "en").toLowerCase().slice(0, 2);
+    const LANG = ["en", "fr", "ar", "zh", "tr"].includes(L) ? L : "en";
+    const T = {
+        en: { share: "Share", copy: "Copy the link", copied: "Link copied", email: "E-mail", react: "Your reaction", comments: "Comments", none: "No comments yet: be the first!", name: "Your name", message: "Your comment", send: "Publish", sending: "Sending…", reply: "Reply", cancel: "Cancel", report: "Report", reported: "Reported, thank you", reportQ: "Report this comment to the administrator?", notice: "Comments are public and appear at once. Do not post DNA results or personal data of other people.", eName: "Please enter your name (2 characters at least).", eMsg: "Please write a comment.", eLinks: "Two links at most per comment.", eBlocked: "Comments from your connection are not accepted.", eRate: "Too many messages: please try again later.", eNet: "The server does not answer: please try again in a minute.", replyTo: "Reply to", shareCard: "Share this link", lang: { en: "English", fr: "French", ar: "Arabic", zh: "Chinese", tr: "Turkish" } },
+        fr: { share: "Partager", copy: "Copier le lien", copied: "Lien copié", email: "E-mail", react: "Votre réaction", comments: "Commentaires", none: "Aucun commentaire pour l’instant : soyez le premier !", name: "Votre nom", message: "Votre commentaire", send: "Publier", sending: "Envoi…", reply: "Répondre", cancel: "Annuler", report: "Signaler", reported: "Signalé, merci", reportQ: "Signaler ce commentaire à l’administrateur ?", notice: "Les commentaires sont publics et s’affichent tout de suite. Ne publiez pas de résultats ADN ni de données personnelles d’autres personnes.", eName: "Indiquez votre nom (2 caractères au moins).", eMsg: "Écrivez un commentaire.", eLinks: "Deux liens au plus par commentaire.", eBlocked: "Les commentaires depuis votre connexion ne sont pas acceptés.", eRate: "Trop de messages : réessayez plus tard.", eNet: "Le serveur ne répond pas : réessayez dans une minute.", replyTo: "Réponse à", shareCard: "Partager ce lien", lang: { en: "anglais", fr: "français", ar: "arabe", zh: "chinois", tr: "turc" } },
+        ar: { share: "مشاركة", copy: "نسخ الرابط", copied: "تم نسخ الرابط", email: "البريد الإلكتروني", react: "تفاعلك", comments: "التعليقات", none: "لا توجد تعليقات بعد: كن أول من يعلّق!", name: "اسمك", message: "تعليقك", send: "نشر", sending: "جارٍ الإرسال…", reply: "رد", cancel: "إلغاء", report: "إبلاغ", reported: "تم الإبلاغ، شكرًا", reportQ: "إبلاغ المشرف عن هذا التعليق؟", notice: "التعليقات عامة وتظهر فورًا. لا تنشر نتائج الحمض النووي ولا بيانات شخصية لأشخاص آخرين.", eName: "أدخل اسمك (حرفان على الأقل).", eMsg: "اكتب تعليقًا.", eLinks: "رابطان على الأكثر في كل تعليق.", eBlocked: "لا تُقبل التعليقات من اتصالك.", eRate: "رسائل كثيرة: أعد المحاولة لاحقًا.", eNet: "الخادم لا يستجيب: أعد المحاولة بعد دقيقة.", replyTo: "ردًا على", shareCard: "مشاركة هذا الرابط", lang: { en: "الإنجليزية", fr: "الفرنسية", ar: "العربية", zh: "الصينية", tr: "التركية" } },
+        zh: { share: "分享", copy: "复制链接", copied: "链接已复制", email: "电子邮件", react: "您的反应", comments: "评论", none: "还没有评论：来做第一个吧！", name: "您的名字", message: "您的评论", send: "发布", sending: "发送中…", reply: "回复", cancel: "取消", report: "举报", reported: "已举报，谢谢", reportQ: "向管理员举报这条评论？", notice: "评论是公开的，并会立即显示。请勿发布 DNA 检测结果或他人的个人信息。", eName: "请输入您的名字（至少 2 个字符）。", eMsg: "请写下评论。", eLinks: "每条评论最多两个链接。", eBlocked: "不接受来自您网络连接的评论。", eRate: "消息过多：请稍后再试。", eNet: "服务器没有响应：请一分钟后再试。", replyTo: "回复", shareCard: "分享此链接", lang: { en: "英语", fr: "法语", ar: "阿拉伯语", zh: "中文", tr: "土耳其语" } },
+        tr: { share: "Paylaş", copy: "Bağlantıyı kopyala", copied: "Bağlantı kopyalandı", email: "E-posta", react: "Tepkiniz", comments: "Yorumlar", none: "Henüz yorum yok: ilk yorumu siz yazın!", name: "Adınız", message: "Yorumunuz", send: "Yayımla", sending: "Gönderiliyor…", reply: "Yanıtla", cancel: "İptal", report: "Bildir", reported: "Bildirildi, teşekkürler", reportQ: "Bu yorum yöneticiye bildirilsin mi?", notice: "Yorumlar herkese açıktır ve hemen görünür. DNA sonuçlarını ya da başkalarının kişisel verilerini paylaşmayın.", eName: "Lütfen adınızı yazın (en az 2 karakter).", eMsg: "Lütfen bir yorum yazın.", eLinks: "Yorum başına en fazla iki bağlantı.", eBlocked: "Bağlantınızdan gelen yorumlar kabul edilmiyor.", eRate: "Çok fazla mesaj: lütfen daha sonra tekrar deneyin.", eNet: "Sunucu yanıt vermiyor: bir dakika sonra tekrar deneyin.", replyTo: "Yanıt:", shareCard: "Bu bağlantıyı paylaş", lang: { en: "İngilizce", fr: "Fransızca", ar: "Arapça", zh: "Çince", tr: "Türkçe" } }
+    }[LANG];
+    const EMOJI_NAMES = {
+        en: { "👍": "Like", "❤️": "Love", "😮": "Wow", "😂": "Haha", "👏": "Bravo", "🧬": "Insightful" },
+        fr: { "👍": "J’aime", "❤️": "J’adore", "😮": "Wouah", "😂": "Haha", "👏": "Bravo", "🧬": "Instructif" },
+        ar: { "👍": "أعجبني", "❤️": "أحببته", "😮": "واو", "😂": "هاها", "👏": "برافو", "🧬": "مفيد" },
+        zh: { "👍": "赞", "❤️": "喜爱", "😮": "哇", "😂": "哈哈", "👏": "鼓掌", "🧬": "有启发" },
+        tr: { "👍": "Beğen", "❤️": "Bayıldım", "😮": "Vay", "😂": "Haha", "👏": "Bravo", "🧬": "Öğretici" }
+    }[LANG];
+    const ename = e => EMOJI_NAMES[e] || e;
+
+    const page = location.pathname.split("/").pop() || "index.html";
+    const store = {
+        get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+        set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+    };
+    let visitor = store.get("sdVisitor");
+    if (!visitor || !/^[\w-]{8,64}$/.test(visitor)) {
+        visitor = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12)).replace(/[^\w-]/g, "");
+        store.set("sdVisitor", visitor);
+    }
+    const reportedSet = new Set(JSON.parse(store.get("sdReported") || "[]"));
+
+    const cfg = window.siteConfig || fetch("site-config.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+        .then(c => ({ ...c, api: String((c && c.api) || "https://ydna.onrender.com").replace(/\/+$/, "") }));
+    const call = (path, body) => cfg.then(c => fetch(c.api + "/api/social" + path, body
+        ? { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) }
+        : { cache: "no-store" }));
+
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+    /* ---------- Share ---------- */
+    const ICONS = {
+        facebook: '<svg viewBox="0 0 24 24"><path d="M22.68 0H1.32C.6 0 0 .6 0 1.33v21.34C0 23.4.6 24 1.32 24h11.5v-9.3H9.69v-3.62h3.13V8.41c0-3.1 1.9-4.79 4.66-4.79 1.32 0 2.46.1 2.79.14v3.24h-1.92c-1.5 0-1.79.72-1.79 1.77v2.31h3.59l-.47 3.62h-3.12V24h6.12c.73 0 1.32-.6 1.32-1.33V1.33C24 .6 23.4 0 22.68 0z"/></svg>',
+        x: '<svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>',
+        whatsapp: '<svg viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 00-8.5 14.98L2 22l5.17-1.5A9.9 9.9 0 1012.04 2zm5.8 14.03c-.25.7-1.44 1.33-2 1.38-.51.05-1 .24-3.37-.7-2.85-1.13-4.66-4.05-4.8-4.24-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.35.25-.28.56-.35.74-.35l.53.01c.17 0 .4-.06.63.48.24.56.8 1.95.87 2.09.07.14.12.3.02.49-.09.19-.14.3-.28.47-.14.16-.3.36-.42.49-.14.14-.29.29-.12.57.16.28.73 1.2 1.57 1.95 1.08.96 1.99 1.26 2.27 1.4.28.14.45.12.61-.07.17-.19.7-.82.89-1.1.19-.28.37-.23.63-.14.26.09 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.68-.18 1.37z"/></svg>',
+        linkedin: '<svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
+        telegram: '<svg viewBox="0 0 24 24"><path d="M21.94 4.3l-3.16 14.9c-.24 1.05-.86 1.31-1.74.82l-4.8-3.54-2.32 2.23c-.26.26-.47.47-.96.47l.34-4.9 8.92-8.06c.39-.35-.08-.54-.6-.19L6.6 13l-4.75-1.48c-1.03-.32-1.05-1.03.22-1.53L20.6 2.86c.86-.32 1.61.2 1.34 1.44z"/></svg>',
+        email: '<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>',
+        copy: '<svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 00-2 2v14h2V3h12V1zm3 4H8a2 2 0 00-2 2v14a2 2 0 002 2h11a2 2 0 002-2V7a2 2 0 00-2-2zm0 16H8V7h11v14z"/></svg>',
+        share: '<svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 1015 5c0 .24.04.47.09.7L8.04 9.81a3 3 0 100 4.38l7.12 4.16c-.05.21-.08.43-.08.65a2.92 2.92 0 102.92-2.92z"/></svg>'
+    };
+    function targets(url, text) {
+        const u = encodeURIComponent(url), t = encodeURIComponent(text);
+        return [
+            ["facebook", "Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + u],
+            ["x", "X", "https://x.com/intent/post?url=" + u + "&text=" + t],
+            ["whatsapp", "WhatsApp", "https://wa.me/?text=" + t + "%20" + u],
+            ["linkedin", "LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + u],
+            ["telegram", "Telegram", "https://t.me/share/url?url=" + u + "&text=" + t],
+            ["email", T.email, "mailto:?subject=" + t + "&body=" + t + "%0A" + u]
+        ];
+    }
+    function toast(msg) {
+        const n = el("div", "sd-toast", msg);
+        n.setAttribute("role", "status");
+        document.body.appendChild(n);
+        setTimeout(() => n.classList.add("on"), 10);
+        setTimeout(() => { n.classList.remove("on"); setTimeout(() => n.remove(), 300); }, 2200);
+    }
+    function copy(url) {
+        const done = () => toast(T.copied);
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, () => prompt(T.copy, url));
+        else prompt(T.copy, url);
+    }
+    function shareButtons(url, text, withNative) {
+        const box = el("div", "sd-share-btns");
+        if (withNative && navigator.share) {
+            const b = el("button", "sd-sh sd-sh-native");
+            b.type = "button"; b.innerHTML = ICONS.share; b.appendChild(el("span", null, T.share));
+            b.addEventListener("click", () => navigator.share({ title: text, url }).catch(() => { }));
+            box.appendChild(b);
+        }
+        for (const [k, label, href] of targets(url, text)) {
+            const a = el("a", "sd-sh sd-sh-" + k);
+            a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; a.title = label; a.setAttribute("aria-label", label);
+            a.innerHTML = ICONS[k];
+            box.appendChild(a);
+        }
+        const c = el("button", "sd-sh sd-sh-copy");
+        c.type = "button"; c.title = T.copy; c.setAttribute("aria-label", T.copy); c.innerHTML = ICONS.copy;
+        c.addEventListener("click", () => copy(url));
+        box.appendChild(c);
+        return box;
+    }
+
+    // one floating menu for the cards
+    let pop = null;
+    function closePop() { if (pop) { pop.remove(); pop = null; } }
+    document.addEventListener("click", e => { if (pop && !pop.contains(e.target) && !e.target.closest(".sd-card-share")) closePop(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closePop(); });
+    function cardShare(btn, url, text) {
+        if (navigator.share && matchMedia("(pointer: coarse)").matches) { navigator.share({ title: text, url }).catch(() => { }); return; }
+        if (pop && pop.__for === btn) { closePop(); return; }
+        closePop();
+        pop = el("div", "sd-pop");
+        pop.__for = btn;
+        pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", T.shareCard);
+        pop.appendChild(shareButtons(url, text, false));
+        document.body.appendChild(pop);
+        const r = btn.getBoundingClientRect(), w = pop.offsetWidth;
+        pop.style.top = (window.scrollY + r.bottom + 6) + "px";
+        pop.style.left = Math.max(8, Math.min(window.scrollX + r.right - w, window.scrollX + document.documentElement.clientWidth - w - 8)) + "px";
+        const first = pop.querySelector("a,button"); if (first) first.focus();
+    }
+    function decorateCards() {
+        const cards = [...document.querySelectorAll(".link-grid li > a[href^='http'], a.article-card[href]")];
+        for (const a of cards) {
+            if (a.dataset.sdShare) continue;
+            a.dataset.sdShare = "1";
+            const url = a.href, text = (a.querySelector("strong, h3, h4") || a).textContent.trim().replace(/\s+/g, " ").slice(0, 140);
+            const b = el("button", "sd-card-share");
+            b.type = "button"; b.title = T.shareCard; b.setAttribute("aria-label", T.shareCard + " : " + text); b.innerHTML = ICONS.share;
+            b.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); cardShare(b, url, text); });
+            if (a.parentElement && a.parentElement.tagName === "LI") { a.parentElement.classList.add("sd-has-share"); a.parentElement.appendChild(b); }
+            else {
+                const wrap = el("div", "sd-wrap");
+                a.parentNode.insertBefore(wrap, a); wrap.appendChild(a); wrap.appendChild(b);
+            }
+        }
+    }
+
+    /* ---------- Section at the bottom of the page ---------- */
+    const sec = el("section", "sd-social");
+    sec.id = "comments";
+    sec.setAttribute("aria-label", T.comments);
+    const pageTitle = (document.querySelector("h1") || {}).textContent || document.title;
+    const shareRow = el("div", "sd-row sd-share");
+    shareRow.appendChild(el("span", "sd-label", T.share));
+    shareRow.appendChild(shareButtons(location.href.split("#")[0], pageTitle.trim(), true));
+    const reactRow = el("div", "sd-row sd-react");
+    reactRow.hidden = true;
+    const comBox = el("div", "sd-comments");
+    comBox.hidden = true;
+    sec.append(shareRow, reactRow, comBox);
+    main.appendChild(sec);
+
+    function reactionBar(target, state, emojis, compact) {
+        const bar = el("div", compact ? "sd-reacts sd-compact" : "sd-reacts");
+        const draw = () => {
+            bar.textContent = "";
+            const list = compact ? emojis.filter(e => state.counts[e] || state.mine === e) : emojis;
+            for (const e of list) {
+                const n = state.counts[e] || 0;
+                const b = el("button", "sd-emo" + (state.mine === e ? " on" : ""));
+                b.type = "button"; b.title = ename(e); b.setAttribute("aria-pressed", state.mine === e ? "true" : "false");
+                b.setAttribute("aria-label", ename(e) + (n ? " (" + n + ")" : ""));
+                b.appendChild(el("span", "sd-e", e));
+                if (n) b.appendChild(el("span", "sd-n", String(n)));
+                b.addEventListener("click", () => send(state.mine === e ? null : e));
+                bar.appendChild(b);
+            }
+            if (compact) {
+                const more = el("button", "sd-emo sd-more", "☺+");
+                more.type = "button"; more.title = T.react; more.setAttribute("aria-label", T.react);
+                more.addEventListener("click", () => { compact = false; bar.classList.remove("sd-compact"); draw(); });
+                bar.appendChild(more);
+            }
+        };
+        const send = emoji => {
+            // optimistic: the bar answers at once, the server's counts replace it
+            const old = JSON.parse(JSON.stringify(state));
+            if (state.mine) state.counts[state.mine] = Math.max(0, (state.counts[state.mine] || 1) - 1);
+            if (emoji) state.counts[emoji] = (state.counts[emoji] || 0) + 1;
+            state.mine = emoji;
+            draw();
+            call("/react", { target, emoji, visitor }).then(r => (r.ok ? r.json() : Promise.reject(r))).then(d => { state.counts = d.counts; state.mine = d.mine; draw(); })
+                .catch(() => { Object.assign(state, old); draw(); toast(T.eNet); });
+        };
+        draw();
+        return bar;
+    }
+
+    const rtf = window.Intl && Intl.RelativeTimeFormat ? new Intl.RelativeTimeFormat(LANG, { numeric: "auto" }) : null;
+    function ago(iso) {
+        const s = (new Date(iso) - Date.now()) / 1000;
+        if (!rtf) return new Date(iso).toLocaleString(LANG);
+        for (const [u, n] of [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60]])
+            if (Math.abs(s) >= n) return rtf.format(Math.round(s / n), u);
+        return rtf.format(0, "minute");
+    }
+    function linkify(text) {
+        const frag = document.createDocumentFragment();
+        const re = /\b(https?:\/\/[^\s<>"]+|www\.[^\s<>"]+)/gi;
+        let last = 0, m;
+        while ((m = re.exec(text))) {
+            frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+            const url = m[0].replace(/[.,;:!?)]+$/, "");
+            const a = el("a", null, url);
+            a.href = /^www\./i.test(url) ? "https://" + url : url;
+            a.target = "_blank"; a.rel = "nofollow ugc noopener noreferrer";
+            frag.appendChild(a);
+            last = m.index + url.length;
+        }
+        frag.appendChild(document.createTextNode(text.slice(last)));
+        return frag;
+    }
+
+    let data = null;
+    function form(parent, onDone, onCancel) {
+        const f = el("form", "sd-form");
+        f.noValidate = true;
+        const name = el("input"); name.name = "author"; name.maxLength = 60; name.placeholder = T.name; name.autocomplete = "name"; name.value = store.get("sdName") || ""; name.setAttribute("aria-label", T.name);
+        const msg = el("textarea"); msg.name = "body"; msg.maxLength = 2000; msg.rows = parent ? 2 : 3; msg.placeholder = parent ? T.replyTo + " " + parent.author + "…" : T.message; msg.setAttribute("aria-label", T.message); msg.dir = "auto";
+        const trap = el("input"); trap.name = "website"; trap.tabIndex = -1; trap.autocomplete = "off"; trap.className = "sd-trap"; trap.setAttribute("aria-hidden", "true");
+        const err = el("p", "sd-err"); err.setAttribute("role", "alert");
+        const btn = el("button", "btn btn-primary sd-send", T.send); btn.type = "submit";
+        const row = el("div", "sd-form-row"); row.append(name, btn);
+        if (onCancel) { const c = el("button", "btn btn-ghost sd-cancel", T.cancel); c.type = "button"; c.addEventListener("click", onCancel); row.appendChild(c); }
+        f.append(msg, row, trap, err);
+        if (!parent) f.appendChild(el("p", "sd-notice", T.notice));
+        f.addEventListener("submit", e => {
+            e.preventDefault();
+            err.textContent = "";
+            const author = name.value.trim(), body = msg.value.trim();
+            if (author.length < 2) { err.textContent = T.eName; name.focus(); return; }
+            if (body.length < 2) { err.textContent = T.eMsg; msg.focus(); return; }
+            if ((body.match(/https?:\/\/|www\./gi) || []).length > 2) { err.textContent = T.eLinks; return; }
+            btn.disabled = true; btn.textContent = T.sending;
+            call("/comment", { page, lang: LANG, author, body, parent: parent ? parent.id : null, visitor, website: trap.value })
+                .then(r => r.json().catch(() => ({})).then(d => ({ ok: r.ok, status: r.status, d })))
+                .then(({ ok, status, d }) => {
+                    if (ok) { store.set("sdName", author); msg.value = ""; if (d.comment) onDone(d.comment); return; }
+                    err.textContent = status === 429 ? T.eRate : d.error === "blocked" ? T.eBlocked : d.error === "links" ? T.eLinks : d.error === "name" ? T.eName : d.error === "message" ? T.eMsg : T.eNet;
+                })
+                .catch(() => { err.textContent = T.eNet; })
+                .then(() => { btn.disabled = false; btn.textContent = T.send; });
+        });
+        return f;
+    }
+    function commentItem(c, emojis) {
+        const li = el("li", "sd-c");
+        li.id = "c" + c.id;
+        const head = el("div", "sd-c-head");
+        const av = el("span", "sd-av", (c.author.trim()[0] || "?").toUpperCase());
+        av.setAttribute("aria-hidden", "true");
+        head.append(av, el("strong", "sd-author", c.author));
+        const when = el("time", "sd-when", ago(c.at)); when.dateTime = c.at; when.title = new Date(c.at).toLocaleString(LANG);
+        head.appendChild(when);
+        if (c.lang && c.lang !== LANG && T.lang[c.lang]) head.appendChild(el("span", "sd-lang", T.lang[c.lang]));
+        head.querySelector(".sd-author").dir = "auto";
+        const body = el("p", "sd-body"); body.dir = "auto"; body.appendChild(linkify(c.body));
+        const foot = el("div", "sd-c-foot");
+        if (data.settings.reactions) foot.appendChild(reactionBar("c:" + c.id, c.reactions || { counts: {}, mine: null }, emojis, true));
+        if (!c.parent) {
+            const r = el("button", "sd-link", T.reply); r.type = "button";
+            r.addEventListener("click", () => {
+                if (li.querySelector(":scope > .sd-form")) return;
+                const f = form(c, nc => { f.remove(); addComment(nc); }, () => f.remove());
+                li.insertBefore(f, li.querySelector(":scope > .sd-replies"));
+                f.querySelector("textarea").focus();
+            });
+            foot.appendChild(r);
+        }
+        const rep = el("button", "sd-link sd-report", reportedSet.has(c.id) ? T.reported : T.report); rep.type = "button";
+        rep.disabled = reportedSet.has(c.id);
+        rep.addEventListener("click", () => {
+            if (!confirm(T.reportQ)) return;
+            call("/report", { id: c.id, visitor }).then(() => { reportedSet.add(c.id); store.set("sdReported", JSON.stringify([...reportedSet].slice(-200))); rep.textContent = T.reported; rep.disabled = true; }).catch(() => toast(T.eNet));
+        });
+        foot.appendChild(rep);
+        li.append(head, body, foot);
+        if (!c.parent) li.appendChild(el("ul", "sd-replies"));
+        return li;
+    }
+    let listEl = null, countEl = null;
+    function addComment(c) {
+        data.comments.push(c);
+        const item = commentItem(c, data.settings.emojis);
+        const parentLi = c.parent && document.getElementById("c" + c.parent);
+        if (parentLi) parentLi.querySelector(".sd-replies").appendChild(item);
+        else listEl.appendChild(item);
+        const empty = comBox.querySelector(".sd-none"); if (empty) empty.remove();
+        countEl.textContent = String(data.comments.length);
+        item.classList.add("sd-new");
+        item.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+
+    function render() {
+        const s = data.settings;
+        shareRow.hidden = !s.share;
+        if (s.reactions) {
+            reactRow.hidden = false;
+            reactRow.textContent = "";
+            reactRow.appendChild(el("span", "sd-label", T.react));
+            reactRow.appendChild(reactionBar("p:" + data.page, data.reactions, s.emojis, false));
+        }
+        if (s.comments) {
+            comBox.hidden = false;
+            comBox.textContent = "";
+            const h = el("h2", "sd-title", T.comments + " ");
+            countEl = el("span", "sd-count", String(data.comments.length));
+            h.appendChild(countEl);
+            comBox.appendChild(h);
+            comBox.appendChild(form(null, addComment));
+            listEl = el("ul", "sd-list");
+            const byId = {};
+            for (const c of data.comments) {
+                const li = commentItem(c, s.emojis);
+                byId[c.id] = li;
+                if (c.parent && byId[c.parent]) byId[c.parent].querySelector(".sd-replies").appendChild(li);
+                else listEl.appendChild(li);
+            }
+            comBox.appendChild(listEl);
+            if (!data.comments.length) comBox.appendChild(el("p", "sd-none", T.none));
+            if (/^#c\d+$/.test(location.hash)) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+        }
+    }
+
+    decorateCards();
+    let pending = 0;   // cards added later (search, « What’s new »…): decorate once per frame
+    new MutationObserver(() => { if (!pending) pending = requestAnimationFrame(() => { pending = 0; decorateCards(); }); }).observe(main, { childList: true, subtree: true });
+    call("?page=" + encodeURIComponent(page) + "&visitor=" + encodeURIComponent(visitor))
+        .then(r => (r.ok ? r.json() : Promise.reject(r)))
+        .then(d => { data = d; render(); })
+        .catch(() => { /* API unreachable: the share buttons stay, reactions and comments are not shown */ });
+})();
