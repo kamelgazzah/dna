@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- Share image of the site (Facebook, X, WhatsApp, LinkedIn previews): 1200 × 630.
+     Rendered by Chrome for each language: share_card.html?lang=fr → img/share_fr.jpg (see tools/README.md).
+     Edit the texts below, then regenerate the 5 images. -->
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@500;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Noto+Sans+SC:wght@500;700&display=swap');
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body { font-family: 'Inter', 'Segoe UI', sans-serif; color: #fff;
+  background: radial-gradient(900px 520px at 88% 12%, rgba(18, 165, 148, .38), transparent 60%),
+              radial-gradient(700px 480px at 6% 100%, rgba(217, 169, 78, .22), transparent 60%),
+              linear-gradient(135deg, #0b1a2a 0%, #0e2a3c 55%, #0b1a2a 100%); }
+body.ar { font-family: 'Noto Naskh Arabic', 'Segoe UI', sans-serif; direction: rtl; }
+body.zh { font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif; }
+.grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 40px 40px; }
+.helix { position: absolute; inset-inline-end: -40px; top: -30px; width: 520px; height: 700px; opacity: .22; }
+body.ar .helix { transform: scaleX(-1); }
+.wrap { position: relative; height: 100%; padding: 64px 72px 56px; display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 26px; }
+.logo { width: 112px; height: 112px; border-radius: 28px; display: grid; place-items: center;
+  background: linear-gradient(135deg, #12a594, #0b5f78); box-shadow: 0 18px 40px -16px rgba(18,165,148,.8), inset 0 0 0 2px rgba(255,255,255,.12); }
+.logo svg { width: 70px; height: 70px; }
+.name { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 64px; line-height: 1; letter-spacing: -.01em; }
+.sub { margin-top: 12px; font-size: 24px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #f3d08a; }
+body.ar .sub, body.zh .sub { letter-spacing: .04em; }
+.tag { margin-top: 54px; max-width: 840px; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 50px; line-height: 1.12; }
+body.ar .tag { font-family: 'Noto Naskh Arabic', serif; font-size: 52px; line-height: 1.35; }
+body.ar .name { font-family: 'Noto Naskh Arabic', serif; font-size: 62px; }
+body.zh .tag { font-family: 'Noto Sans SC', sans-serif; font-weight: 700; }
+.tag em { font-style: normal; background: linear-gradient(90deg, #f3d08a, #5fd3c2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.chips { margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px; }
+.chip { padding: 9px 18px; border-radius: 999px; font-size: 22px; font-weight: 600; color: #e8f3f1; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); }
+.chip.gold { color: #0b1a2a; background: linear-gradient(135deg, #f3d08a, #d9a94e); border-color: transparent; }
+.foot { margin-top: 26px; display: flex; justify-content: space-between; align-items: center; font-size: 22px; color: rgba(255,255,255,.75); }
+.foot b { color: #fff; font-weight: 700; }
+.url { direction: ltr; unicode-bidi: isolate; }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: linear-gradient(90deg, #12a594, #d9a94e); }
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<svg class="helix" viewBox="0 0 200 280" fill="none" stroke-linecap="round">
+  <path d="M40 0c0 70 120 70 120 140S40 210 40 280" stroke="#5fd3c2" stroke-width="7"/>
+  <path d="M160 0c0 70-120 70-120 140s120 70 120 140" stroke="#f3d08a" stroke-width="7"/>
+  <path d="M58 35h84M78 70h44M78 210h44M58 245h84M48 120h104M48 160h104" stroke="#fff" stroke-width="4"/>
+</svg>
+<div class="wrap">
+  <div class="brand">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M7 2c0 5 10 5 10 10S7 17 7 22"/><path d="M17 2c0 5-10 5-10 10s10 5 10 10"/><path d="M8.5 5h7M10 8.5h4M10 15.5h4M8.5 19h7" stroke="#f3d08a"/></svg></div>
+    <div><div class="name" id="name">Kamel El Gazzah</div><div class="sub" id="sub"></div></div>
+  </div>
+  <div class="tag" id="tag"></div>
+  <div class="chips" id="chips"></div>
+  <div class="foot"><span class="url"><b>kamelgazzah.github.io</b>/dna</span><span id="app">🧬 SmartDNA</span></div>
+</div>
+<div class="bar"></div>
+<script>
+const T = {
+  en: { sub: "Msaken · DNA Research", tag: "The genetic origins of <em>Msaken</em>", chips: ["Y-DNA", "J-L192", "SNP · STR", "Genetic genealogy", "Family trees", "Msaken, Tunisia"] },
+  fr: { sub: "Msaken · Recherche ADN", tag: "Les origines génétiques de <em>Msaken</em>", chips: ["ADN-Y", "J-L192", "SNP · STR", "Généalogie génétique", "Arbres généalogiques", "Msaken, Tunisie"] },
+  ar: { name: "كمال القزاح", sub: "مساكن · أبحاث الحمض النووي", tag: "الأصول الجينية <em>لمساكن</em>", chips: ["الكروموسوم Y", "J-L192", "SNP · STR", "علم الأنساب الجيني", "أشجار العائلات", "مساكن، تونس"] },
+  zh: { sub: "马萨肯 · DNA 研究", tag: "<em>马萨肯</em>的遗传起源", chips: ["Y-DNA", "J-L192", "SNP · STR", "遗传谱系学", "家谱", "突尼斯 马萨肯"] },
+  tr: { sub: "Msaken · DNA Araştırması", tag: "<em>Msaken</em>’in genetik kökenleri", chips: ["Y-DNA", "J-L192", "SNP · STR", "Genetik soybilim", "Soy ağaçları", "Msaken, Tunus"] }
+};
+const lang = new URLSearchParams(location.search).get("lang") || "en";
+const t = T[lang] || T.en;
+document.documentElement.lang = lang;
+document.body.className = lang;
+document.getElementById("sub").textContent = t.sub;
+if (t.name) document.getElementById("name").textContent = t.name;
+document.getElementById("tag").innerHTML = t.tag;
+document.getElementById("chips").innerHTML = t.chips.map((c, i) => `<span class="chip${i === 1 ? " gold" : ""}">${c}</span>`).join("");
+</script>
+</body>
+</html>

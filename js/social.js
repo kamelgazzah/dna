@@ -152,7 +152,17 @@
     const comBox = el("div", "sd-comments");
     comBox.hidden = true;
     sec.append(shareRow, reactRow, comBox);
-    main.appendChild(sec);
+    // Home page: a full-screen hero (main.home is a row) — no block added there, only the share links inside the
+    // existing area under the hero buttons (same width, nothing else moves)
+    const isHome = /^index(_\w+)?\.html$/.test(page);
+    let homeShare = null;
+    const heroCta = isHome && main.querySelector(".hero-cta");
+    if (heroCta) {
+        homeShare = el("div", "sd-hero-share");
+        homeShare.appendChild(el("span", "sd-label", T.share));
+        homeShare.appendChild(shareButtons(location.href.split("#")[0], (document.querySelector("h1") || {}).textContent || document.title, matchMedia("(pointer: coarse)").matches));
+        heroCta.after(homeShare);
+    } else if (!isHome) main.appendChild(sec);
 
     /* ---------- Bar at the top of each article (h1): share + « Comment » → the form at the bottom. Not on the home page
        (hero). Mobile: two big buttons, « Share » (phone's share sheet, else a small menu) and « Comment ». ---------- */
@@ -163,7 +173,7 @@
         (ta || sec).scrollIntoView({ behavior: "smooth", block: "center" });
         if (ta) setTimeout(() => ta.focus({ preventScroll: true }), 500);
     }
-    if (!/^index(_\w+)?\.html$/.test(page)) {
+    if (!isHome) {
         for (const h1 of [...main.querySelectorAll("h1")].slice(0, 3)) {
             const title = h1.textContent.trim().replace(/\s+/g, " ");
             const bar = el("div", "sd-top");
@@ -332,6 +342,8 @@
     function render() {
         const s = data.settings;
         shareRow.hidden = !s.share;
+        if (homeShare) homeShare.hidden = !s.share;
+        if (isHome) return;
         for (const t of tops) { t.sh.hidden = !s.share; t.cb.hidden = !s.comments; t.bar.hidden = !s.share && !s.comments; }
         topCounts();
         if (s.reactions) {

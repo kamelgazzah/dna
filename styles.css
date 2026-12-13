@@ -1084,3 +1084,23 @@ html[lang="ar"] .ss-group h3, .ss-group[lang="ar"] h3 { font-family: var(--font-
   .sd-title { font-size: 1.2rem; }
 }
 @media print { .sd-top { display: none !important; } }
+
+/* V0.8.19c: home page — share links inside the hero, under its buttons (no added width) */
+.sd-hero-share { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin-top: clamp(.6rem, 1.6vh, 1rem); }
+.sd-hero-share[hidden] { display: none; }
+.sd-hero-share .sd-label { min-width: 0; color: var(--on-dark-muted); font-size: .7rem; }
+.sd-hero-share .sd-share-btns { gap: .35rem; }
+.sd-hero-share .sd-sh { width: 2.1rem; min-width: 2.1rem; height: 2.1rem; padding: 0; color: var(--on-dark); background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .16); }
+.sd-hero-share .sd-sh svg { width: .95rem; height: .95rem; }
+.sd-hero-share .sd-sh-native { width: auto; padding: 0 .8rem; }
+.sd-hero-share .sd-sh-native span { font-size: .8rem; }
+@media (max-width: 640px) {
+  .sd-hero-share { gap: .4rem; }
+  .sd-hero-share .sd-label, .sd-hero-share .sd-sh-native span { display: none; }
+  .sd-hero-share .sd-sh-native { padding: 0; }
+  .sd-hero-share .sd-sh { width: 2.35rem; min-width: 2.35rem; height: 2.35rem; }
+}
+@media (max-width: 400px) {
+  .sd-hero-share .sd-share-btns { gap: .3rem; }
+  .sd-hero-share .sd-sh { width: 2.15rem; min-width: 2.15rem; height: 2.15rem; }
+}

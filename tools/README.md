@@ -25,3 +25,12 @@ Contrôle rapide après une modification :
 ```bash
 python tools/check_links.py .
 ```
+
+## Partage sur les réseaux sociaux (Facebook, X, LinkedIn…)
+
+- `tools/og_tags.py` : écrit dans chaque page les balises Open Graph et Twitter (nom du site, titre, description, image de partage, mots-clés). À relancer après tout générateur qui crée ou modifie des pages :
+  ```bash
+  python tools/og_tags.py .
+  ```
+- `tools/share_card.html?lang=en|fr|ar|zh|tr` : modèle 1200×630 des images `img/share_<langue>.jpg` (logo, nom, mots-clés). Pour les regénérer, ouvrir le modèle dans Chrome à 1200×630 et faire une capture JPEG.
+- Après une publication, rafraîchir l'aperçu Facebook avec le Sharing Debugger : https://developers.facebook.com/tools/debug/ (« Scrape Again »).
