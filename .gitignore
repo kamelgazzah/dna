@@ -2,3 +2,5 @@
 search/
 test.html
 version.json
+# Dates of the pages: written by the GitHub Action (python tools/page_dates.py . locally)
+pages.json

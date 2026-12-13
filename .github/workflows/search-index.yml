@@ -36,6 +36,8 @@ jobs:
         run: python tools/build_search_index.py .
       - name: Version and date of the site (shown in the header)
         run: echo "{\"version\":\"v$(git rev-list --count HEAD)\",\"date\":\"$(git log -1 --format=%cs)\"}" > version.json
+      - name: Dates of the pages (published / updated, shown at the top of each page)
+        run: python tools/page_dates.py .
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -34,3 +34,10 @@ python tools/check_links.py .
   ```
 - `tools/share_card.html?lang=en|fr|ar|zh|tr` : modèle 1200×630 des images `img/share_<langue>.jpg` (logo, nom, mots-clés). Pour les regénérer, ouvrir le modèle dans Chrome à 1200×630 et faire une capture JPEG.
 - Après une publication, rafraîchir l'aperçu Facebook avec le Sharing Debugger : https://developers.facebook.com/tools/debug/ (« Scrape Again »).
+
+## Dates des pages
+
+`tools/page_dates.py` écrit `pages.json` (hors git) : date de mise en ligne (premier commit de la page) et de dernière modification, affichées en haut de chaque page par `js/social.js`. Lancé par la GitHub Action à chaque déploiement ; en local :
+```bash
+python tools/page_dates.py .
+```

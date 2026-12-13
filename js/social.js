@@ -12,11 +12,11 @@
     const L = (document.documentElement.lang || "en").toLowerCase().slice(0, 2);
     const LANG = ["en", "fr", "ar", "zh", "tr"].includes(L) ? L : "en";
     const T = {
-        en: { more: "Show more comments", question: "A question?", ask: "Got a question? We're here to answer.", kComment: "Comment", kQuestion: "Question", qMessage: "Your question…", qNotice: "Questions are public: the answer will appear right here, under your question.", qBadge: "Question", qPending: "Awaiting an answer", qAnswered: "Answered", answerBy: "Answer from", loading: "Loading comments…", unavailable: "Comments are temporarily unavailable.", retry: "Try again", qSent: "Thank you! Your question is published; you will find the answer here.", comment: "Comment", share: "Share", copy: "Copy the link", copied: "Link copied", email: "E-mail", react: "Your reaction", comments: "Comments", none: "No comments yet: be the first!", name: "Your name", message: "Your comment", send: "Publish", sending: "Sending…", reply: "Reply", cancel: "Cancel", report: "Report", reported: "Reported, thank you", reportQ: "Report this comment to the administrator?", notice: "Comments are public and appear at once. Do not post DNA results or personal data of other people.", eName: "Please enter your name (2 characters at least).", eMsg: "Please write a comment.", eLinks: "Two links at most per comment.", eBlocked: "Comments from your connection are not accepted.", eRate: "Too many messages: please try again later.", eNet: "The server does not answer: please try again in a minute.", replyTo: "Reply to", shareCard: "Share this link", lang: { en: "English", fr: "French", ar: "Arabic", zh: "Chinese", tr: "Turkish" } },
-        fr: { more: "Afficher plus de commentaires", question: "Une question ?", ask: "Vous avez une question ? On est là pour vous répondre.", kComment: "Commentaire", kQuestion: "Question", qMessage: "Votre question…", qNotice: "Les questions sont publiques : la réponse s’affichera ici, sous votre question.", qBadge: "Question", qPending: "En attente de réponse", qAnswered: "Répondu", answerBy: "Réponse de", loading: "Chargement des commentaires…", unavailable: "Les commentaires sont momentanément indisponibles.", retry: "Réessayer", qSent: "Merci ! Votre question est publiée ; la réponse s’affichera ici.", comment: "Commenter", share: "Partager", copy: "Copier le lien", copied: "Lien copié", email: "E-mail", react: "Votre réaction", comments: "Commentaires", none: "Aucun commentaire pour l’instant : soyez le premier !", name: "Votre nom", message: "Votre commentaire", send: "Publier", sending: "Envoi…", reply: "Répondre", cancel: "Annuler", report: "Signaler", reported: "Signalé, merci", reportQ: "Signaler ce commentaire à l’administrateur ?", notice: "Les commentaires sont publics et s’affichent tout de suite. Ne publiez pas de résultats ADN ni de données personnelles d’autres personnes.", eName: "Indiquez votre nom (2 caractères au moins).", eMsg: "Écrivez un commentaire.", eLinks: "Deux liens au plus par commentaire.", eBlocked: "Les commentaires depuis votre connexion ne sont pas acceptés.", eRate: "Trop de messages : réessayez plus tard.", eNet: "Le serveur ne répond pas : réessayez dans une minute.", replyTo: "Réponse à", shareCard: "Partager ce lien", lang: { en: "anglais", fr: "français", ar: "arabe", zh: "chinois", tr: "turc" } },
-        ar: { more: "عرض المزيد من التعليقات", question: "لديك سؤال؟", ask: "لديك سؤال؟ نحن هنا للإجابة عنه.", kComment: "تعليق", kQuestion: "سؤال", qMessage: "سؤالك…", qNotice: "الأسئلة علنية: سيظهر الرد هنا، تحت سؤالك.", qBadge: "سؤال", qPending: "في انتظار الرد", qAnswered: "تم الرد", answerBy: "رد من", loading: "جارٍ تحميل التعليقات…", unavailable: "التعليقات غير متاحة مؤقتًا.", retry: "إعادة المحاولة", qSent: "شكرًا! تم نشر سؤالك، وسيظهر الرد هنا.", comment: "علّق", share: "مشاركة", copy: "نسخ الرابط", copied: "تم نسخ الرابط", email: "البريد الإلكتروني", react: "تفاعلك", comments: "التعليقات", none: "لا توجد تعليقات بعد: كن أول من يعلّق!", name: "اسمك", message: "تعليقك", send: "نشر", sending: "جارٍ الإرسال…", reply: "رد", cancel: "إلغاء", report: "إبلاغ", reported: "تم الإبلاغ، شكرًا", reportQ: "إبلاغ المشرف عن هذا التعليق؟", notice: "التعليقات عامة وتظهر فورًا. لا تنشر نتائج الحمض النووي ولا بيانات شخصية لأشخاص آخرين.", eName: "أدخل اسمك (حرفان على الأقل).", eMsg: "اكتب تعليقًا.", eLinks: "رابطان على الأكثر في كل تعليق.", eBlocked: "لا تُقبل التعليقات من اتصالك.", eRate: "رسائل كثيرة: أعد المحاولة لاحقًا.", eNet: "الخادم لا يستجيب: أعد المحاولة بعد دقيقة.", replyTo: "ردًا على", shareCard: "مشاركة هذا الرابط", lang: { en: "الإنجليزية", fr: "الفرنسية", ar: "العربية", zh: "الصينية", tr: "التركية" } },
-        zh: { more: "显示更多评论", question: "有问题？", ask: "有问题吗？我们在这里为您解答。", kComment: "评论", kQuestion: "提问", qMessage: "您的问题…", qNotice: "问题是公开的：答复将显示在这里，您的问题下方。", qBadge: "问题", qPending: "等待答复", qAnswered: "已答复", answerBy: "答复者", loading: "正在加载评论…", unavailable: "评论暂时无法使用。", retry: "重试", qSent: "谢谢！您的问题已发布，答复将显示在这里。", comment: "评论", share: "分享", copy: "复制链接", copied: "链接已复制", email: "电子邮件", react: "您的反应", comments: "评论", none: "还没有评论：来做第一个吧！", name: "您的名字", message: "您的评论", send: "发布", sending: "发送中…", reply: "回复", cancel: "取消", report: "举报", reported: "已举报，谢谢", reportQ: "向管理员举报这条评论？", notice: "评论是公开的，并会立即显示。请勿发布 DNA 检测结果或他人的个人信息。", eName: "请输入您的名字（至少 2 个字符）。", eMsg: "请写下评论。", eLinks: "每条评论最多两个链接。", eBlocked: "不接受来自您网络连接的评论。", eRate: "消息过多：请稍后再试。", eNet: "服务器没有响应：请一分钟后再试。", replyTo: "回复", shareCard: "分享此链接", lang: { en: "英语", fr: "法语", ar: "阿拉伯语", zh: "中文", tr: "土耳其语" } },
-        tr: { more: "Daha fazla yorum göster", question: "Soru sor", ask: "Bir sorunuz mu var? Yanıtlamak için buradayız.", kComment: "Yorum", kQuestion: "Soru", qMessage: "Sorunuz…", qNotice: "Sorular herkese açıktır: yanıt burada, sorunuzun altında görünecek.", qBadge: "Soru", qPending: "Yanıt bekleniyor", qAnswered: "Yanıtlandı", answerBy: "Yanıtlayan", loading: "Yorumlar yükleniyor…", unavailable: "Yorumlar geçici olarak kullanılamıyor.", retry: "Tekrar dene", qSent: "Teşekkürler! Sorunuz yayımlandı; yanıt burada görünecek.", comment: "Yorum", share: "Paylaş", copy: "Bağlantıyı kopyala", copied: "Bağlantı kopyalandı", email: "E-posta", react: "Tepkiniz", comments: "Yorumlar", none: "Henüz yorum yok: ilk yorumu siz yazın!", name: "Adınız", message: "Yorumunuz", send: "Yayımla", sending: "Gönderiliyor…", reply: "Yanıtla", cancel: "İptal", report: "Bildir", reported: "Bildirildi, teşekkürler", reportQ: "Bu yorum yöneticiye bildirilsin mi?", notice: "Yorumlar herkese açıktır ve hemen görünür. DNA sonuçlarını ya da başkalarının kişisel verilerini paylaşmayın.", eName: "Lütfen adınızı yazın (en az 2 karakter).", eMsg: "Lütfen bir yorum yazın.", eLinks: "Yorum başına en fazla iki bağlantı.", eBlocked: "Bağlantınızdan gelen yorumlar kabul edilmiyor.", eRate: "Çok fazla mesaj: lütfen daha sonra tekrar deneyin.", eNet: "Sunucu yanıt vermiyor: bir dakika sonra tekrar deneyin.", replyTo: "Yanıt:", shareCard: "Bu bağlantıyı paylaş", lang: { en: "İngilizce", fr: "Fransızca", ar: "Arapça", zh: "Çince", tr: "Türkçe" } }
+        en: { published: "Published on", updated: "updated on", more: "Show more comments", question: "A question?", ask: "Got a question? We're here to answer.", kComment: "Comment", kQuestion: "Question", qMessage: "Your question…", qNotice: "Questions are public: the answer will appear right here, under your question.", qBadge: "Question", qPending: "Awaiting an answer", qAnswered: "Answered", answerBy: "Answer from", loading: "Loading comments…", unavailable: "Comments are temporarily unavailable.", retry: "Try again", qSent: "Thank you! Your question is published; you will find the answer here.", comment: "Comment", share: "Share", copy: "Copy the link", copied: "Link copied", email: "E-mail", react: "Your reaction", comments: "Comments", none: "No comments yet: be the first!", name: "Your name", message: "Your comment", send: "Publish", sending: "Sending…", reply: "Reply", cancel: "Cancel", report: "Report", reported: "Reported, thank you", reportQ: "Report this comment to the administrator?", notice: "Comments are public and appear at once. Do not post DNA results or personal data of other people.", eName: "Please enter your name (2 characters at least).", eMsg: "Please write a comment.", eLinks: "Two links at most per comment.", eBlocked: "Comments from your connection are not accepted.", eRate: "Too many messages: please try again later.", eNet: "The server does not answer: please try again in a minute.", replyTo: "Reply to", shareCard: "Share this link", lang: { en: "English", fr: "French", ar: "Arabic", zh: "Chinese", tr: "Turkish" } },
+        fr: { published: "Publié le", updated: "mis à jour le", more: "Afficher plus de commentaires", question: "Une question ?", ask: "Vous avez une question ? On est là pour vous répondre.", kComment: "Commentaire", kQuestion: "Question", qMessage: "Votre question…", qNotice: "Les questions sont publiques : la réponse s’affichera ici, sous votre question.", qBadge: "Question", qPending: "En attente de réponse", qAnswered: "Répondu", answerBy: "Réponse de", loading: "Chargement des commentaires…", unavailable: "Les commentaires sont momentanément indisponibles.", retry: "Réessayer", qSent: "Merci ! Votre question est publiée ; la réponse s’affichera ici.", comment: "Commenter", share: "Partager", copy: "Copier le lien", copied: "Lien copié", email: "E-mail", react: "Votre réaction", comments: "Commentaires", none: "Aucun commentaire pour l’instant : soyez le premier !", name: "Votre nom", message: "Votre commentaire", send: "Publier", sending: "Envoi…", reply: "Répondre", cancel: "Annuler", report: "Signaler", reported: "Signalé, merci", reportQ: "Signaler ce commentaire à l’administrateur ?", notice: "Les commentaires sont publics et s’affichent tout de suite. Ne publiez pas de résultats ADN ni de données personnelles d’autres personnes.", eName: "Indiquez votre nom (2 caractères au moins).", eMsg: "Écrivez un commentaire.", eLinks: "Deux liens au plus par commentaire.", eBlocked: "Les commentaires depuis votre connexion ne sont pas acceptés.", eRate: "Trop de messages : réessayez plus tard.", eNet: "Le serveur ne répond pas : réessayez dans une minute.", replyTo: "Réponse à", shareCard: "Partager ce lien", lang: { en: "anglais", fr: "français", ar: "arabe", zh: "chinois", tr: "turc" } },
+        ar: { published: "نُشر في", updated: "حُدّث في", more: "عرض المزيد من التعليقات", question: "لديك سؤال؟", ask: "لديك سؤال؟ نحن هنا للإجابة عنه.", kComment: "تعليق", kQuestion: "سؤال", qMessage: "سؤالك…", qNotice: "الأسئلة علنية: سيظهر الرد هنا، تحت سؤالك.", qBadge: "سؤال", qPending: "في انتظار الرد", qAnswered: "تم الرد", answerBy: "رد من", loading: "جارٍ تحميل التعليقات…", unavailable: "التعليقات غير متاحة مؤقتًا.", retry: "إعادة المحاولة", qSent: "شكرًا! تم نشر سؤالك، وسيظهر الرد هنا.", comment: "علّق", share: "مشاركة", copy: "نسخ الرابط", copied: "تم نسخ الرابط", email: "البريد الإلكتروني", react: "تفاعلك", comments: "التعليقات", none: "لا توجد تعليقات بعد: كن أول من يعلّق!", name: "اسمك", message: "تعليقك", send: "نشر", sending: "جارٍ الإرسال…", reply: "رد", cancel: "إلغاء", report: "إبلاغ", reported: "تم الإبلاغ، شكرًا", reportQ: "إبلاغ المشرف عن هذا التعليق؟", notice: "التعليقات عامة وتظهر فورًا. لا تنشر نتائج الحمض النووي ولا بيانات شخصية لأشخاص آخرين.", eName: "أدخل اسمك (حرفان على الأقل).", eMsg: "اكتب تعليقًا.", eLinks: "رابطان على الأكثر في كل تعليق.", eBlocked: "لا تُقبل التعليقات من اتصالك.", eRate: "رسائل كثيرة: أعد المحاولة لاحقًا.", eNet: "الخادم لا يستجيب: أعد المحاولة بعد دقيقة.", replyTo: "ردًا على", shareCard: "مشاركة هذا الرابط", lang: { en: "الإنجليزية", fr: "الفرنسية", ar: "العربية", zh: "الصينية", tr: "التركية" } },
+        zh: { published: "发布于", updated: "更新于", more: "显示更多评论", question: "有问题？", ask: "有问题吗？我们在这里为您解答。", kComment: "评论", kQuestion: "提问", qMessage: "您的问题…", qNotice: "问题是公开的：答复将显示在这里，您的问题下方。", qBadge: "问题", qPending: "等待答复", qAnswered: "已答复", answerBy: "答复者", loading: "正在加载评论…", unavailable: "评论暂时无法使用。", retry: "重试", qSent: "谢谢！您的问题已发布，答复将显示在这里。", comment: "评论", share: "分享", copy: "复制链接", copied: "链接已复制", email: "电子邮件", react: "您的反应", comments: "评论", none: "还没有评论：来做第一个吧！", name: "您的名字", message: "您的评论", send: "发布", sending: "发送中…", reply: "回复", cancel: "取消", report: "举报", reported: "已举报，谢谢", reportQ: "向管理员举报这条评论？", notice: "评论是公开的，并会立即显示。请勿发布 DNA 检测结果或他人的个人信息。", eName: "请输入您的名字（至少 2 个字符）。", eMsg: "请写下评论。", eLinks: "每条评论最多两个链接。", eBlocked: "不接受来自您网络连接的评论。", eRate: "消息过多：请稍后再试。", eNet: "服务器没有响应：请一分钟后再试。", replyTo: "回复", shareCard: "分享此链接", lang: { en: "英语", fr: "法语", ar: "阿拉伯语", zh: "中文", tr: "土耳其语" } },
+        tr: { published: "Yayımlanma:", updated: "güncelleme:", more: "Daha fazla yorum göster", question: "Soru sor", ask: "Bir sorunuz mu var? Yanıtlamak için buradayız.", kComment: "Yorum", kQuestion: "Soru", qMessage: "Sorunuz…", qNotice: "Sorular herkese açıktır: yanıt burada, sorunuzun altında görünecek.", qBadge: "Soru", qPending: "Yanıt bekleniyor", qAnswered: "Yanıtlandı", answerBy: "Yanıtlayan", loading: "Yorumlar yükleniyor…", unavailable: "Yorumlar geçici olarak kullanılamıyor.", retry: "Tekrar dene", qSent: "Teşekkürler! Sorunuz yayımlandı; yanıt burada görünecek.", comment: "Yorum", share: "Paylaş", copy: "Bağlantıyı kopyala", copied: "Bağlantı kopyalandı", email: "E-posta", react: "Tepkiniz", comments: "Yorumlar", none: "Henüz yorum yok: ilk yorumu siz yazın!", name: "Adınız", message: "Yorumunuz", send: "Yayımla", sending: "Gönderiliyor…", reply: "Yanıtla", cancel: "İptal", report: "Bildir", reported: "Bildirildi, teşekkürler", reportQ: "Bu yorum yöneticiye bildirilsin mi?", notice: "Yorumlar herkese açıktır ve hemen görünür. DNA sonuçlarını ya da başkalarının kişisel verilerini paylaşmayın.", eName: "Lütfen adınızı yazın (en az 2 karakter).", eMsg: "Lütfen bir yorum yazın.", eLinks: "Yorum başına en fazla iki bağlantı.", eBlocked: "Bağlantınızdan gelen yorumlar kabul edilmiyor.", eRate: "Çok fazla mesaj: lütfen daha sonra tekrar deneyin.", eNet: "Sunucu yanıt vermiyor: bir dakika sonra tekrar deneyin.", replyTo: "Yanıt:", shareCard: "Bu bağlantıyı paylaş", lang: { en: "İngilizce", fr: "Fransızca", ar: "Arapça", zh: "Çince", tr: "Türkçe" } }
     }[LANG];
     const EMOJI_NAMES = {
         en: { "👍": "Like", "❤️": "Love", "😮": "Wow", "😂": "Haha", "👏": "Bravo", "🧬": "Insightful" },
@@ -183,6 +183,20 @@
         (ta || comBox).scrollIntoView({ behavior: "smooth", block: "center" });
         if (ta) setTimeout(() => ta.focus({ preventScroll: true }), 500);
     }
+    // dates of the page (pages.json, written at each deploy by tools/page_dates.py): « Published on … · updated on … »
+    const pageDates = fetch("pages.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : {})).then(j => j[page] || null).catch(() => null);
+    const fmtDate = iso => { try { return new Intl.DateTimeFormat(LANG === "zh" ? "zh-CN" : LANG, { dateStyle: "long" }).format(new Date(iso + "T12:00:00")); } catch (e) { return iso; } };
+    function showDate(p, d) {
+        if (!d || !d.published) return;
+        p.textContent = "";
+        const t1 = el("time", null, fmtDate(d.published)); t1.dateTime = d.published;
+        p.append(el("span", "sd-top-cal", "📅"), document.createTextNode(T.published + " "), t1);
+        if (d.modified && d.modified !== d.published) {
+            const t2 = el("time", null, fmtDate(d.modified)); t2.dateTime = d.modified;
+            p.append(document.createTextNode(" · " + T.updated + " "), t2);
+        }
+        p.hidden = false;
+    }
     function topBar(title, dark) {
         const bar = el("div", "sd-top" + (dark ? " sd-top-dark" : ""));
         const sh = el("div", "sd-top-share");
@@ -207,8 +221,16 @@
         qb.addEventListener("click", e => { e.preventDefault(); goComment("question"); });
         acts.append(cb, qb);
         bar.append(sh, acts);
-        tops.push({ bar, sh, cb, qb, n });
-        return bar;
+        // second line: the reactions of the page (same state as the bottom ones) and the dates of the page
+        const wrap = el("div", "sd-topwrap" + (dark ? " sd-topwrap-dark" : ""));
+        const meta = el("div", "sd-top-meta");
+        const react = el("div", "sd-top-react"); react.hidden = true;
+        const date = el("p", "sd-top-date"); date.hidden = true;
+        meta.append(react, date);
+        wrap.append(bar, meta);
+        tops.push({ wrap, bar, sh, cb, qb, n, react, date });
+        if (pageDates) pageDates.then(d => showDate(date, d));
+        return wrap;
     }
     if (hero) heroCta.after(topBar((hero.querySelector("h1") || {}).textContent || document.title, true));
     else {
@@ -221,8 +243,11 @@
     }
     function topCounts() { for (const t of tops) { const k = data ? data.comments.length : 0; t.n.textContent = String(k); t.n.hidden = !k; } }
 
+    const drawers = {};   // target → redraw of every bar showing it (top and bottom of the page stay in step)
     function reactionBar(target, state, emojis, compact) {
         const bar = el("div", compact ? "sd-reacts sd-compact" : "sd-reacts");
+        (drawers[target] = drawers[target] || []).push(() => draw());
+        const redraw = () => drawers[target].forEach(f => f());
         const draw = () => {
             bar.textContent = "";
             const list = compact ? emojis.filter(e => state.counts[e] || state.mine === e) : emojis;
@@ -249,9 +274,9 @@
             if (state.mine) state.counts[state.mine] = Math.max(0, (state.counts[state.mine] || 1) - 1);
             if (emoji) state.counts[emoji] = (state.counts[emoji] || 0) + 1;
             state.mine = emoji;
-            draw();
-            call("/react", { target, emoji, visitor }).then(r => (r.ok ? r.json() : Promise.reject(r))).then(d => { state.counts = d.counts; state.mine = d.mine; draw(); })
-                .catch(() => { Object.assign(state, old); draw(); toast(T.eNet); });
+            redraw();
+            call("/react", { target, emoji, visitor }).then(r => (r.ok ? r.json() : Promise.reject(r))).then(d => { state.counts = d.counts; state.mine = d.mine; redraw(); })
+                .catch(() => { Object.assign(state, old); redraw(); toast(T.eNet); });
         };
         draw();
         return bar;
@@ -425,7 +450,12 @@
         const s = data.settings;
         shareRow.hidden = !s.share;
         if (hero) shareRow.hidden = true;
-        for (const t of tops) { t.sh.hidden = !s.share; t.cb.hidden = !s.comments; t.qb.hidden = !s.questions; t.bar.hidden = !s.share && !s.comments; }
+        for (const t of tops) {
+            t.sh.hidden = !s.share; t.cb.hidden = !s.comments; t.qb.hidden = !s.questions; t.bar.hidden = !s.share && !s.comments;
+            t.react.textContent = "";
+            t.react.hidden = !s.reactions;
+            if (s.reactions) t.react.appendChild(reactionBar("p:" + data.page, data.reactions, s.emojis, false));
+        }
         comBox.hidden = !s.comments;
         if (hero && !s.comments && !s.reactions) sec.closest(".sd-home-social").hidden = true;
         topCounts();
