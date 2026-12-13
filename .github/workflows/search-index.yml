@@ -1,53 +1,40 @@
-# Keeps the site search index (search/index_<lang>.json) in step with the pages: after every push that changes a page
-# (by hand or by a SmartDNA publication), the index is rebuilt and committed when it changed.
-# The commit is made with the workflow token, so it does not start this workflow again — nor a GitHub Pages build:
-# the last step asks GitHub Pages to rebuild the site (API « Request a GitHub Pages build »).
-name: Search index
+# Builds the site search index and deploys the site to GitHub Pages.
+# The index (search/index_<lang>.json) is NOT kept in git: it is rebuilt here at every push,
+# so no automatic commit is pushed back to main (no more "pull first" after each push).
+# Requires: Settings > Pages > Source = "GitHub Actions".
+name: Search index and Pages deploy
 
 on:
   push:
     branches: [main]
-    paths:
-      - "*.html"
-      - "tools/build_search_index.py"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
+  id-token: write
 
 concurrency:
-  group: search-index
-  cancel-in-progress: false
+  group: pages
+  cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Rebuild the index
+      - name: Build the search index
         run: python tools/build_search_index.py .
-      - name: Commit when it changed
-        run: |
-          if git diff --quiet -- search; then
-            echo "Index unchanged"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add search
-          git commit -m "Search index: rebuilt after ${GITHUB_SHA::7}"
-          git pull --rebase origin main
-          git push
-          echo "pushed=1" >> "$GITHUB_OUTPUT"
-        id: commit
-      - name: Ask GitHub Pages to rebuild with the new index
-        if: steps.commit.outputs.pushed == '1'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Pages build request refused - the index goes online with the next push"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
