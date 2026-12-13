@@ -63,7 +63,7 @@ body {
 }
 
 html[lang="ar"] body { font-family: var(--font-ar); font-size: 1.08rem; }
-html[lang="zh"] body,
+html[lang|="zh"] body,
 html[lang="zh-CN"] body,
 html[lang="cn"] body { font-family: var(--font-sans), var(--font-cn); }
 
@@ -95,7 +95,7 @@ h1, h2, h3, h4 {
   font-weight: 600;
 }
 html[lang="ar"] :is(h1, h2, h3, h4) { font-family: var(--font-ar); letter-spacing: 0; font-weight: 700; }
-html[lang="zh"] :is(h1, h2, h3, h4),
+html[lang|="zh"] :is(h1, h2, h3, h4),
 html[lang="cn"] :is(h1, h2, h3, h4) { font-family: var(--font-serif), var(--font-cn); }
 
 h1 { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.2rem); }
@@ -872,7 +872,7 @@ html[dir="rtl"] .main-nav .nav-group-btn { padding: .42rem .9rem .42rem .7rem; }
 .res-pop a:hover, .res-pop a:focus-visible { background: var(--sand); color: var(--ink); outline: none; }
 .res-pop a.active { background: rgba(18, 165, 148, .1); color: #0b7d70; font-weight: 650; }
 html[lang="ar"] .res-pop a { font-family: var(--font-ar); font-size: 1rem; }
-html[lang="zh"] .res-pop a { font-family: var(--font-cn); }
+html[lang|="zh"] .res-pop a { font-family: var(--font-cn); }
 @media (prefers-reduced-motion: reduce) { .res-pop { animation: none; } }
 
 .mobile-nav .nav-group { display: grid; gap: .35rem; margin-top: .35rem; }
@@ -922,7 +922,7 @@ body.ss-open { overflow: hidden; }
   font: 500 1.1rem var(--font-sans); padding: .45rem 0;
 }
 html[lang="ar"] .ss-input, html[lang="ar"] .ss-panel { font-family: var(--font-ar); }
-html[lang="zh"] .ss-input, html[lang="zh"] .ss-panel { font-family: var(--font-cn); }
+html[lang|="zh"] .ss-input, html[lang|="zh"] .ss-panel { font-family: var(--font-cn); }
 .ss-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
 .ss-close {
   width: 36px; height: 36px; flex: 0 0 auto; border: 0; border-radius: 10px; background: var(--sand);
