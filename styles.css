@@ -1055,3 +1055,32 @@ html[lang="ar"] .ss-group h3, .ss-group[lang="ar"] h3 { font-family: var(--font-
 .sd-pop { position: absolute; z-index: 1000; padding: .5rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); box-shadow: 0 18px 40px -18px rgba(11, 26, 42, .45); }
 @media (max-width: 600px) { .sd-label { min-width: 100%; } .sd-replies { margin-inline-start: 1rem; } .sd-body, .sd-c-foot, .sd-replies .sd-body { padding-inline-start: 0; } .sd-c > .sd-form { margin-inline-start: 0; } }
 @media print { .sd-social, .sd-card-share { display: none !important; } }
+
+/* V0.8.19b: bar at the top of each article — share + « Comment » (js/social.js) */
+.sd-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin: .9rem 0 1.4rem; padding: .55rem 0; border-block: 1px solid var(--line); }
+.sd-top[hidden], .sd-top-share[hidden], .sd-top-comment[hidden], .sd-top-n[hidden] { display: none !important; }
+.sd-top-share { display: flex; align-items: center; gap: .4rem; min-width: 0; }
+.sd-top .sd-share-btns { gap: .35rem; }
+.sd-top .sd-share-btns .sd-sh { width: 2.25rem; min-width: 2.25rem; height: 2.25rem; padding: 0; }
+.sd-top-one { display: none; align-items: center; justify-content: center; gap: .45rem; height: 2.6rem; padding: 0 1rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink-3, #334); font: inherit; font-size: .92rem; font-weight: 700; cursor: pointer; }
+.sd-top-one svg, .sd-top-comment svg { width: 1.05rem; height: 1.05rem; fill: currentColor; flex: none; }
+.sd-top-comment { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; height: 2.4rem; padding: 0 1.1rem; border-radius: 999px; font-size: .92rem; font-weight: 700; color: var(--ink); text-decoration: none; background: linear-gradient(135deg, var(--gold-2), var(--gold)); box-shadow: 0 8px 18px -10px rgba(217, 169, 78, .9); transition: transform .15s, box-shadow .15s; white-space: nowrap; }
+.sd-top-comment:hover { color: var(--ink); transform: translateY(-1px); box-shadow: 0 12px 24px -12px rgba(217, 169, 78, 1); }
+.sd-top-n { display: inline-grid; place-items: center; min-width: 1.45rem; height: 1.45rem; padding: 0 .35rem; border-radius: 999px; font-size: .78rem; background: rgba(11, 26, 42, .14); }
+.sd-hero + .sd-top { max-width: 760px; margin-inline: auto; }
+@media (max-width: 640px) {
+  .sd-top { flex-wrap: nowrap; gap: .5rem; padding: .5rem 0; margin: .7rem 0 1.1rem; }
+  .sd-top .sd-share-btns { display: none; }
+  .sd-top-one { display: inline-flex; }
+  .sd-top-share, .sd-top-comment { flex: 1 1 0; }
+  .sd-top-one { width: 100%; }
+  .sd-top-comment { height: 2.6rem; padding: 0 .8rem; }
+  .sd-row.sd-share .sd-share-btns, .sd-reacts { gap: .35rem; }
+  .sd-sh { min-width: 2.55rem; height: 2.55rem; }
+  .sd-emo { height: 2.45rem; padding: 0 .65rem; }
+  .sd-form-row { flex-wrap: wrap; }
+  .sd-form-row input { flex: 1 1 100%; }
+  .sd-form-row .btn { flex: 1 1 auto; }
+  .sd-title { font-size: 1.2rem; }
+}
+@media print { .sd-top { display: none !important; } }

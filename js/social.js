@@ -12,11 +12,11 @@
     const L = (document.documentElement.lang || "en").toLowerCase().slice(0, 2);
     const LANG = ["en", "fr", "ar", "zh", "tr"].includes(L) ? L : "en";
     const T = {
-        en: { share: "Share", copy: "Copy the link", copied: "Link copied", email: "E-mail", react: "Your reaction", comments: "Comments", none: "No comments yet: be the first!", name: "Your name", message: "Your comment", send: "Publish", sending: "Sending…", reply: "Reply", cancel: "Cancel", report: "Report", reported: "Reported, thank you", reportQ: "Report this comment to the administrator?", notice: "Comments are public and appear at once. Do not post DNA results or personal data of other people.", eName: "Please enter your name (2 characters at least).", eMsg: "Please write a comment.", eLinks: "Two links at most per comment.", eBlocked: "Comments from your connection are not accepted.", eRate: "Too many messages: please try again later.", eNet: "The server does not answer: please try again in a minute.", replyTo: "Reply to", shareCard: "Share this link", lang: { en: "English", fr: "French", ar: "Arabic", zh: "Chinese", tr: "Turkish" } },
-        fr: { share: "Partager", copy: "Copier le lien", copied: "Lien copié", email: "E-mail", react: "Votre réaction", comments: "Commentaires", none: "Aucun commentaire pour l’instant : soyez le premier !", name: "Votre nom", message: "Votre commentaire", send: "Publier", sending: "Envoi…", reply: "Répondre", cancel: "Annuler", report: "Signaler", reported: "Signalé, merci", reportQ: "Signaler ce commentaire à l’administrateur ?", notice: "Les commentaires sont publics et s’affichent tout de suite. Ne publiez pas de résultats ADN ni de données personnelles d’autres personnes.", eName: "Indiquez votre nom (2 caractères au moins).", eMsg: "Écrivez un commentaire.", eLinks: "Deux liens au plus par commentaire.", eBlocked: "Les commentaires depuis votre connexion ne sont pas acceptés.", eRate: "Trop de messages : réessayez plus tard.", eNet: "Le serveur ne répond pas : réessayez dans une minute.", replyTo: "Réponse à", shareCard: "Partager ce lien", lang: { en: "anglais", fr: "français", ar: "arabe", zh: "chinois", tr: "turc" } },
-        ar: { share: "مشاركة", copy: "نسخ الرابط", copied: "تم نسخ الرابط", email: "البريد الإلكتروني", react: "تفاعلك", comments: "التعليقات", none: "لا توجد تعليقات بعد: كن أول من يعلّق!", name: "اسمك", message: "تعليقك", send: "نشر", sending: "جارٍ الإرسال…", reply: "رد", cancel: "إلغاء", report: "إبلاغ", reported: "تم الإبلاغ، شكرًا", reportQ: "إبلاغ المشرف عن هذا التعليق؟", notice: "التعليقات عامة وتظهر فورًا. لا تنشر نتائج الحمض النووي ولا بيانات شخصية لأشخاص آخرين.", eName: "أدخل اسمك (حرفان على الأقل).", eMsg: "اكتب تعليقًا.", eLinks: "رابطان على الأكثر في كل تعليق.", eBlocked: "لا تُقبل التعليقات من اتصالك.", eRate: "رسائل كثيرة: أعد المحاولة لاحقًا.", eNet: "الخادم لا يستجيب: أعد المحاولة بعد دقيقة.", replyTo: "ردًا على", shareCard: "مشاركة هذا الرابط", lang: { en: "الإنجليزية", fr: "الفرنسية", ar: "العربية", zh: "الصينية", tr: "التركية" } },
-        zh: { share: "分享", copy: "复制链接", copied: "链接已复制", email: "电子邮件", react: "您的反应", comments: "评论", none: "还没有评论：来做第一个吧！", name: "您的名字", message: "您的评论", send: "发布", sending: "发送中…", reply: "回复", cancel: "取消", report: "举报", reported: "已举报，谢谢", reportQ: "向管理员举报这条评论？", notice: "评论是公开的，并会立即显示。请勿发布 DNA 检测结果或他人的个人信息。", eName: "请输入您的名字（至少 2 个字符）。", eMsg: "请写下评论。", eLinks: "每条评论最多两个链接。", eBlocked: "不接受来自您网络连接的评论。", eRate: "消息过多：请稍后再试。", eNet: "服务器没有响应：请一分钟后再试。", replyTo: "回复", shareCard: "分享此链接", lang: { en: "英语", fr: "法语", ar: "阿拉伯语", zh: "中文", tr: "土耳其语" } },
-        tr: { share: "Paylaş", copy: "Bağlantıyı kopyala", copied: "Bağlantı kopyalandı", email: "E-posta", react: "Tepkiniz", comments: "Yorumlar", none: "Henüz yorum yok: ilk yorumu siz yazın!", name: "Adınız", message: "Yorumunuz", send: "Yayımla", sending: "Gönderiliyor…", reply: "Yanıtla", cancel: "İptal", report: "Bildir", reported: "Bildirildi, teşekkürler", reportQ: "Bu yorum yöneticiye bildirilsin mi?", notice: "Yorumlar herkese açıktır ve hemen görünür. DNA sonuçlarını ya da başkalarının kişisel verilerini paylaşmayın.", eName: "Lütfen adınızı yazın (en az 2 karakter).", eMsg: "Lütfen bir yorum yazın.", eLinks: "Yorum başına en fazla iki bağlantı.", eBlocked: "Bağlantınızdan gelen yorumlar kabul edilmiyor.", eRate: "Çok fazla mesaj: lütfen daha sonra tekrar deneyin.", eNet: "Sunucu yanıt vermiyor: bir dakika sonra tekrar deneyin.", replyTo: "Yanıt:", shareCard: "Bu bağlantıyı paylaş", lang: { en: "İngilizce", fr: "Fransızca", ar: "Arapça", zh: "Çince", tr: "Türkçe" } }
+        en: { comment: "Comment", share: "Share", copy: "Copy the link", copied: "Link copied", email: "E-mail", react: "Your reaction", comments: "Comments", none: "No comments yet: be the first!", name: "Your name", message: "Your comment", send: "Publish", sending: "Sending…", reply: "Reply", cancel: "Cancel", report: "Report", reported: "Reported, thank you", reportQ: "Report this comment to the administrator?", notice: "Comments are public and appear at once. Do not post DNA results or personal data of other people.", eName: "Please enter your name (2 characters at least).", eMsg: "Please write a comment.", eLinks: "Two links at most per comment.", eBlocked: "Comments from your connection are not accepted.", eRate: "Too many messages: please try again later.", eNet: "The server does not answer: please try again in a minute.", replyTo: "Reply to", shareCard: "Share this link", lang: { en: "English", fr: "French", ar: "Arabic", zh: "Chinese", tr: "Turkish" } },
+        fr: { comment: "Commenter", share: "Partager", copy: "Copier le lien", copied: "Lien copié", email: "E-mail", react: "Votre réaction", comments: "Commentaires", none: "Aucun commentaire pour l’instant : soyez le premier !", name: "Votre nom", message: "Votre commentaire", send: "Publier", sending: "Envoi…", reply: "Répondre", cancel: "Annuler", report: "Signaler", reported: "Signalé, merci", reportQ: "Signaler ce commentaire à l’administrateur ?", notice: "Les commentaires sont publics et s’affichent tout de suite. Ne publiez pas de résultats ADN ni de données personnelles d’autres personnes.", eName: "Indiquez votre nom (2 caractères au moins).", eMsg: "Écrivez un commentaire.", eLinks: "Deux liens au plus par commentaire.", eBlocked: "Les commentaires depuis votre connexion ne sont pas acceptés.", eRate: "Trop de messages : réessayez plus tard.", eNet: "Le serveur ne répond pas : réessayez dans une minute.", replyTo: "Réponse à", shareCard: "Partager ce lien", lang: { en: "anglais", fr: "français", ar: "arabe", zh: "chinois", tr: "turc" } },
+        ar: { comment: "علّق", share: "مشاركة", copy: "نسخ الرابط", copied: "تم نسخ الرابط", email: "البريد الإلكتروني", react: "تفاعلك", comments: "التعليقات", none: "لا توجد تعليقات بعد: كن أول من يعلّق!", name: "اسمك", message: "تعليقك", send: "نشر", sending: "جارٍ الإرسال…", reply: "رد", cancel: "إلغاء", report: "إبلاغ", reported: "تم الإبلاغ، شكرًا", reportQ: "إبلاغ المشرف عن هذا التعليق؟", notice: "التعليقات عامة وتظهر فورًا. لا تنشر نتائج الحمض النووي ولا بيانات شخصية لأشخاص آخرين.", eName: "أدخل اسمك (حرفان على الأقل).", eMsg: "اكتب تعليقًا.", eLinks: "رابطان على الأكثر في كل تعليق.", eBlocked: "لا تُقبل التعليقات من اتصالك.", eRate: "رسائل كثيرة: أعد المحاولة لاحقًا.", eNet: "الخادم لا يستجيب: أعد المحاولة بعد دقيقة.", replyTo: "ردًا على", shareCard: "مشاركة هذا الرابط", lang: { en: "الإنجليزية", fr: "الفرنسية", ar: "العربية", zh: "الصينية", tr: "التركية" } },
+        zh: { comment: "评论", share: "分享", copy: "复制链接", copied: "链接已复制", email: "电子邮件", react: "您的反应", comments: "评论", none: "还没有评论：来做第一个吧！", name: "您的名字", message: "您的评论", send: "发布", sending: "发送中…", reply: "回复", cancel: "取消", report: "举报", reported: "已举报，谢谢", reportQ: "向管理员举报这条评论？", notice: "评论是公开的，并会立即显示。请勿发布 DNA 检测结果或他人的个人信息。", eName: "请输入您的名字（至少 2 个字符）。", eMsg: "请写下评论。", eLinks: "每条评论最多两个链接。", eBlocked: "不接受来自您网络连接的评论。", eRate: "消息过多：请稍后再试。", eNet: "服务器没有响应：请一分钟后再试。", replyTo: "回复", shareCard: "分享此链接", lang: { en: "英语", fr: "法语", ar: "阿拉伯语", zh: "中文", tr: "土耳其语" } },
+        tr: { comment: "Yorum yap", share: "Paylaş", copy: "Bağlantıyı kopyala", copied: "Bağlantı kopyalandı", email: "E-posta", react: "Tepkiniz", comments: "Yorumlar", none: "Henüz yorum yok: ilk yorumu siz yazın!", name: "Adınız", message: "Yorumunuz", send: "Yayımla", sending: "Gönderiliyor…", reply: "Yanıtla", cancel: "İptal", report: "Bildir", reported: "Bildirildi, teşekkürler", reportQ: "Bu yorum yöneticiye bildirilsin mi?", notice: "Yorumlar herkese açıktır ve hemen görünür. DNA sonuçlarını ya da başkalarının kişisel verilerini paylaşmayın.", eName: "Lütfen adınızı yazın (en az 2 karakter).", eMsg: "Lütfen bir yorum yazın.", eLinks: "Yorum başına en fazla iki bağlantı.", eBlocked: "Bağlantınızdan gelen yorumlar kabul edilmiyor.", eRate: "Çok fazla mesaj: lütfen daha sonra tekrar deneyin.", eNet: "Sunucu yanıt vermiyor: bir dakika sonra tekrar deneyin.", replyTo: "Yanıt:", shareCard: "Bu bağlantıyı paylaş", lang: { en: "İngilizce", fr: "Fransızca", ar: "Arapça", zh: "Çince", tr: "Türkçe" } }
     }[LANG];
     const EMOJI_NAMES = {
         en: { "👍": "Like", "❤️": "Love", "😮": "Wow", "😂": "Haha", "👏": "Bravo", "🧬": "Insightful" },
@@ -56,6 +56,7 @@
         telegram: '<svg viewBox="0 0 24 24"><path d="M21.94 4.3l-3.16 14.9c-.24 1.05-.86 1.31-1.74.82l-4.8-3.54-2.32 2.23c-.26.26-.47.47-.96.47l.34-4.9 8.92-8.06c.39-.35-.08-.54-.6-.19L6.6 13l-4.75-1.48c-1.03-.32-1.05-1.03.22-1.53L20.6 2.86c.86-.32 1.61.2 1.34 1.44z"/></svg>',
         email: '<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>',
         copy: '<svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 00-2 2v14h2V3h12V1zm3 4H8a2 2 0 00-2 2v14a2 2 0 002 2h11a2 2 0 002-2V7a2 2 0 00-2-2zm0 16H8V7h11v14z"/></svg>',
+        comment: '<svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2zm-3 11H7v-2h10v2zm0-4H7V7h10v2z"/></svg>',
         share: '<svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 1015 5c0 .24.04.47.09.7L8.04 9.81a3 3 0 100 4.38l7.12 4.16c-.05.21-.08.43-.08.65a2.92 2.92 0 102.92-2.92z"/></svg>'
     };
     function targets(url, text) {
@@ -105,7 +106,7 @@
     // one floating menu for the cards
     let pop = null;
     function closePop() { if (pop) { pop.remove(); pop = null; } }
-    document.addEventListener("click", e => { if (pop && !pop.contains(e.target) && !e.target.closest(".sd-card-share")) closePop(); });
+    document.addEventListener("click", e => { if (pop && !pop.contains(e.target) && !e.target.closest(".sd-card-share, .sd-top-one")) closePop(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") closePop(); });
     function cardShare(btn, url, text) {
         if (navigator.share && matchMedia("(pointer: coarse)").matches) { navigator.share({ title: text, url }).catch(() => { }); return; }
@@ -152,6 +153,39 @@
     comBox.hidden = true;
     sec.append(shareRow, reactRow, comBox);
     main.appendChild(sec);
+
+    /* ---------- Bar at the top of each article (h1): share + « Comment » → the form at the bottom. Not on the home page
+       (hero). Mobile: two big buttons, « Share » (phone's share sheet, else a small menu) and « Comment ». ---------- */
+    const pageUrl = location.href.split("#")[0];
+    const tops = [];
+    function goComment() {
+        const ta = comBox.hidden ? null : comBox.querySelector(":scope > .sd-form textarea");
+        (ta || sec).scrollIntoView({ behavior: "smooth", block: "center" });
+        if (ta) setTimeout(() => ta.focus({ preventScroll: true }), 500);
+    }
+    if (!/^index(_\w+)?\.html$/.test(page)) {
+        for (const h1 of [...main.querySelectorAll("h1")].slice(0, 3)) {
+            const title = h1.textContent.trim().replace(/\s+/g, " ");
+            const bar = el("div", "sd-top");
+            const sh = el("div", "sd-top-share");
+            sh.appendChild(shareButtons(pageUrl, title, false));
+            const one = el("button", "sd-top-one");
+            one.type = "button"; one.innerHTML = ICONS.share; one.appendChild(el("span", null, T.share));
+            one.addEventListener("click", () => cardShare(one, pageUrl, title));
+            sh.appendChild(one);
+            const cb = el("a", "sd-top-comment");
+            cb.href = "#comments";
+            cb.innerHTML = ICONS.comment;
+            cb.appendChild(el("span", null, T.comment));
+            const n = el("span", "sd-top-n"); n.hidden = true; cb.appendChild(n);
+            cb.addEventListener("click", e => { e.preventDefault(); goComment(); });
+            bar.append(sh, cb);
+            const anchor = h1.closest(".sd-hero") || h1;
+            anchor.after(bar);
+            tops.push({ bar, sh, cb, n });
+        }
+    }
+    function topCounts() { for (const t of tops) { const k = data ? data.comments.length : 0; t.n.textContent = String(k); t.n.hidden = !k; } }
 
     function reactionBar(target, state, emojis, compact) {
         const bar = el("div", compact ? "sd-reacts sd-compact" : "sd-reacts");
@@ -290,6 +324,7 @@
         else listEl.appendChild(item);
         const empty = comBox.querySelector(".sd-none"); if (empty) empty.remove();
         countEl.textContent = String(data.comments.length);
+        topCounts();
         item.classList.add("sd-new");
         item.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
@@ -297,6 +332,8 @@
     function render() {
         const s = data.settings;
         shareRow.hidden = !s.share;
+        for (const t of tops) { t.sh.hidden = !s.share; t.cb.hidden = !s.comments; t.bar.hidden = !s.share && !s.comments; }
+        topCounts();
         if (s.reactions) {
             reactRow.hidden = false;
             reactRow.textContent = "";
