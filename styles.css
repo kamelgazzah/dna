@@ -2,7 +2,8 @@
    Kamel El Gazzah — Genetic Origins of Msaken
    Design system v2 (responsive, RTL-aware)
    ========================================================= */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');
+/* Web fonts (Fraunces, Inter, Noto Naskh Arabic): loaded by js/scripts.js without blocking the page (Google Fonts is
+   unreachable from mainland China: an @import here held the whole page until it failed). The fallbacks below are used meanwhile. */
 
 :root {
   /* Palette */

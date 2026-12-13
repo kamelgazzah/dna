@@ -38,6 +38,17 @@ const UI = {
 
 /* Home icon: a house whose door is a DNA double helix (unique gradient id per instance) */
 let homeIconCount = 0;
+// Web fonts loaded without blocking the page: Google Fonts does not answer from mainland China, the system fonts of
+// styles.css (--font-*) are used until they arrive, or for good when they do not.
+(function loadWebFonts() {
+    if (document.getElementById("webFonts")) return;
+    const l = document.createElement("link");
+    l.id = "webFonts"; l.rel = "stylesheet"; l.media = "print";
+    l.href = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap";
+    l.onload = () => { l.media = "all"; };
+    (document.head || document.documentElement).appendChild(l);
+})();
+
 function homeIcon() {
     const id = "homeGrad" + (++homeIconCount);
     return `<svg class="home-ico" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
