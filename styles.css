@@ -720,7 +720,7 @@ html[lang="ar"] .read-also-label { letter-spacing: 0; font-family: var(--font-ar
   background: #e9eef2;
 }
 .embed-card iframe { display: block; width: 100%; border: 0; }
-.embed-map { aspect-ratio: 4 / 3; min-height: 420px; }
+.embed-map { aspect-ratio: 4 / 3; min-height: 420px; max-width: 100%; }
 .embed-map iframe { height: 100%; position: absolute; inset: 0; }
 .embed-pdf iframe { height: min(85vh, 1000px); }
 .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.4rem 0 1.8rem; }
@@ -1085,22 +1085,52 @@ html[lang="ar"] .ss-group h3, .ss-group[lang="ar"] h3 { font-family: var(--font-
 }
 @media print { .sd-top { display: none !important; } }
 
-/* V0.8.19c: home page — share links inside the hero, under its buttons (no added width) */
-.sd-hero-share { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin-top: clamp(.6rem, 1.6vh, 1rem); }
-.sd-hero-share[hidden] { display: none; }
-.sd-hero-share .sd-label { min-width: 0; color: var(--on-dark-muted); font-size: .7rem; }
-.sd-hero-share .sd-share-btns { gap: .35rem; }
-.sd-hero-share .sd-sh { width: 2.1rem; min-width: 2.1rem; height: 2.1rem; padding: 0; color: var(--on-dark); background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .16); }
-.sd-hero-share .sd-sh svg { width: .95rem; height: .95rem; }
-.sd-hero-share .sd-sh-native { width: auto; padding: 0 .8rem; }
-.sd-hero-share .sd-sh-native span { font-size: .8rem; }
+/* V0.8.19c / V0.8.20: top bar — « A question? » next to « Comment »; home page: the bar sits in the hero under its
+   buttons (dark variant, no added width) and the comments come below the hero */
+.sd-top-acts { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+.sd-top-question { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; height: 2.4rem; padding: 0 1rem; border-radius: 999px; font-size: .92rem; font-weight: 700; color: var(--ink); text-decoration: none; border: 1.5px solid var(--teal); background: rgba(18, 165, 148, .07); white-space: nowrap; transition: transform .15s, background .15s; min-width: 0; }
+.sd-top-question:hover { color: var(--ink); background: rgba(18, 165, 148, .15); transform: translateY(-1px); }
+.sd-top-question[hidden] { display: none !important; }
+.sd-q-ico { display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; flex: none; border-radius: 50%; background: var(--teal); color: #fff; font-size: .78rem; font-weight: 800; line-height: 1; }
+.sd-top-l { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sd-top-dark { margin: clamp(.6rem, 1.6vh, 1rem) 0 0; padding: .45rem 0; border-color: rgba(255, 255, 255, .12); justify-content: flex-start; gap: .5rem 1.2rem; }
+.sd-top-dark .sd-share-btns .sd-sh { width: 2.1rem; min-width: 2.1rem; height: 2.1rem; color: var(--on-dark); background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .16); }
+.sd-top-dark .sd-share-btns .sd-sh svg { width: .95rem; height: .95rem; }
+.sd-top-dark .sd-top-one { color: var(--on-dark); background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .16); }
+.sd-top-dark .sd-top-comment, .sd-top-dark .sd-top-question { height: 2.2rem; font-size: .86rem; padding: 0 .9rem; }
+.sd-top-dark .sd-top-question { color: var(--on-dark); border-color: rgba(94, 234, 212, .55); background: rgba(94, 234, 212, .08); }
+.sd-top-dark .sd-top-question:hover { color: #fff; background: rgba(94, 234, 212, .16); }
+.home.sd-home { flex-direction: column; }
+.hero-text { min-width: 0; }
+.sd-home-social { background: var(--paper); color: var(--text); padding: .5rem 0 2.5rem; }
+.sd-home-social[hidden] { display: none; }
+.sd-home-social .sd-social { margin-top: 0; border-top: 0; }
 @media (max-width: 640px) {
-  .sd-hero-share { gap: .4rem; }
-  .sd-hero-share .sd-label, .sd-hero-share .sd-sh-native span { display: none; }
-  .sd-hero-share .sd-sh-native { padding: 0; }
-  .sd-hero-share .sd-sh { width: 2.35rem; min-width: 2.35rem; height: 2.35rem; }
+  .sd-top-share { flex: 0 0 auto; }
+  .sd-top-one { width: 2.6rem; padding: 0; }
+  .sd-top-one span { display: none; }
+  .sd-top-acts { flex: 1 1 0; }
+  .sd-top-acts { min-width: 0; }
+  .sd-top-acts > a { flex: 1 1 0; min-width: 0; overflow: hidden; height: 2.6rem; padding: 0 .6rem; font-size: .86rem; gap: .35rem; }
+  .sd-top-dark .sd-top-one { width: 2.4rem; height: 2.4rem; }
+  .sd-top-dark .sd-top-acts > a { height: 2.4rem; }
+  .sd-top-dark { flex-wrap: nowrap; }
 }
-@media (max-width: 400px) {
-  .sd-hero-share .sd-share-btns { gap: .3rem; }
-  .sd-hero-share .sd-sh { width: 2.15rem; min-width: 2.15rem; height: 2.15rem; }
-}
+
+/* V0.8.20: Comment | Question, badges, official answer, loading */
+.sd-kinds { display: inline-flex; gap: .25rem; padding: .25rem; border-radius: 999px; background: var(--sand); width: fit-content; max-width: 100%; }
+.sd-kind { border: 0; background: transparent; padding: .4rem .95rem; border-radius: 999px; font: inherit; font-size: .88rem; font-weight: 600; color: var(--muted); cursor: pointer; }
+.sd-kind.on { background: #fff; color: var(--ink); box-shadow: var(--shadow-sm); }
+.sd-kind:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+.sd-ask { margin: 0; font-weight: 600; color: var(--teal); }
+.sd-ask[hidden] { display: none; }
+.sd-asking textarea { border-color: rgba(18, 165, 148, .5); }
+.sd-qb { padding: .05rem .5rem; border-radius: 999px; font-size: .74rem; font-weight: 700; color: #0b6b60; background: rgba(18, 165, 148, .12); }
+.sd-qs { padding: .05rem .5rem; border-radius: 999px; font-size: .74rem; color: #8a5a00; background: rgba(217, 169, 78, .16); }
+.sd-qs-ok { color: #0b6b60; background: rgba(18, 165, 148, .12); font-weight: 700; }
+.sd-answer { margin: .4rem 0 .4rem 2.6rem; padding: .6rem .85rem; border-inline-start: 3px solid var(--teal); border-radius: 10px; background: rgba(18, 165, 148, .06); }
+html[dir="rtl"] .sd-answer { margin: .4rem 2.6rem .4rem 0; }
+.sd-answer-h { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; font-size: .88rem; color: #0b6b60; }
+.sd-answer .sd-body { margin: .25rem 0 0; padding: 0; }
+.sd-wait { color: var(--muted); font-size: .9rem; }
+@media (max-width: 600px) { .sd-answer, html[dir="rtl"] .sd-answer { margin-inline: 0; } }

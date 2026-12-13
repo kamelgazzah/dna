@@ -12,11 +12,11 @@
     const L = (document.documentElement.lang || "en").toLowerCase().slice(0, 2);
     const LANG = ["en", "fr", "ar", "zh", "tr"].includes(L) ? L : "en";
     const T = {
-        en: { comment: "Comment", share: "Share", copy: "Copy the link", copied: "Link copied", email: "E-mail", react: "Your reaction", comments: "Comments", none: "No comments yet: be the first!", name: "Your name", message: "Your comment", send: "Publish", sending: "Sending…", reply: "Reply", cancel: "Cancel", report: "Report", reported: "Reported, thank you", reportQ: "Report this comment to the administrator?", notice: "Comments are public and appear at once. Do not post DNA results or personal data of other people.", eName: "Please enter your name (2 characters at least).", eMsg: "Please write a comment.", eLinks: "Two links at most per comment.", eBlocked: "Comments from your connection are not accepted.", eRate: "Too many messages: please try again later.", eNet: "The server does not answer: please try again in a minute.", replyTo: "Reply to", shareCard: "Share this link", lang: { en: "English", fr: "French", ar: "Arabic", zh: "Chinese", tr: "Turkish" } },
-        fr: { comment: "Commenter", share: "Partager", copy: "Copier le lien", copied: "Lien copié", email: "E-mail", react: "Votre réaction", comments: "Commentaires", none: "Aucun commentaire pour l’instant : soyez le premier !", name: "Votre nom", message: "Votre commentaire", send: "Publier", sending: "Envoi…", reply: "Répondre", cancel: "Annuler", report: "Signaler", reported: "Signalé, merci", reportQ: "Signaler ce commentaire à l’administrateur ?", notice: "Les commentaires sont publics et s’affichent tout de suite. Ne publiez pas de résultats ADN ni de données personnelles d’autres personnes.", eName: "Indiquez votre nom (2 caractères au moins).", eMsg: "Écrivez un commentaire.", eLinks: "Deux liens au plus par commentaire.", eBlocked: "Les commentaires depuis votre connexion ne sont pas acceptés.", eRate: "Trop de messages : réessayez plus tard.", eNet: "Le serveur ne répond pas : réessayez dans une minute.", replyTo: "Réponse à", shareCard: "Partager ce lien", lang: { en: "anglais", fr: "français", ar: "arabe", zh: "chinois", tr: "turc" } },
-        ar: { comment: "علّق", share: "مشاركة", copy: "نسخ الرابط", copied: "تم نسخ الرابط", email: "البريد الإلكتروني", react: "تفاعلك", comments: "التعليقات", none: "لا توجد تعليقات بعد: كن أول من يعلّق!", name: "اسمك", message: "تعليقك", send: "نشر", sending: "جارٍ الإرسال…", reply: "رد", cancel: "إلغاء", report: "إبلاغ", reported: "تم الإبلاغ، شكرًا", reportQ: "إبلاغ المشرف عن هذا التعليق؟", notice: "التعليقات عامة وتظهر فورًا. لا تنشر نتائج الحمض النووي ولا بيانات شخصية لأشخاص آخرين.", eName: "أدخل اسمك (حرفان على الأقل).", eMsg: "اكتب تعليقًا.", eLinks: "رابطان على الأكثر في كل تعليق.", eBlocked: "لا تُقبل التعليقات من اتصالك.", eRate: "رسائل كثيرة: أعد المحاولة لاحقًا.", eNet: "الخادم لا يستجيب: أعد المحاولة بعد دقيقة.", replyTo: "ردًا على", shareCard: "مشاركة هذا الرابط", lang: { en: "الإنجليزية", fr: "الفرنسية", ar: "العربية", zh: "الصينية", tr: "التركية" } },
-        zh: { comment: "评论", share: "分享", copy: "复制链接", copied: "链接已复制", email: "电子邮件", react: "您的反应", comments: "评论", none: "还没有评论：来做第一个吧！", name: "您的名字", message: "您的评论", send: "发布", sending: "发送中…", reply: "回复", cancel: "取消", report: "举报", reported: "已举报，谢谢", reportQ: "向管理员举报这条评论？", notice: "评论是公开的，并会立即显示。请勿发布 DNA 检测结果或他人的个人信息。", eName: "请输入您的名字（至少 2 个字符）。", eMsg: "请写下评论。", eLinks: "每条评论最多两个链接。", eBlocked: "不接受来自您网络连接的评论。", eRate: "消息过多：请稍后再试。", eNet: "服务器没有响应：请一分钟后再试。", replyTo: "回复", shareCard: "分享此链接", lang: { en: "英语", fr: "法语", ar: "阿拉伯语", zh: "中文", tr: "土耳其语" } },
-        tr: { comment: "Yorum yap", share: "Paylaş", copy: "Bağlantıyı kopyala", copied: "Bağlantı kopyalandı", email: "E-posta", react: "Tepkiniz", comments: "Yorumlar", none: "Henüz yorum yok: ilk yorumu siz yazın!", name: "Adınız", message: "Yorumunuz", send: "Yayımla", sending: "Gönderiliyor…", reply: "Yanıtla", cancel: "İptal", report: "Bildir", reported: "Bildirildi, teşekkürler", reportQ: "Bu yorum yöneticiye bildirilsin mi?", notice: "Yorumlar herkese açıktır ve hemen görünür. DNA sonuçlarını ya da başkalarının kişisel verilerini paylaşmayın.", eName: "Lütfen adınızı yazın (en az 2 karakter).", eMsg: "Lütfen bir yorum yazın.", eLinks: "Yorum başına en fazla iki bağlantı.", eBlocked: "Bağlantınızdan gelen yorumlar kabul edilmiyor.", eRate: "Çok fazla mesaj: lütfen daha sonra tekrar deneyin.", eNet: "Sunucu yanıt vermiyor: bir dakika sonra tekrar deneyin.", replyTo: "Yanıt:", shareCard: "Bu bağlantıyı paylaş", lang: { en: "İngilizce", fr: "Fransızca", ar: "Arapça", zh: "Çince", tr: "Türkçe" } }
+        en: { question: "A question?", ask: "Got a question? We're here to answer.", kComment: "Comment", kQuestion: "Question", qMessage: "Your question…", qNotice: "Questions are public: the answer will appear right here, under your question.", qBadge: "Question", qPending: "Awaiting an answer", qAnswered: "Answered", answerBy: "Answer from", loading: "Loading comments…", unavailable: "Comments are temporarily unavailable.", retry: "Try again", qSent: "Thank you! Your question is published; you will find the answer here.", comment: "Comment", share: "Share", copy: "Copy the link", copied: "Link copied", email: "E-mail", react: "Your reaction", comments: "Comments", none: "No comments yet: be the first!", name: "Your name", message: "Your comment", send: "Publish", sending: "Sending…", reply: "Reply", cancel: "Cancel", report: "Report", reported: "Reported, thank you", reportQ: "Report this comment to the administrator?", notice: "Comments are public and appear at once. Do not post DNA results or personal data of other people.", eName: "Please enter your name (2 characters at least).", eMsg: "Please write a comment.", eLinks: "Two links at most per comment.", eBlocked: "Comments from your connection are not accepted.", eRate: "Too many messages: please try again later.", eNet: "The server does not answer: please try again in a minute.", replyTo: "Reply to", shareCard: "Share this link", lang: { en: "English", fr: "French", ar: "Arabic", zh: "Chinese", tr: "Turkish" } },
+        fr: { question: "Une question ?", ask: "Vous avez une question ? On est là pour vous répondre.", kComment: "Commentaire", kQuestion: "Question", qMessage: "Votre question…", qNotice: "Les questions sont publiques : la réponse s’affichera ici, sous votre question.", qBadge: "Question", qPending: "En attente de réponse", qAnswered: "Répondu", answerBy: "Réponse de", loading: "Chargement des commentaires…", unavailable: "Les commentaires sont momentanément indisponibles.", retry: "Réessayer", qSent: "Merci ! Votre question est publiée ; la réponse s’affichera ici.", comment: "Commenter", share: "Partager", copy: "Copier le lien", copied: "Lien copié", email: "E-mail", react: "Votre réaction", comments: "Commentaires", none: "Aucun commentaire pour l’instant : soyez le premier !", name: "Votre nom", message: "Votre commentaire", send: "Publier", sending: "Envoi…", reply: "Répondre", cancel: "Annuler", report: "Signaler", reported: "Signalé, merci", reportQ: "Signaler ce commentaire à l’administrateur ?", notice: "Les commentaires sont publics et s’affichent tout de suite. Ne publiez pas de résultats ADN ni de données personnelles d’autres personnes.", eName: "Indiquez votre nom (2 caractères au moins).", eMsg: "Écrivez un commentaire.", eLinks: "Deux liens au plus par commentaire.", eBlocked: "Les commentaires depuis votre connexion ne sont pas acceptés.", eRate: "Trop de messages : réessayez plus tard.", eNet: "Le serveur ne répond pas : réessayez dans une minute.", replyTo: "Réponse à", shareCard: "Partager ce lien", lang: { en: "anglais", fr: "français", ar: "arabe", zh: "chinois", tr: "turc" } },
+        ar: { question: "لديك سؤال؟", ask: "لديك سؤال؟ نحن هنا للإجابة عنه.", kComment: "تعليق", kQuestion: "سؤال", qMessage: "سؤالك…", qNotice: "الأسئلة علنية: سيظهر الرد هنا، تحت سؤالك.", qBadge: "سؤال", qPending: "في انتظار الرد", qAnswered: "تم الرد", answerBy: "رد من", loading: "جارٍ تحميل التعليقات…", unavailable: "التعليقات غير متاحة مؤقتًا.", retry: "إعادة المحاولة", qSent: "شكرًا! تم نشر سؤالك، وسيظهر الرد هنا.", comment: "علّق", share: "مشاركة", copy: "نسخ الرابط", copied: "تم نسخ الرابط", email: "البريد الإلكتروني", react: "تفاعلك", comments: "التعليقات", none: "لا توجد تعليقات بعد: كن أول من يعلّق!", name: "اسمك", message: "تعليقك", send: "نشر", sending: "جارٍ الإرسال…", reply: "رد", cancel: "إلغاء", report: "إبلاغ", reported: "تم الإبلاغ، شكرًا", reportQ: "إبلاغ المشرف عن هذا التعليق؟", notice: "التعليقات عامة وتظهر فورًا. لا تنشر نتائج الحمض النووي ولا بيانات شخصية لأشخاص آخرين.", eName: "أدخل اسمك (حرفان على الأقل).", eMsg: "اكتب تعليقًا.", eLinks: "رابطان على الأكثر في كل تعليق.", eBlocked: "لا تُقبل التعليقات من اتصالك.", eRate: "رسائل كثيرة: أعد المحاولة لاحقًا.", eNet: "الخادم لا يستجيب: أعد المحاولة بعد دقيقة.", replyTo: "ردًا على", shareCard: "مشاركة هذا الرابط", lang: { en: "الإنجليزية", fr: "الفرنسية", ar: "العربية", zh: "الصينية", tr: "التركية" } },
+        zh: { question: "有问题？", ask: "有问题吗？我们在这里为您解答。", kComment: "评论", kQuestion: "提问", qMessage: "您的问题…", qNotice: "问题是公开的：答复将显示在这里，您的问题下方。", qBadge: "问题", qPending: "等待答复", qAnswered: "已答复", answerBy: "答复者", loading: "正在加载评论…", unavailable: "评论暂时无法使用。", retry: "重试", qSent: "谢谢！您的问题已发布，答复将显示在这里。", comment: "评论", share: "分享", copy: "复制链接", copied: "链接已复制", email: "电子邮件", react: "您的反应", comments: "评论", none: "还没有评论：来做第一个吧！", name: "您的名字", message: "您的评论", send: "发布", sending: "发送中…", reply: "回复", cancel: "取消", report: "举报", reported: "已举报，谢谢", reportQ: "向管理员举报这条评论？", notice: "评论是公开的，并会立即显示。请勿发布 DNA 检测结果或他人的个人信息。", eName: "请输入您的名字（至少 2 个字符）。", eMsg: "请写下评论。", eLinks: "每条评论最多两个链接。", eBlocked: "不接受来自您网络连接的评论。", eRate: "消息过多：请稍后再试。", eNet: "服务器没有响应：请一分钟后再试。", replyTo: "回复", shareCard: "分享此链接", lang: { en: "英语", fr: "法语", ar: "阿拉伯语", zh: "中文", tr: "土耳其语" } },
+        tr: { question: "Soru sor", ask: "Bir sorunuz mu var? Yanıtlamak için buradayız.", kComment: "Yorum", kQuestion: "Soru", qMessage: "Sorunuz…", qNotice: "Sorular herkese açıktır: yanıt burada, sorunuzun altında görünecek.", qBadge: "Soru", qPending: "Yanıt bekleniyor", qAnswered: "Yanıtlandı", answerBy: "Yanıtlayan", loading: "Yorumlar yükleniyor…", unavailable: "Yorumlar geçici olarak kullanılamıyor.", retry: "Tekrar dene", qSent: "Teşekkürler! Sorunuz yayımlandı; yanıt burada görünecek.", comment: "Yorum", share: "Paylaş", copy: "Bağlantıyı kopyala", copied: "Bağlantı kopyalandı", email: "E-posta", react: "Tepkiniz", comments: "Yorumlar", none: "Henüz yorum yok: ilk yorumu siz yazın!", name: "Adınız", message: "Yorumunuz", send: "Yayımla", sending: "Gönderiliyor…", reply: "Yanıtla", cancel: "İptal", report: "Bildir", reported: "Bildirildi, teşekkürler", reportQ: "Bu yorum yöneticiye bildirilsin mi?", notice: "Yorumlar herkese açıktır ve hemen görünür. DNA sonuçlarını ya da başkalarının kişisel verilerini paylaşmayın.", eName: "Lütfen adınızı yazın (en az 2 karakter).", eMsg: "Lütfen bir yorum yazın.", eLinks: "Yorum başına en fazla iki bağlantı.", eBlocked: "Bağlantınızdan gelen yorumlar kabul edilmiyor.", eRate: "Çok fazla mesaj: lütfen daha sonra tekrar deneyin.", eNet: "Sunucu yanıt vermiyor: bir dakika sonra tekrar deneyin.", replyTo: "Yanıt:", shareCard: "Bu bağlantıyı paylaş", lang: { en: "İngilizce", fr: "Fransızca", ar: "Arapça", zh: "Çince", tr: "Türkçe" } }
     }[LANG];
     const EMOJI_NAMES = {
         en: { "👍": "Like", "❤️": "Love", "😮": "Wow", "😂": "Haha", "👏": "Bravo", "🧬": "Insightful" },
@@ -150,49 +150,71 @@
     const reactRow = el("div", "sd-row sd-react");
     reactRow.hidden = true;
     const comBox = el("div", "sd-comments");
-    comBox.hidden = true;
+    comBox.appendChild(el("p", "sd-wait", T.loading));
     sec.append(shareRow, reactRow, comBox);
-    // Home page: a full-screen hero (main.home is a row) — no block added there, only the share links inside the
-    // existing area under the hero buttons (same width, nothing else moves)
+    // Home page: the full-screen hero stays as it is (its first screen keeps the whole height); the bar (share, « Comment »,
+    // « A question? ») goes inside the hero under its buttons, and the comments come below the hero, full content width.
     const isHome = /^index(_\w+)?\.html$/.test(page);
-    let homeShare = null;
     const heroCta = isHome && main.querySelector(".hero-cta");
-    if (heroCta) {
-        homeShare = el("div", "sd-hero-share");
-        homeShare.appendChild(el("span", "sd-label", T.share));
-        homeShare.appendChild(shareButtons(location.href.split("#")[0], (document.querySelector("h1") || {}).textContent || document.title, matchMedia("(pointer: coarse)").matches));
-        heroCta.after(homeShare);
-    } else if (!isHome) main.appendChild(sec);
+    const hero = heroCta && heroCta.closest(".hero");
+    if (hero) {
+        main.classList.add("sd-home");
+        shareRow.hidden = true;                          // the share links are already in the hero
+        const wrap = el("div", "sd-home-social");
+        const inner = el("div", "container");
+        inner.appendChild(sec);
+        wrap.appendChild(inner);
+        hero.after(wrap);
+        // the first screen stays the hero alone: its height = screen − what is above it (the header, loaded later)
+        const fit = () => { hero.style.minHeight = "calc(100dvh - " + Math.round(hero.getBoundingClientRect().top + scrollY) + "px)"; };
+        fit(); addEventListener("resize", fit);
+        const host = document.getElementById("header");
+        if (host && window.ResizeObserver) new ResizeObserver(fit).observe(host);
+    } else main.appendChild(sec);
 
     /* ---------- Bar at the top of each article (h1): share + « Comment » → the form at the bottom. Not on the home page
        (hero). Mobile: two big buttons, « Share » (phone's share sheet, else a small menu) and « Comment ». ---------- */
     const pageUrl = location.href.split("#")[0];
     const tops = [];
-    function goComment() {
-        const ta = comBox.hidden ? null : comBox.querySelector(":scope > .sd-form textarea");
-        (ta || sec).scrollIntoView({ behavior: "smooth", block: "center" });
+    let mainForm = null;   // the form at the top of the comments: { f, setKind }
+    function goComment(kind) {
+        if (mainForm) mainForm.setKind(kind || "comment");
+        const ta = mainForm ? mainForm.f.querySelector("textarea") : null;
+        (ta || comBox).scrollIntoView({ behavior: "smooth", block: "center" });
         if (ta) setTimeout(() => ta.focus({ preventScroll: true }), 500);
     }
-    if (!isHome) {
+    function topBar(title, dark) {
+        const bar = el("div", "sd-top" + (dark ? " sd-top-dark" : ""));
+        const sh = el("div", "sd-top-share");
+        sh.appendChild(shareButtons(pageUrl, title, false));
+        const one = el("button", "sd-top-one");
+        one.type = "button"; one.innerHTML = ICONS.share; one.appendChild(el("span", null, T.share));
+        one.title = T.share; one.setAttribute("aria-label", T.share);
+        one.addEventListener("click", () => cardShare(one, pageUrl, title));
+        sh.appendChild(one);
+        const acts = el("div", "sd-top-acts");
+        const cb = el("a", "sd-top-comment");
+        cb.href = "#comments";
+        cb.innerHTML = ICONS.comment;
+        cb.appendChild(el("span", "sd-top-l", T.comment));
+        const n = el("span", "sd-top-n"); n.hidden = true; cb.appendChild(n);
+        cb.addEventListener("click", e => { e.preventDefault(); goComment("comment"); });
+        const qb = el("a", "sd-top-question");
+        qb.href = "#comments";
+        qb.title = T.ask;
+        qb.appendChild(el("span", "sd-q-ico", "?"));
+        qb.appendChild(el("span", "sd-top-l", T.question));
+        qb.addEventListener("click", e => { e.preventDefault(); goComment("question"); });
+        acts.append(cb, qb);
+        bar.append(sh, acts);
+        tops.push({ bar, sh, cb, qb, n });
+        return bar;
+    }
+    if (hero) heroCta.after(topBar((hero.querySelector("h1") || {}).textContent || document.title, true));
+    else {
         for (const h1 of [...main.querySelectorAll("h1")].slice(0, 3)) {
-            const title = h1.textContent.trim().replace(/\s+/g, " ");
-            const bar = el("div", "sd-top");
-            const sh = el("div", "sd-top-share");
-            sh.appendChild(shareButtons(pageUrl, title, false));
-            const one = el("button", "sd-top-one");
-            one.type = "button"; one.innerHTML = ICONS.share; one.appendChild(el("span", null, T.share));
-            one.addEventListener("click", () => cardShare(one, pageUrl, title));
-            sh.appendChild(one);
-            const cb = el("a", "sd-top-comment");
-            cb.href = "#comments";
-            cb.innerHTML = ICONS.comment;
-            cb.appendChild(el("span", null, T.comment));
-            const n = el("span", "sd-top-n"); n.hidden = true; cb.appendChild(n);
-            cb.addEventListener("click", e => { e.preventDefault(); goComment(); });
-            bar.append(sh, cb);
             const anchor = h1.closest(".sd-hero") || h1;
-            anchor.after(bar);
-            tops.push({ bar, sh, cb, n });
+            anchor.after(topBar(h1.textContent.trim().replace(/\s+/g, " "), false));
         }
     }
     function topCounts() { for (const t of tops) { const k = data ? data.comments.length : 0; t.n.textContent = String(k); t.n.hidden = !k; } }
@@ -269,8 +291,36 @@
         const btn = el("button", "btn btn-primary sd-send", T.send); btn.type = "submit";
         const row = el("div", "sd-form-row"); row.append(name, btn);
         if (onCancel) { const c = el("button", "btn btn-ghost sd-cancel", T.cancel); c.type = "button"; c.addEventListener("click", onCancel); row.appendChild(c); }
+        let kind = "comment";
+        const notice = el("p", "sd-notice", T.notice);
+        if (!parent && data.settings.questions) {
+            // Comment | Question: one form, two kinds (a question gets an official answer under it)
+            const tabs = el("div", "sd-kinds");
+            tabs.setAttribute("role", "radiogroup");
+            const tb = {};
+            for (const [k, label] of [["comment", T.kComment], ["question", T.kQuestion]]) {
+                const b = el("button", "sd-kind", (k === "question" ? "❓ " : "💬 ") + label);
+                b.type = "button"; b.setAttribute("role", "radio");
+                b.addEventListener("click", () => setKind(k, true));
+                tb[k] = b; tabs.appendChild(b);
+            }
+            const ask = el("p", "sd-ask", T.ask);
+            f.append(tabs, ask);
+            var setKind = (k, focus) => {
+                kind = k;
+                for (const [kk, b] of Object.entries(tb)) { b.classList.toggle("on", kk === k); b.setAttribute("aria-checked", kk === k ? "true" : "false"); }
+                ask.hidden = k !== "question";
+                f.classList.toggle("sd-asking", k === "question");
+                msg.placeholder = k === "question" ? T.qMessage : T.message;
+                msg.setAttribute("aria-label", msg.placeholder);
+                notice.textContent = k === "question" ? T.qNotice : T.notice;
+                if (focus) msg.focus();
+            };
+            setKind("comment");
+            mainForm = { f, setKind };
+        } else if (!parent) mainForm = { f, setKind: () => { } };
         f.append(msg, row, trap, err);
-        if (!parent) f.appendChild(el("p", "sd-notice", T.notice));
+        if (!parent) f.appendChild(notice);
         f.addEventListener("submit", e => {
             e.preventDefault();
             err.textContent = "";
@@ -279,10 +329,15 @@
             if (body.length < 2) { err.textContent = T.eMsg; msg.focus(); return; }
             if ((body.match(/https?:\/\/|www\./gi) || []).length > 2) { err.textContent = T.eLinks; return; }
             btn.disabled = true; btn.textContent = T.sending;
-            call("/comment", { page, lang: LANG, author, body, parent: parent ? parent.id : null, visitor, website: trap.value })
+            call("/comment", { page, lang: LANG, kind: parent ? "comment" : kind, author, body, parent: parent ? parent.id : null, visitor, website: trap.value })
                 .then(r => r.json().catch(() => ({})).then(d => ({ ok: r.ok, status: r.status, d })))
                 .then(({ ok, status, d }) => {
-                    if (ok) { store.set("sdName", author); msg.value = ""; if (d.comment) onDone(d.comment); return; }
+                    if (ok) {
+                        store.set("sdName", author); msg.value = "";
+                        if (d.comment && d.comment.kind === "question") toast(T.qSent);
+                        if (d.comment) onDone(d.comment);
+                        return;
+                    }
                     err.textContent = status === 429 ? T.eRate : d.error === "blocked" ? T.eBlocked : d.error === "links" ? T.eLinks : d.error === "name" ? T.eName : d.error === "message" ? T.eMsg : T.eNet;
                 })
                 .catch(() => { err.textContent = T.eNet; })
@@ -301,6 +356,11 @@
         head.appendChild(when);
         if (c.lang && c.lang !== LANG && T.lang[c.lang]) head.appendChild(el("span", "sd-lang", T.lang[c.lang]));
         head.querySelector(".sd-author").dir = "auto";
+        if (c.kind === "question") {
+            li.classList.add("sd-q");
+            head.appendChild(el("span", "sd-qb", "❓ " + T.qBadge));
+            head.appendChild(el("span", c.answer ? "sd-qs sd-qs-ok" : "sd-qs", c.answer ? "✓ " + T.qAnswered : T.qPending));
+        }
         const body = el("p", "sd-body"); body.dir = "auto"; body.appendChild(linkify(c.body));
         const foot = el("div", "sd-c-foot");
         if (data.settings.reactions) foot.appendChild(reactionBar("c:" + c.id, c.reactions || { counts: {}, mine: null }, emojis, true));
@@ -321,7 +381,17 @@
             call("/report", { id: c.id, visitor }).then(() => { reportedSet.add(c.id); store.set("sdReported", JSON.stringify([...reportedSet].slice(-200))); rep.textContent = T.reported; rep.disabled = true; }).catch(() => toast(T.eNet));
         });
         foot.appendChild(rep);
-        li.append(head, body, foot);
+        li.append(head, body);
+        if (c.answer) {
+            const a = el("div", "sd-answer");
+            const ah = el("div", "sd-answer-h");
+            ah.appendChild(el("strong", null, "✓ " + T.answerBy + " " + (data.settings.answerName || "Kamel El Gazzah")));
+            if (c.answeredAt) { const w = el("time", "sd-when", ago(c.answeredAt)); w.dateTime = c.answeredAt; ah.appendChild(w); }
+            const ab = el("p", "sd-body"); ab.dir = "auto"; ab.appendChild(linkify(c.answer));
+            a.append(ah, ab);
+            li.appendChild(a);
+        }
+        li.appendChild(foot);
         if (!c.parent) li.appendChild(el("ul", "sd-replies"));
         return li;
     }
@@ -342,9 +412,10 @@
     function render() {
         const s = data.settings;
         shareRow.hidden = !s.share;
-        if (homeShare) homeShare.hidden = !s.share;
-        if (isHome) return;
-        for (const t of tops) { t.sh.hidden = !s.share; t.cb.hidden = !s.comments; t.bar.hidden = !s.share && !s.comments; }
+        if (hero) shareRow.hidden = true;
+        for (const t of tops) { t.sh.hidden = !s.share; t.cb.hidden = !s.comments; t.qb.hidden = !s.questions; t.bar.hidden = !s.share && !s.comments; }
+        comBox.hidden = !s.comments;
+        if (hero && !s.comments && !s.reactions) sec.closest(".sd-home-social").hidden = true;
         topCounts();
         if (s.reactions) {
             reactRow.hidden = false;
@@ -377,8 +448,24 @@
     decorateCards();
     let pending = 0;   // cards added later (search, « What’s new »…): decorate once per frame
     new MutationObserver(() => { if (!pending) pending = requestAnimationFrame(() => { pending = 0; decorateCards(); }); }).observe(main, { childList: true, subtree: true });
-    call("?page=" + encodeURIComponent(page) + "&visitor=" + encodeURIComponent(visitor))
-        .then(r => (r.ok ? r.json() : Promise.reject(r)))
-        .then(d => { data = d; render(); })
-        .catch(() => { /* API unreachable: the share buttons stay, reactions and comments are not shown */ });
+    // Load; the API host may be waking up (free plan: up to ~1 min): one automatic retry, then a message and a button
+    let tries = 0;
+    function load() {
+        tries++;
+        comBox.textContent = "";
+        comBox.appendChild(el("p", "sd-wait", T.loading));
+        call("?page=" + encodeURIComponent(page) + "&visitor=" + encodeURIComponent(visitor))
+            .then(r => (r.ok ? r.json() : Promise.reject(r)))
+            .then(d => { data = d; render(); })
+            .catch(() => {
+                if (tries < 2) { setTimeout(load, 6000); return; }
+                comBox.textContent = "";
+                const p = el("p", "sd-wait sd-down", T.unavailable + " ");
+                const b = el("button", "sd-link", T.retry); b.type = "button";
+                b.addEventListener("click", () => { tries = 1; load(); });
+                p.appendChild(b);
+                comBox.appendChild(p);
+            });
+    }
+    load();
 })();
