@@ -1004,7 +1004,11 @@ html[lang="ar"] .ss-group h3, .ss-group[lang="ar"] h3 { font-family: var(--font-
 .sd-sh { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 2.4rem; height: 2.4rem; padding: 0 .6rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink-3, #334); cursor: pointer; font: inherit; font-size: .85rem; font-weight: 600; text-decoration: none; transition: transform .15s, background .15s, color .15s, border-color .15s; }
 .sd-sh svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
 .sd-sh:hover { transform: translateY(-2px); color: #fff; border-color: transparent; }
-.sd-sh-facebook:hover { background: #1877f2; } .sd-sh-x:hover { background: #000; } .sd-sh-whatsapp:hover { background: #25d366; }
+.sd-sh-facebook:hover, .sd-sh-fbgroup:hover { background: #1877f2; }
+/* V0.8.45 — « Partager dans le groupe Facebook »: the Facebook mark with a small « group » badge */
+.sd-sh-fbgroup { position: relative; }
+.sd-share-btns .sd-sh.sd-sh-fbgroup svg.sd-gr { position: absolute; right: -.2rem; bottom: -.2rem; width: 1rem; height: 1rem; padding: .1rem; border-radius: 50%; background: #1877f2; fill: #fff; }
+.sd-sh-fbgroup[hidden] { display: none; } .sd-sh-x:hover { background: #000; } .sd-sh-whatsapp:hover { background: #25d366; }
 .sd-sh-linkedin:hover { background: #0a66c2; } .sd-sh-telegram:hover { background: #229ed9; } .sd-sh-email:hover, .sd-sh-copy:hover, .sd-sh-native:hover { background: var(--teal); }
 .sd-reacts { display: flex; flex-wrap: wrap; gap: .4rem; }
 .sd-emo { display: inline-flex; align-items: center; gap: .3rem; height: 2.3rem; padding: 0 .75rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer; font: inherit; font-size: .9rem; transition: transform .12s, border-color .12s, background .12s; }
