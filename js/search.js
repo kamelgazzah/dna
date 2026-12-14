@@ -228,35 +228,55 @@
             g.hits.map(h => hitHtml(h, h.terms && h.terms.length ? [...new Set(h.terms.concat(h.queryTerms || []))].sort((a, b) => b.length - a.length) : terms, hl)).join("") + "</section>";
     }
     const termsOfQuery = q => [...new Set(words(q).flatMap(termsOf).concat(words(q).flatMap(w => { const f = termsOf(w); return SYNONYMS.filter(g => g.some(x => f.includes(x))).flat(); })))].sort((a, b) => b.length - a.length);
+    /** shared engine (also used by js/assistant.js): results of a query as the HTML of the search panel.
+        { n, html, groups } — page language first; few results → the other languages too */
+    async function find(q, max) {
+        max = max || 12;
+        const idx = await getIndex(mine);
+        const res = search(idx, q);
+        const terms = termsOfQuery(q);
+        const matched = new Set(terms);
+        res.forEach(g => g.hits.forEach(h => (h.terms || []).forEach(t => matched.add(t))));
+        const all = [...matched].sort((a, b) => b.length - a.length);
+        let html = res.slice(0, max).map(g => groupHtml(g, all, "")).join("");
+        let n = res.length, groups = res.slice(0, max);
+        if (res.length < 3) {      // few results: look in the other languages too
+            const others = await Promise.all(Object.values(SUFFIX).filter(l => l !== mine).map(l => getIndex(l).catch(() => null)));
+            const seen = new Set(res.map(g => g.p.replace(/(_(en|fr|ar|cn|tur))?\.html$/, "")));
+            const more = others.filter(Boolean).flatMap(ix => search(ix, q))
+                .filter(g => { const f = g.p.replace(/(_(en|fr|ar|cn|tur))?\.html$/, ""); if (seen.has(f)) return false; seen.add(f); return true; })
+                .sort((a, b) => b.score - a.score).slice(0, Math.min(6, max));
+            more.forEach(g => g.hits.forEach(h => (h.terms || []).forEach(t => matched.add(t))));
+            const all2 = [...matched].sort((a, b) => b.length - a.length);
+            if (more.length) html += '<h2 class="ss-others">' + esc(ui.others) + "</h2>" + more.map(g => groupHtml(g, all2, g.lang)).join("");
+            n += more.length; groups = groups.concat(more);
+        }
+        return { n, html, groups };
+    }
+
+    /* V0.8.37 — a search that found nothing is counted by SmartDNA (text and language only, nothing about the visitor):
+       Administration → Messages du site → Recherches sans résultat. Once per text and per page visit. */
+    const missed = new Set();
+    function reportMiss(q) {
+        const k = String(q || "").trim().toLowerCase();
+        if (k.length < 2 || missed.has(k) || !window.siteConfig) return;
+        missed.add(k);
+        window.siteConfig.then(c => fetch(c.api + "/api/social/search-miss", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ q: k, lang: lang }), keepalive: true })).catch(() => {});
+    }
+    let missTimer;
+
     async function run() {
         const q = input.value.trim();
         const my = ++seq;
+        clearTimeout(missTimer);
         if (q.length < (CJK.test(q) ? 1 : 2)) { status.textContent = ""; ideas(); return; }
         try {
-            const idx = await getIndex(mine);
+            const r = await find(q, 12);
             if (my !== seq) return;
-            const res = search(idx, q);
-            const terms = termsOfQuery(q);
-            const matched = new Set(terms);
-            res.forEach(g => g.hits.forEach(h => (h.terms || []).forEach(t => matched.add(t))));
-            const all = [...matched].sort((a, b) => b.length - a.length);
-            let html = res.slice(0, 12).map(g => groupHtml(g, all, "")).join("");
-            let n = res.length;
-            if (res.length < 3) {      // few results: look in the other languages too
-                const others = await Promise.all(Object.values(SUFFIX).filter(l => l !== mine).map(l => getIndex(l).catch(() => null)));
-                if (my !== seq) return;
-                const seen = new Set(res.map(g => g.p.replace(/(_(en|fr|ar|cn|tur))?\.html$/, "")));
-                const more = others.filter(Boolean).flatMap(ix => search(ix, q))
-                    .filter(g => { const f = g.p.replace(/(_(en|fr|ar|cn|tur))?\.html$/, ""); if (seen.has(f)) return false; seen.add(f); return true; })
-                    .sort((a, b) => b.score - a.score).slice(0, 6);
-                more.forEach(g => g.hits.forEach(h => (h.terms || []).forEach(t => matched.add(t))));
-                const all2 = [...matched].sort((a, b) => b.length - a.length);
-                if (more.length) html += '<h2 class="ss-others">' + esc(ui.others) + "</h2>" + more.map(g => groupHtml(g, all2, g.lang)).join("");
-                n += more.length;
-            }
-            status.textContent = n === 0 ? ui.none : n === 1 ? ui.one : ui.many.replace("{n}", n);
-            list.innerHTML = html;
-            if (!n) ideas();
+            status.textContent = r.n === 0 ? ui.none : r.n === 1 ? ui.one : ui.many.replace("{n}", r.n);
+            list.innerHTML = r.html;
+            if (!r.n) { ideas(); missTimer = setTimeout(() => { if (my === seq) reportMiss(q); }, 1500); }   // only once the visitor stops typing
         } catch (e) {
             if (my === seq) { status.textContent = ui.error; list.innerHTML = ""; }
         }
@@ -278,5 +298,5 @@
         document.body.classList.remove("ss-open");
         if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
-    window.SiteSearch = { open: show, close: hide, _tokenize: tokenize, _snippet: snippet };
+    window.SiteSearch = { open: show, close: hide, find, reportMiss, tokenize, words, preload: () => getIndex(mine), _tokenize: tokenize, _snippet: snippet };
 })();

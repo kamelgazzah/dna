@@ -270,7 +270,7 @@ let searchLoading = null;
 function openSearch() {
     if (!searchLoading) searchLoading = new Promise((res, rej) => {
         const s = document.createElement("script");
-        s.src = "js/search.js?v=1";
+        s.src = "js/search.js?v=2";
         s.onload = res; s.onerror = () => { searchLoading = null; rej(); };
         document.head.appendChild(s);
     });
@@ -491,6 +491,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const s = document.createElement("script");
         s.src = "js/social.js?v=7"; s.defer = true;
         document.body.appendChild(s);
+    }
+    // V0.8.38: search assistant (button at the bottom of every page): js/assistant.js + assistant.css
+    if (!document.querySelector("script[src^='js/assistant.js']")) {
+        const a = document.createElement("script");
+        a.src = "js/assistant.js?v=1"; a.defer = true;
+        document.body.appendChild(a);
     }
     const y = document.getElementById("year");
     if (y) y.textContent = new Date().getFullYear();
