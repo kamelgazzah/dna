@@ -473,5 +473,12 @@
     });
 
     window.SdAssistant = { open, close };
+    // links that open a message form of the assistant: <a href="smartdna_fr.html" data-sda="family"> (the link works without it)
+    document.addEventListener("click", e => {
+        const a = e.target.closest && e.target.closest("[data-sda]");
+        if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        open({ kind: a.dataset.sda });
+    });
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

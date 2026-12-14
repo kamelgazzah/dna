@@ -29,11 +29,11 @@ const RESOURCES = {
 const BARE_EN = ["index", "ijbic_paper_msaken", "j_l192", "jl192_map", "privacy"];
 
 const UI = {
-    en: { search: "Search the site", privacy: "Privacy", home: "Home", menu: "Menu", language: "Language", contact: "Contact", top: "Back to top", title: "Kamel El Gazzah", sub: "Msaken · DNA Research" },
-    fr: { search: "Rechercher dans le site", privacy: "Confidentialité", home: "Accueil", menu: "Menu", language: "Langue", contact: "Contact", top: "Haut de page", title: "Kamel El Gazzah", sub: "Msaken · Recherche ADN" },
-    ar: { search: "ابحث في الموقع", privacy: "الخصوصية", home: "الرئيسية", menu: "القائمة", language: "اللغة", contact: "تواصل", top: "إلى الأعلى", title: "كمال القزاح", sub: "مساكن · أبحاث الحمض النووي" },
-    zh: { search: "搜索本站", privacy: "隐私政策", home: "首页", menu: "菜单", language: "语言", contact: "联系", top: "返回顶部", title: "Kamel El Gazzah", sub: "马萨肯 · DNA 研究" },
-    tr: { search: "Sitede ara", privacy: "Gizlilik", home: "Ana sayfa", menu: "Menü", language: "Dil", contact: "İletişim", top: "Yukarı", title: "Kamel El Gazzah", sub: "Msaken · DNA Araştırması" }
+    en: { search: "Search the site", privacy: "Privacy", home: "Home", menu: "Menu", language: "Language", contact: "Contact", top: "Back to top", title: "Kamel El Gazzah", sub: "Msaken · J-L192 / J-SK1382 · Y-DNA" },
+    fr: { search: "Rechercher dans le site", privacy: "Confidentialité", home: "Accueil", menu: "Menu", language: "Langue", contact: "Contact", top: "Haut de page", title: "Kamel El Gazzah", sub: "Msaken · J-L192 / J-SK1382 · ADN-Y" },
+    ar: { search: "ابحث في الموقع", privacy: "الخصوصية", home: "الرئيسية", menu: "القائمة", language: "اللغة", contact: "تواصل", top: "إلى الأعلى", title: "كمال القزاح", sub: "مساكن · J-L192 / J-SK1382 · الكروموسوم Y" },
+    zh: { search: "搜索本站", privacy: "隐私政策", home: "首页", menu: "菜单", language: "语言", contact: "联系", top: "返回顶部", title: "Kamel El Gazzah", sub: "马萨肯 · J-L192 / J-SK1382 · Y-DNA" },
+    tr: { search: "Sitede ara", privacy: "Gizlilik", home: "Ana sayfa", menu: "Menü", language: "Dil", contact: "İletişim", top: "Yukarı", title: "Kamel El Gazzah", sub: "Msaken · J-L192 / J-SK1382 · Y-DNA" }
 };
 
 /* Home icon: a house whose door is a DNA double helix (unique gradient id per instance) */
@@ -489,13 +489,13 @@ document.addEventListener("DOMContentLoaded", () => {
     // V0.8.19: share, reactions and comments at the bottom of the page (js/social.js)
     if ((document.getElementById("content") || document.querySelector("main")) && !document.querySelector("script[src^='js/social.js']")) {
         const s = document.createElement("script");
-        s.src = "js/social.js?v=7"; s.defer = true;
+        s.src = "js/social.js?v=8"; s.defer = true;
         document.body.appendChild(s);
     }
     // V0.8.38: search assistant (button at the bottom of every page): js/assistant.js + assistant.css
     if (!document.querySelector("script[src^='js/assistant.js']")) {
         const a = document.createElement("script");
-        a.src = "js/assistant.js?v=1"; a.defer = true;
+        a.src = "js/assistant.js?v=2"; a.defer = true;
         document.body.appendChild(a);
     }
     const y = document.getElementById("year");

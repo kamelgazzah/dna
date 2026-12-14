@@ -164,7 +164,7 @@
         const inner = el("div", "container");
         inner.appendChild(sec);
         wrap.appendChild(inner);
-        hero.after(wrap);
+        (main.querySelector(".home-stories") || hero).after(wrap);   // after the « Stories » section of the home page
         // the first screen stays the hero alone: its height = screen − what is above it (the header, loaded later)
         const fit = () => { hero.style.minHeight = "calc(100dvh - " + Math.round(hero.getBoundingClientRect().top + scrollY) + "px)"; };
         fit(); addEventListener("resize", fit);

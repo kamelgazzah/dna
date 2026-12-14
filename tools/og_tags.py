@@ -17,18 +17,18 @@ BASE = "https://kamelgazzah.github.io/dna/"
 SKIP = {"header.html", "menu.html", "menu_en.html", "template.html"}
 SUFFIX = {"en": "en", "fr": "fr", "ar": "ar", "zh": "cn", "tr": "tur"}
 LOCALE = {"en": "en_GB", "fr": "fr_FR", "ar": "ar_AR", "zh": "zh_CN", "tr": "tr_TR"}
-SITE = {"en": "Kamel El Gazzah · Msaken DNA Research", "fr": "Kamel El Gazzah · Msaken Recherche ADN",
-        "ar": "كمال القزاح · مساكن أبحاث الحمض النووي", "zh": "Kamel El Gazzah · 马萨肯 DNA 研究", "tr": "Kamel El Gazzah · Msaken DNA Araştırması"}
-ALT = {"en": "Kamel El Gazzah — The genetic origins of Msaken: Y-DNA, J-L192, genetic genealogy",
-       "fr": "Kamel El Gazzah — Les origines génétiques de Msaken : ADN-Y, J-L192, généalogie génétique",
-       "ar": "كمال القزاح — الأصول الجينية لمساكن: الكروموسوم Y، J-L192، علم الأنساب الجيني",
-       "zh": "Kamel El Gazzah — 马萨肯的遗传起源：Y-DNA、J-L192、遗传谱系学",
-       "tr": "Kamel El Gazzah — Msaken’in genetik kökenleri: Y-DNA, J-L192, genetik soybilim"}
-KEYWORDS = {"en": "Msaken, Tunisia, Y-DNA, J-L192, haplogroup, SNP, STR, genetic genealogy, family tree, DNA, Kamel El Gazzah, SmartDNA",
-            "fr": "Msaken, Tunisie, ADN-Y, J-L192, haplogroupe, SNP, STR, généalogie génétique, arbre généalogique, ADN, Kamel El Gazzah, SmartDNA",
-            "ar": "مساكن، تونس، الكروموسوم Y، J-L192، هابلوغروب، SNP، STR، علم الأنساب الجيني، شجرة العائلة، الحمض النووي، كمال القزاح، SmartDNA",
-            "zh": "马萨肯, 突尼斯, Y-DNA, J-L192, 单倍群, SNP, STR, 遗传谱系学, 家谱, DNA, Kamel El Gazzah, SmartDNA",
-            "tr": "Msaken, Tunus, Y-DNA, J-L192, haplogrup, SNP, STR, genetik soybilim, soy ağacı, DNA, Kamel El Gazzah, SmartDNA"}
+SITE = {"en": "Kamel El Gazzah · Msaken DNA · J-L192 / J-SK1382", "fr": "Kamel El Gazzah · Msaken DNA · J-L192 / J-SK1382",
+        "ar": "كمال القزاح · Msaken DNA · J-L192 / J-SK1382", "zh": "Kamel El Gazzah · 马萨肯 DNA · J-L192 / J-SK1382", "tr": "Kamel El Gazzah · Msaken DNA · J-L192 / J-SK1382"}
+ALT = {"en": "Msaken DNA — from Msaken to the world: Y-DNA haplogroups J-L192 and J-SK1382, genetic genealogy",
+       "fr": "Msaken DNA — de Msaken au monde : haplogroupes Y-ADN J-L192 et J-SK1382, généalogie génétique",
+       "ar": "Msaken DNA — من مساكن إلى العالم: المجموعتان الفردانيتان J-L192 وJ-SK1382، علم الأنساب الجيني",
+       "zh": "马萨肯 DNA — 从马萨肯到全世界：Y-DNA 单倍群 J-L192 与 J-SK1382、遗传谱系学",
+       "tr": "Msaken DNA — Msaken’den dünyaya: Y-DNA haplogrupları J-L192 ve J-SK1382, genetik soybilim"}
+KEYWORDS = {"en": "Msaken, Tunisia, Y-DNA, J-L192, J-SK1382, haplogroup, SNP, STR, genetic genealogy, family tree, DNA, Kamel El Gazzah, SmartDNA",
+            "fr": "Msaken, Tunisie, ADN-Y, J-L192, J-SK1382, haplogroupe, SNP, STR, généalogie génétique, arbre généalogique, ADN, Kamel El Gazzah, SmartDNA",
+            "ar": "مساكن، تونس، الكروموسوم Y، J-L192، J-SK1382، هابلوغروب، SNP، STR، علم الأنساب الجيني، شجرة العائلة، الحمض النووي، كمال القزاح، SmartDNA",
+            "zh": "马萨肯, 突尼斯, Y-DNA, J-L192, J-SK1382, 单倍群, SNP, STR, 遗传谱系学, 家谱, DNA, Kamel El Gazzah, SmartDNA",
+            "tr": "Msaken, Tunus, Y-DNA, J-L192, J-SK1382, haplogrup, SNP, STR, genetik soybilim, soy ağacı, DNA, Kamel El Gazzah, SmartDNA"}
 TAG = re.compile(r'[ \t]*<meta (?:property="og:[^"]*"|name="twitter:[^"]*")[^>]*>[ \t]*\r?\n', re.I)
 e = lambda s: html.escape(s, quote=True)
 
