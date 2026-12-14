@@ -59,11 +59,11 @@ body.zh .tag { font-family: 'Noto Sans SC', sans-serif; font-weight: 700; }
 <div class="bar"></div>
 <script>
 const T = {
-  en: { sub: "Msaken · J-L192 / J-SK1382 · Y-DNA", tag: "From <em>Msaken</em> to the world", chips: ["Y-DNA", "J-L192", "J-SK1382", "Genetic genealogy", "Family trees", "Msaken, Tunisia"] },
-  fr: { sub: "Msaken · J-L192 / J-SK1382 · ADN-Y", tag: "De <em>Msaken</em> au monde", chips: ["ADN-Y", "J-L192", "J-SK1382", "Généalogie génétique", "Arbres généalogiques", "Msaken, Tunisie"] },
-  ar: { name: "كمال القزاح", sub: "مساكن · J-L192 / J-SK1382 · الكروموسوم Y", tag: "من <em>مساكن</em> إلى العالم", chips: ["الكروموسوم Y", "J-L192", "J-SK1382", "علم الأنساب الجيني", "أشجار العائلات", "مساكن، تونس"] },
-  zh: { sub: "马萨肯 · J-L192 / J-SK1382 · Y-DNA", tag: "从<em>马萨肯</em>到全世界", chips: ["Y-DNA", "J-L192", "J-SK1382", "遗传谱系学", "家谱", "突尼斯 马萨肯"] },
-  tr: { sub: "Msaken · J-L192 / J-SK1382 · Y-DNA", tag: "<em>Msaken</em>’den dünyaya", chips: ["Y-DNA", "J-L192", "J-SK1382", "Genetik soybilim", "Soy ağaçları", "Msaken, Tunus"] }
+  en: { sub: "Msaken · J-SK1382 / J-L192 · Y-DNA", tag: "From <em>Msaken</em> to the world", chips: ["Y-DNA", "J-SK1382", "J-L192", "Genetic genealogy", "Family trees", "Msaken, Tunisia"] },
+  fr: { sub: "Msaken · J-SK1382 / J-L192 · ADN-Y", tag: "De <em>Msaken</em> au monde", chips: ["ADN-Y", "J-SK1382", "J-L192", "Généalogie génétique", "Arbres généalogiques", "Msaken, Tunisie"] },
+  ar: { name: "كمال القزاح", sub: "مساكن · J-SK1382 / J-L192 · الكروموسوم Y", tag: "من <em>مساكن</em> إلى العالم", chips: ["الكروموسوم Y", "J-SK1382", "J-L192", "علم الأنساب الجيني", "أشجار العائلات", "مساكن، تونس"] },
+  zh: { sub: "马萨肯 · J-SK1382 / J-L192 · Y-DNA", tag: "从<em>马萨肯</em>到全世界", chips: ["Y-DNA", "J-SK1382", "J-L192", "遗传谱系学", "家谱", "突尼斯 马萨肯"] },
+  tr: { sub: "Msaken · J-SK1382 / J-L192 · Y-DNA", tag: "<em>Msaken</em>’den dünyaya", chips: ["Y-DNA", "J-SK1382", "J-L192", "Genetik soybilim", "Soy ağaçları", "Msaken, Tunus"] }
 };
 const lang = new URLSearchParams(location.search).get("lang") || "en";
 const t = T[lang] || T.en;

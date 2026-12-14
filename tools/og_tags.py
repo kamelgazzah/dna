@@ -17,13 +17,13 @@ BASE = "https://kamelgazzah.github.io/dna/"
 SKIP = {"header.html", "menu.html", "menu_en.html", "template.html"}
 SUFFIX = {"en": "en", "fr": "fr", "ar": "ar", "zh": "cn", "tr": "tur"}
 LOCALE = {"en": "en_GB", "fr": "fr_FR", "ar": "ar_AR", "zh": "zh_CN", "tr": "tr_TR"}
-SITE = {"en": "Kamel El Gazzah · Msaken DNA · J-L192 / J-SK1382", "fr": "Kamel El Gazzah · Msaken DNA · J-L192 / J-SK1382",
-        "ar": "كمال القزاح · Msaken DNA · J-L192 / J-SK1382", "zh": "Kamel El Gazzah · 马萨肯 DNA · J-L192 / J-SK1382", "tr": "Kamel El Gazzah · Msaken DNA · J-L192 / J-SK1382"}
-ALT = {"en": "Msaken DNA — from Msaken to the world: Y-DNA haplogroups J-L192 and J-SK1382, genetic genealogy",
-       "fr": "Msaken DNA — de Msaken au monde : haplogroupes Y-ADN J-L192 et J-SK1382, généalogie génétique",
-       "ar": "Msaken DNA — من مساكن إلى العالم: المجموعتان الفردانيتان J-L192 وJ-SK1382، علم الأنساب الجيني",
-       "zh": "马萨肯 DNA — 从马萨肯到全世界：Y-DNA 单倍群 J-L192 与 J-SK1382、遗传谱系学",
-       "tr": "Msaken DNA — Msaken’den dünyaya: Y-DNA haplogrupları J-L192 ve J-SK1382, genetik soybilim"}
+SITE = {"en": "Kamel El Gazzah · Msaken DNA · J-SK1382 / J-L192", "fr": "Kamel El Gazzah · Msaken DNA · J-SK1382 / J-L192",
+        "ar": "كمال القزاح · Msaken DNA · J-SK1382 / J-L192", "zh": "Kamel El Gazzah · 马萨肯 DNA · J-SK1382 / J-L192", "tr": "Kamel El Gazzah · Msaken DNA · J-SK1382 / J-L192"}
+ALT = {"en": "Msaken DNA — from Msaken to the world: Y-DNA haplogroups J-SK1382 and J-L192, genetic genealogy",
+       "fr": "Msaken DNA — de Msaken au monde : haplogroupes Y-ADN J-SK1382 et J-L192, généalogie génétique",
+       "ar": "Msaken DNA — من مساكن إلى العالم: المجموعتان الفردانيتان J-SK1382 وJ-L192، علم الأنساب الجيني",
+       "zh": "马萨肯 DNA — 从马萨肯到全世界：Y-DNA 单倍群 J-SK1382 与 J-L192、遗传谱系学",
+       "tr": "Msaken DNA — Msaken’den dünyaya: Y-DNA haplogrupları J-SK1382 ve J-L192, genetik soybilim"}
 KEYWORDS = {"en": "Msaken, Tunisia, Y-DNA, J-L192, J-SK1382, haplogroup, SNP, STR, genetic genealogy, family tree, DNA, Kamel El Gazzah, SmartDNA",
             "fr": "Msaken, Tunisie, ADN-Y, J-L192, J-SK1382, haplogroupe, SNP, STR, généalogie génétique, arbre généalogique, ADN, Kamel El Gazzah, SmartDNA",
             "ar": "مساكن، تونس، الكروموسوم Y، J-L192، J-SK1382، هابلوغروب، SNP، STR، علم الأنساب الجيني، شجرة العائلة، الحمض النووي، كمال القزاح، SmartDNA",
