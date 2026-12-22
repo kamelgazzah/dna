@@ -23,7 +23,8 @@ const RESOURCES = {
         { family: "dna_tests", en: "DNA testing companies", fr: "Sociétés de tests ADN", ar: "شركات اختبار الحمض النووي", zh: "DNA 检测公司", tr: "DNA testi şirketleri" },
         { family: "scientific_articles", en: "Scientific articles", fr: "Articles scientifiques", ar: "مقالات علمية", zh: "科学论文", tr: "Bilimsel makaleler" },
         { family: "my_articles", en: "My articles", fr: "Mes articles", ar: "مقالاتي", zh: "我的文章", tr: "Makalelerim" },
-        { family: "stories", en: "Stories", fr: "Récits", ar: "روايات", zh: "故事", tr: "Hikâyeler" }
+        { family: "stories", en: "Stories", fr: "Récits", ar: "روايات", zh: "故事", tr: "Hikâyeler" },
+        { family: "predict", en: "Haplogroup prediction (STR)", fr: "Prédiction d’haplogroupe (STR)", ar: "التنبؤ بالمجموعة الفردانية (STR)", zh: "单倍群预测（STR）", tr: "Haplogrup tahmini (STR)" }
     ]
 };
 const BARE_EN = ["index", "ijbic_paper_msaken", "j_l192", "jl192_map", "privacy"];

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <!-- Language redirect: browser language (or the visitor's saved choice) -> translated page; default English -->
+    <script>
+        (function () {
+            try {
+                var family = "stories";
+                var map = { fr: "fr", ar: "ar", zh: "cn", tr: "tur" };
+                var target = null;
+                var pref = localStorage.getItem("langPref");
+                if (pref) {
+                    if (pref !== "en") target = pref;
+                } else {
+                    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+                    for (var i = 0; i < langs.length; i++) {
+                        var c = String(langs[i] || "").slice(0, 2).toLowerCase();
+                        if (c === "en") break;
+                        if (map[c]) { target = map[c]; break; }
+                    }
+                }
+                if (target && /^(fr|ar|cn|tur)$/.test(target)) {
+                    window.__langRedirect = true;
+                    location.replace((family === "index" ? "index_" : family + "_") + target + ".html" + location.search + location.hash);
+                }
+            } catch (e) { }
+        })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <title>Y haplogroup prediction from your STR markers | Kamel El Gazzah</title>
+    <!-- share tags: tools/og_tags.py -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Kamel El Gazzah · Msaken DNA · J-SK1382 / J-L192">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:locale:alternate" content="ar_AR">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta property="og:locale:alternate" content="tr_TR">
+    <meta property="og:title" content="Y haplogroup prediction from your STR markers | Kamel El Gazzah">
+    <meta property="og:description" content="Predict your Y-DNA haplogroup and branch from your Y-STR values (FTDNA order): free, computed in your browser, nothing sent. J2 first, then J1, E, R.">
+    <meta property="og:url" content="https://kamelgazzah.github.io/dna/predict_en.html">
+    <meta property="og:image" content="https://kamelgazzah.github.io/dna/img/share_en.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Msaken DNA — from Msaken to the world: Y-DNA haplogroups J-SK1382 and J-L192, genetic genealogy">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Y haplogroup prediction from your STR markers | Kamel El Gazzah">
+    <meta name="twitter:description" content="Predict your Y-DNA haplogroup and branch from your Y-STR values (FTDNA order): free, computed in your browser, nothing sent. J2 first, then J1, E, R.">
+    <meta name="twitter:image" content="https://kamelgazzah.github.io/dna/img/share_en.jpg">
+    <meta name="twitter:image:alt" content="Msaken DNA — from Msaken to the world: Y-DNA haplogroups J-SK1382 and J-L192, genetic genealogy">
+    <meta name="keywords" content="Msaken, Tunisia, Y-DNA, J-L192, haplogroup, SNP, STR, genetic genealogy, family tree, DNA, Kamel El Gazzah, SmartDNA">
+    <meta name="description" content="Predict your Y-DNA haplogroup and branch from your Y-STR values (FTDNA order): free, computed in your browser, nothing sent. J2 first, then J1, E, R.">
+    <meta name="author" content="Kamel El Gazzah">
+    <link rel="canonical" href="https://kamelgazzah.github.io/dna/predict_en.html" />
+    <link rel="alternate" hreflang="en" href="https://kamelgazzah.github.io/dna/predict_en.html" />
+    <link rel="alternate" hreflang="fr" href="https://kamelgazzah.github.io/dna/predict_fr.html" />
+    <link rel="alternate" hreflang="ar" href="https://kamelgazzah.github.io/dna/predict_ar.html" />
+    <link rel="alternate" hreflang="zh" href="https://kamelgazzah.github.io/dna/predict_cn.html" />
+    <link rel="alternate" hreflang="tr" href="https://kamelgazzah.github.io/dna/predict_tur.html" />
+    <link rel="alternate" hreflang="x-default" href="https://kamelgazzah.github.io/dna/predict_en.html" />
+    <meta name="theme-color" content="#0b1a2a">
+    <link rel="stylesheet" href="styles.css?v=2.0" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M5R0HK2H98"></script>
+    <script src="js/scripts.js?v=2.0"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/track.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div id="header"></div>
+    <nav>
+        <ul>
+            <li><a href="intro_en.html">An Endless Quest...</a></li>
+            <li><a href="ijbic_paper_msaken.html">Msaken DNA Paper</a></li>
+            <li><a href="search_en.html">Searching my origins</a></li>
+            <li><a href="j_l192.html">Resources about J-L192</a></li>
+            <li><a href="jl192_map.html">J-L192 Map</a></li>
+            <li><a href="salar_en.html">Msaken–China link</a></li>
+        </ul>
+    </nav>
+
+    <main class="wide predict-page" id="content">
+        <!-- generated by tools/gen_predict.py — edit the script, not this block -->
+        <link rel="stylesheet" href="predict.css?v=1">
+        <section class="sd-hero yp-hero">
+            <p class="sd-kicker">SmartDNA prediction</p>
+            <h1>Which branch of the Y tree? Predict it from your STR markers</h1>
+            <p class="sd-lead">Paste the Y-STR values of your test. The predictor compares them with the haplotypes of known branches and gives the most precise branch it can reach with confidence, then the probable continuation — a statistical estimate that only a SNP test can confirm.</p>
+        </section>
+        <section id="ypredict" class="yp" data-lang="en">
+            <div class="yp-zones" id="yp-zones" aria-live="polite"></div>
+            <form class="yp-form" id="yp-form">
+                <label for="yp-input">Your Y-STR values</label>
+                <textarea id="yp-input" rows="4" spellcheck="false" placeholder="DYS393=13, DYS390=24, DYS19=14, … or 13, 24, 14, 10, 11-14, … (FTDNA order)"></textarea>
+                <p class="yp-help">Two formats: « marker=value » pairs, or the values only in the FTDNA order (as copied from the FTDNA results page), separated by commas or tabs. Multi-copy markers: 11-14. At least 8 markers; 37 or more give a deeper result.</p>
+                <div class="yp-actions">
+                    <button type="submit" class="btn btn-primary" id="yp-go">Predict</button>
+                    <button type="button" class="btn btn-outline" id="yp-example">Example: modal haplotype of the zone</button>
+                    <button type="button" class="btn btn-outline" id="yp-clear">Clear</button>
+                </div>
+                <p class="yp-privacy">🔒 Your values never leave your browser: the computation is done on this page with the published model files. <a href="privacy.html">Privacy</a></p>
+            </form>
+            <div class="yp-result" id="yp-result" aria-live="polite"></div>
+        </section>
+        <section class="sd-box yp-how">
+            <h2>How it works</h2>
+            <ol><li>For every branch of the tree with at least 5 kits, the model knows how often each value of each marker occurs.</li><li>Your values are compared branch by branch (Bayes’ rule): first which haplogroup, then down the tree, sub-branch after sub-branch, as long as the confidence of the whole path stays above the threshold.</li><li>Below the sure branch, the probable continuation is given without certainty. A haplotype far from every known kit gives « undetermined ».</li><li>Each version of the model is evaluated before publication on kits it never saw, family by family.</li></ol>
+            <p class="yp-soon">Coming next: J1, then E and R.</p>
+            <p>Members of SmartDNA can also import their results, compare STR markers and follow their lineage. <a href="smartdna_en.html">Discover SmartDNA →</a></p>
+        </section>
+        <script type="module" src="js/predict-page.js?v=1"></script>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Kamel El Gazzah — All rights reserved.</p>
+    </footer>
+    <script>
+        menu();
+    </script>
+</body>
+
+</html>

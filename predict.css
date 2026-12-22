@@ -1,0 +1,26 @@
+/* Page « Y haplogroup prediction » (predict_<lang>.html, tools/gen_predict.py, js/predict-page.js) */
+.yp { display: grid; gap: 1rem; margin: 1rem 0 1.5rem; }
+.yp-zone-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.yp-zone-list li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: .6rem .9rem; box-shadow: var(--shadow-sm); display: grid; gap: .15rem; }
+.yp-zone-list span { color: var(--muted); font-size: .9rem; }
+.yp-form { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; box-shadow: var(--shadow-sm); display: grid; gap: .55rem; }
+.yp-form label { font-weight: 600; }
+.yp-form textarea { width: 100%; font: .95rem/1.5 ui-monospace, Consolas, monospace; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); color: var(--text); resize: vertical; direction: ltr; text-align: left; }
+.yp-form textarea:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+.yp-help, .yp-privacy, .yp-note { color: var(--muted); font-size: .9rem; margin: 0; }
+.yp-actions, .yp-modes { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.yp-actions .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.yp-result:empty { display: none; }
+.yp-result { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; box-shadow: var(--shadow-sm); display: grid; gap: .5rem; }
+.yp-best { font-size: 1.25rem; }
+.yp-best span { color: var(--muted); font-size: 1rem; }
+.yp-path { margin: 0; direction: ltr; text-align: start; }
+.yp-path small { color: var(--muted); }
+.yp-probable { margin: 0; color: #8a6414; }
+.yp-msg { margin: 0; font-size: 1.05rem; }
+.yp-export { margin-inline-start: auto; display: inline-flex; gap: .5rem; }
+.yp-modes .btn { padding: .45rem .9rem; font-size: .9rem; }
+.yp-chart { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: .6rem; overflow-x: auto; direction: ltr; }
+.yp-chart svg { display: block; max-width: 100%; height: auto; }
+.yp-how ol { margin: .3rem 0 .8rem; padding-inline-start: 1.3rem; display: grid; gap: .35rem; }
+.yp-soon { font-weight: 600; }

@@ -41,3 +41,8 @@ python tools/check_links.py .
 ```bash
 python tools/page_dates.py .
 ```
+
+`tools/gen_predict.py` écrit `predict_<langue>.html` (5 langues), la page de prédiction d’haplogroupe à partir des STR (V0.8.119 de SmartDNA) ; en-tête, menu et pied copiés de `stories_<langue>.html` :
+```bash
+python tools/gen_predict.py .
+```
