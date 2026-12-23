@@ -16,7 +16,7 @@
     <meta property="og:locale:alternate" content="ar_AR">
     <meta property="og:locale:alternate" content="tr_TR">
     <meta property="og:title" content="根据 STR 标记预测 Y 单倍群 | Kamel El Gazzah">
-    <meta property="og:description" content="根据您的 Y-STR 数值（FTDNA 顺序）预测 Y-DNA 单倍群和分支：免费，在您的浏览器中计算，不发送任何数据。先支持 J2，随后是 J1、E、R。">
+    <meta property="og:description" content="根据您的 Y-STR 数值（FTDNA 顺序）预测 Y-DNA 单倍群和分支：免费，在您的浏览器中计算，不发送任何数据。覆盖整棵 Y 树，深度以现有单倍型允许为限；J2 有专用模型。">
     <meta property="og:url" content="https://kamelgazzah.github.io/dna/predict_cn.html">
     <meta property="og:image" content="https://kamelgazzah.github.io/dna/img/share_cn.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -25,11 +25,11 @@
     <meta property="og:image:alt" content="马萨肯 DNA — 从马萨肯到全世界：Y-DNA 单倍群 J-SK1382 与 J-L192、遗传谱系学">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="根据 STR 标记预测 Y 单倍群 | Kamel El Gazzah">
-    <meta name="twitter:description" content="根据您的 Y-STR 数值（FTDNA 顺序）预测 Y-DNA 单倍群和分支：免费，在您的浏览器中计算，不发送任何数据。先支持 J2，随后是 J1、E、R。">
+    <meta name="twitter:description" content="根据您的 Y-STR 数值（FTDNA 顺序）预测 Y-DNA 单倍群和分支：免费，在您的浏览器中计算，不发送任何数据。覆盖整棵 Y 树，深度以现有单倍型允许为限；J2 有专用模型。">
     <meta name="twitter:image" content="https://kamelgazzah.github.io/dna/img/share_cn.jpg">
     <meta name="twitter:image:alt" content="马萨肯 DNA — 从马萨肯到全世界：Y-DNA 单倍群 J-SK1382 与 J-L192、遗传谱系学">
     <meta name="keywords" content="马萨肯, 突尼斯, Y-DNA, J-L192, 单倍群, SNP, STR, 遗传谱系学, 家谱, DNA, Kamel El Gazzah, SmartDNA">
-    <meta name="description" content="根据您的 Y-STR 数值（FTDNA 顺序）预测 Y-DNA 单倍群和分支：免费，在您的浏览器中计算，不发送任何数据。先支持 J2，随后是 J1、E、R。">
+    <meta name="description" content="根据您的 Y-STR 数值（FTDNA 顺序）预测 Y-DNA 单倍群和分支：免费，在您的浏览器中计算，不发送任何数据。覆盖整棵 Y 树，深度以现有单倍型允许为限；J2 有专用模型。">
     <meta name="author" content="Kamel El Gazzah">
     <link rel="canonical" href="https://kamelgazzah.github.io/dna/predict_cn.html" />
     <link rel="alternate" hreflang="en" href="https://kamelgazzah.github.io/dna/predict_en.html" />
@@ -86,11 +86,11 @@
         </section>
         <section class="sd-box yp-how">
             <h2>工作原理</h2>
-            <ol><li>对于树中至少有 5 个样本的每个分支，模型知道每个标记每个数值出现的频率。</li><li>您的数值逐个分支进行比较（贝叶斯规则）：先判断单倍群，再沿树逐级向下，只要整条路径的置信度高于阈值。</li><li>在可靠分支之下，给出不确定的可能后续分支。与所有已知样本都相距很远的单倍型显示为「无法确定」。</li><li>模型的每个版本在发布前都用它从未见过的样本按家族逐一评估。</li></ol>
-            <p class="yp-soon">即将推出：J1，然后是 E 和 R。</p>
+            <ol><li>对于树中至少汇集 5 个不同单倍型（共享同一单倍型的亲属只算一次）的每个分支，模型知道每个标记每个数值出现的频率。</li><li>您的数值逐个分支进行比较（贝叶斯规则）：先判断单倍群，再沿树逐级向下，只要整条路径的置信度高于阈值。</li><li>在可靠分支之下，给出不确定的可能后续分支。与所有已知样本都相距很远的单倍型显示为「无法确定」。</li><li>模型的每个版本在发布前都用它从未见过的样本按家族逐一评估。</li></ol>
+            <p class="yp-soon">整棵 Y 树均已覆盖，深度以现有单倍型允许为限；J2 有自己的专用模型。每个模型都有覆盖范围文档（📄）：覆盖的单倍群及各自的深度。</p>
             <p>SmartDNA 会员还可以导入结果、比较 STR 标记并追溯自己的父系。 <a href="smartdna_cn.html">了解 SmartDNA →</a></p>
         </section>
-        <script type="module" src="js/predict-page.js?v=1"></script>
+        <script type="module" src="js/predict-page.js?v=2"></script>
     </main>
 
     <footer>

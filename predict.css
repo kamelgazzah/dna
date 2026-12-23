@@ -24,3 +24,10 @@
 .yp-chart svg { display: block; max-width: 100%; height: auto; }
 .yp-how ol { margin: .3rem 0 .8rem; padding-inline-start: 1.3rem; display: grid; gap: .35rem; }
 .yp-soon { font-weight: 600; }
+
+/* SmartDNA V0.8.136 — « Y entier » and the coverage document of each model */
+.yp-zone-list li.yp-whole { border-color: var(--accent, #2563eb); }
+.yp-zone-list .yp-cov { justify-self: start; margin-top: .3rem; padding: .2rem .6rem; font-size: .85rem; }
+.yp-cov-dialog { width: min(980px, calc(100vw - 1.5rem)); max-height: calc(100vh - 2rem); border: 1px solid var(--line, #d1d5db); border-radius: var(--radius-sm, 8px); padding: 1rem 1.2rem; }
+.yp-cov-dialog::backdrop { background: rgba(15, 23, 42, .45); }
+.yp-cov-bar { display: flex; gap: .5rem; justify-content: flex-end; position: sticky; top: -1rem; background: #fff; padding: .3rem 0; }
