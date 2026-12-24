@@ -817,6 +817,9 @@ html[dir="rtl"] .read-progress { transform-origin: right; }
 .res-recent h2::after { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-inline-start: .5rem; border-radius: 50%; background: var(--gold); vertical-align: middle; }
 .res-new { display: inline-block; margin-inline-start: .35rem; padding: .05rem .45rem; border-radius: 999px; background: var(--gold); color: var(--ink); font: 600 .7rem var(--font-sans); font-style: normal; vertical-align: middle; }
 .link-grid .res-date { display: block; font-size: .75rem; color: var(--muted); }
+/* summary under a link (SmartDNA V0.9.0) */
+.link-grid .res-sum { display: block; margin-top: .2rem; font-size: .84rem; line-height: 1.5; color: var(--text); opacity: .82; }
+html[lang="ar"] .link-grid .res-sum { font-family: var(--font-ar); line-height: 1.7; }
 .link-grid li[hidden], [data-res-section][hidden], #content > section[hidden], .article-card[hidden] { display: none; }
 html[lang="ar"] .res-search, html[lang="ar"] .res-chip { font-family: var(--font-ar); }
 @media (max-width: 700px) { .res-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .2rem; scrollbar-width: thin; } .res-chip { flex: 0 0 auto; } }
