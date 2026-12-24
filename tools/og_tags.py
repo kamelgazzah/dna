@@ -9,6 +9,7 @@ generator changed a <head>.
     python tools/og_tags.py .
 """
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -31,6 +32,10 @@ KEYWORDS = {"en": "Msaken, Tunisia, Y-DNA, J-L192, J-SK1382, haplogroup, SNP, ST
             "tr": "Msaken, Tunus, Y-DNA, J-L192, J-SK1382, haplogrup, SNP, STR, genetik soybilim, soy ağacı, DNA, Kamel El Gazzah, SmartDNA"}
 TAG = re.compile(r'[ \t]*<meta (?:property="og:[^"]*"|name="twitter:[^"]*")[^>]*>[ \t]*\r?\n', re.I)
 e = lambda s: html.escape(s, quote=True)
+
+
+_titles = Path(__file__).with_name("share_titles.json")
+CARD_TITLES = json.loads(_titles.read_text(encoding="utf-8"))["titles"] if _titles.exists() else {}
 
 
 def text_of(fragment):
@@ -57,7 +62,20 @@ def process(path: Path):
         desc = next((text_of(p) for p in ps if len(text_of(p)) > 60), title)
         desc = desc if len(desc) <= 200 else desc[:197].rsplit(" ", 1)[0] + "…"
     kind = "website" if path.name.startswith("index") else "article"
-    img = f"{BASE}img/share_{SUFFIX[lang]}.jpg"
+    # share image: the page's own card (img/share/<page>_<lang>.jpg, tools/share_pages.py from img/share/<page>.png),
+    # else the cover card of the language (img/share/couverture_<lang>.jpg), else the branded image img/share_<lang>.jpg
+    sfx = SUFFIX[lang]
+    page = re.sub(r"_(en|fr|ar|cn|tur)\.html$", "", path.name).removesuffix(".html")
+    own = path.parent / "img" / "share" / f"{page}_{sfx}.jpg"
+    cover = path.parent / "img" / "share" / f"couverture_{sfx}.jpg"
+    card = CARD_TITLES.get(page, {})
+    card = html.unescape(re.sub(r"<[^>]+>", "", card.get(lang) or card.get("en") or "")).strip() or title   # the title written on the card (tools/share_titles.json)
+    if own.exists():
+        img, alt = f"{BASE}img/share/{own.name}", f"{card} — Msaken DNA"
+    elif cover.exists():
+        img, alt = f"{BASE}img/share/{cover.name}", ALT[lang]
+    else:
+        img, alt = f"{BASE}img/share_{sfx}.jpg", ALT[lang]
     lines = [
         f'<meta property="og:type" content="{kind}">',
         f'<meta property="og:site_name" content="{e(SITE[lang])}">',
@@ -70,12 +88,12 @@ def process(path: Path):
         '<meta property="og:image:type" content="image/jpeg">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
-        f'<meta property="og:image:alt" content="{e(ALT[lang])}">',
+        f'<meta property="og:image:alt" content="{e(alt)}">',
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{e(title)}">',
         f'<meta name="twitter:description" content="{e(desc)}">',
         f'<meta name="twitter:image" content="{img}">',
-        f'<meta name="twitter:image:alt" content="{e(ALT[lang])}">',
+        f'<meta name="twitter:image:alt" content="{e(alt)}">',
     ]
     if not dm:
         lines.insert(0, f'<meta name="description" content="{e(desc)}">')

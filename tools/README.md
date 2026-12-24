@@ -32,6 +32,11 @@ python tools/check_links.py .
   ```bash
   python tools/og_tags.py .
   ```
+- `tools/share_pages.py` : images de partage par page. Pour chaque fond `img/share/<page>.png`, écrit `img/share/<page>_<en|fr|ar|cn|tur>.jpg` (1200×630, titre de la page dans la langue, modèle `tools/share_page.html`, textes `tools/share_titles.json`) avec Chrome ou Edge sans fenêtre ; puis relancer `og_tags.py`, qui prend l'image de la page si elle existe, sinon `img/share/couverture_<langue>.jpg`, sinon `img/share_<langue>.jpg` :
+
+  python tools/share_pages.py .          (toutes les pages)
+  python tools/share_pages.py . salar    (une seule page)
+
 - `tools/share_card.html?lang=en|fr|ar|zh|tr` : modèle 1200×630 des images `img/share_<langue>.jpg` (logo, nom, mots-clés). Pour les regénérer, ouvrir le modèle dans Chrome à 1200×630 et faire une capture JPEG.
 - Après une publication, rafraîchir l'aperçu Facebook avec le Sharing Debugger : https://developers.facebook.com/tools/debug/ (« Scrape Again »).
 

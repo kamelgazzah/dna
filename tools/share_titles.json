@@ -1,0 +1,64 @@
+{
+  "kicker": {
+    "en": "J-SK1382 · J-L192 · Y-DNA",
+    "fr": "J-SK1382 · J-L192 · ADN-Y",
+    "ar": "J-SK1382 · J-L192 · الكروموسوم Y",
+    "zh": "J-SK1382 · J-L192 · Y-DNA",
+    "tr": "J-SK1382 · J-L192 · Y-DNA"
+  },
+  "brand": {
+    "ar": "Msaken DNA · مساكن",
+    "zh": "马萨肯 DNA"
+  },
+  "titles": {
+    "couverture": {
+      "en": "From <em>Msaken</em> to the world",
+      "fr": "De <em>Msaken</em> au monde",
+      "ar": "من <em>مساكن</em> إلى العالم",
+      "zh": "从<em>马萨肯</em>到全世界",
+      "tr": "<em>Msaken</em>’den dünyaya"
+    },
+    "index": {
+      "en": "From <em>Msaken</em> to the world: an open genetic genealogy project",
+      "fr": "De <em>Msaken</em> au monde : un projet ouvert de généalogie génétique",
+      "ar": "من <em>مساكن</em> إلى العالم: مشروع مفتوح لعلم الأنساب الجيني",
+      "zh": "从<em>马萨肯</em>到全世界：开放的遗传谱系项目",
+      "tr": "<em>Msaken</em>’den dünyaya: açık bir genetik soybilim projesi"
+    },
+    "intro": {
+      "en": "An endless quest",
+      "fr": "Une quête sans fin",
+      "ar": "بحث لا ينتهي",
+      "zh": "一场永无止境的探索",
+      "tr": "Bitmeyen bir arayış"
+    },
+    "j_l192": {
+      "en": "Haplogroup <em>J-L192</em>: links, resources and communities",
+      "fr": "Haplogroupe <em>J-L192</em> : liens, ressources et communautés",
+      "ar": "الهابلوغروب <em>J-L192</em>: روابط ومصادر ومجموعات",
+      "zh": "<em>J-L192</em> 单倍群：链接、资源与社群",
+      "tr": "<em>J-L192</em> haplogrubu: bağlantılar, kaynaklar ve topluluklar"
+    },
+    "jl192_map": {
+      "en": "<em>J-L192</em> map: from Msaken to Central Asia",
+      "fr": "Carte du <em>J-L192</em> : de Msaken à l’Asie centrale",
+      "ar": "خريطة <em>J-L192</em>: من مساكن إلى آسيا الوسطى",
+      "zh": "<em>J-L192</em> 地图：从马萨肯到中亚",
+      "tr": "<em>J-L192</em> haritası: Msaken’den Orta Asya’ya"
+    },
+    "salar": {
+      "en": "Msaken and the <em>Salars</em> of China: a genetic link",
+      "fr": "Msaken et les <em>Salars</em> de Chine : un lien génétique",
+      "ar": "مساكن وشعب <em>السالار</em> في الصين: رابط وراثي",
+      "zh": "马萨肯与中国<em>撒拉族</em>：一条遗传纽带",
+      "tr": "Msaken ve Çin’in <em>Salarları</em>: genetik bir bağ"
+    },
+    "stories": {
+      "en": "<em>Stories</em>: families, tribes and places of Msaken",
+      "fr": "<em>Récits</em> : familles, tribus et lieux de Msaken",
+      "ar": "<em>روايات</em>: عائلات مساكن وقبائلها وأماكنها",
+      "zh": "<em>故事</em>：马萨肯的家族、部落与地方",
+      "tr": "<em>Hikâyeler</em>: Msaken’in aileleri, kabileleri ve yerleri"
+    }
+  }
+}
