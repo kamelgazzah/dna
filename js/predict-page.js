@@ -10,7 +10,7 @@ const RTL = LANG === "ar";
 const T = {
   en: { loading: "Loading the model…", none: "No model is published yet: the prediction will open soon.", error: "The model could not be loaded. Please try again later.",
         zone: "{zone} — version {v} of {date}", zoneInfo: "{h} haplotypes · {b} branches · right lineage in {l} of the tests", router: "Aiguillage between the zones: version {v}",
-        confidence: "confidence {p}", compared: "{n} markers compared", probable: "Probable, not certain:", reasons: "Decisive markers:", rest: "*: {name}, but none of its sub-branches known to the model.",
+        confidence: "confidence {p}", compared: "{n} markers compared", probable: "Probable, not certain:", reasons: "Decisive markers:", ignored: "Markers not recognised, ignored:", rest: "*: {name}, but none of its sub-branches known to the model.",
         few: "Too few markers recognised ({n}): at least {min} are needed.", unknown: "Undetermined: this haplotype is far from all the kits used by the model ({n} markers compared).",
         outside: "Another haplogroup: none of the zones available ({zones}).", notZone: "Not {zone}", empty: "Paste your values first.",
         modes: ["Bars", "Levels", "Tree"], modeLabel: "Chart mode", exportTitle: "Card with the haplotype, the prediction, the date and the predictor version",
@@ -21,7 +21,7 @@ const T = {
         n2: "Percentage = confidence of the whole path from {zone}. * = the branch without any of its sub-branches known to the model.", caption: "Confidence of the whole path from {zone}; hatched = probable, not certain." },
   fr: { loading: "Chargement du modèle…", none: "Aucun modèle n’est encore publié : la prédiction ouvrira bientôt.", error: "Le modèle n’a pas pu être chargé. Réessayez plus tard.",
         zone: "{zone} — version {v} du {date}", zoneInfo: "{h} haplotypes · {b} branches · bonne lignée dans {l} des essais", router: "Aiguillage entre les zones : version {v}",
-        confidence: "confiance {p}", compared: "{n} marqueurs comparés", probable: "Probable, sans certitude :", reasons: "Marqueurs décisifs :", rest: "* : {name}, mais aucune de ses sous-branches connues du modèle.",
+        confidence: "confiance {p}", compared: "{n} marqueurs comparés", probable: "Probable, sans certitude :", reasons: "Marqueurs décisifs :", ignored: "Marqueurs non reconnus, ignorés :", rest: "* : {name}, mais aucune de ses sous-branches connues du modèle.",
         few: "Trop peu de marqueurs reconnus ({n}) : il en faut au moins {min}.", unknown: "Indéterminé : cet haplotype est loin de tous les kits utilisés par le modèle ({n} marqueurs comparés).",
         outside: "Autre haplogroupe : aucune des zones disponibles ({zones}).", notZone: "Non {zone}", empty: "Collez d’abord vos valeurs.",
         modes: ["Barres", "Étages", "Arbre"], modeLabel: "Mode du graphique", exportTitle: "Fiche avec l’haplotype, la prédiction, la date et la version du prédicteur",
@@ -32,7 +32,7 @@ const T = {
         n2: "Pourcentage = confiance de tout le chemin depuis {zone}. * = la branche sans aucune de ses sous-branches connues du modèle.", caption: "Confiance de tout le chemin depuis {zone} ; hachuré = probable, sans certitude." },
   ar: { loading: "جارٍ تحميل النموذج…", none: "لم يُنشر أي نموذج بعد: سيُفتح التنبؤ قريبًا.", error: "تعذّر تحميل النموذج. أعد المحاولة لاحقًا.",
         zone: "{zone} — الإصدار {v} بتاريخ {date}", zoneInfo: "{h} نمطًا فردانيًا · {b} فرعًا · السلالة الصحيحة في {l} من الاختبارات", router: "التوجيه بين المناطق: الإصدار {v}",
-        confidence: "الثقة {p}", compared: "{n} واسمًا تمت مقارنتها", probable: "محتمل، دون يقين:", reasons: "الواسمات الحاسمة:", rest: "*: {name}، دون أي من فروعه الفرعية المعروفة لدى النموذج.",
+        confidence: "الثقة {p}", compared: "{n} واسمًا تمت مقارنتها", probable: "محتمل، دون يقين:", reasons: "الواسمات الحاسمة:", ignored: "واسمات غير معروفة، تم تجاهلها:", rest: "*: {name}، دون أي من فروعه الفرعية المعروفة لدى النموذج.",
         few: "عدد الواسمات المعروفة قليل جدًا ({n}): يلزم {min} على الأقل.", unknown: "غير محدد: هذا النمط الفرداني بعيد عن كل العينات التي استعملها النموذج ({n} واسمًا تمت مقارنتها).",
         outside: "مجموعة فردانية أخرى: لا شيء من المناطق المتاحة ({zones}).", notZone: "غير {zone}", empty: "الصق قيمك أولًا.",
         modes: ["أشرطة", "مستويات", "شجرة"], modeLabel: "نمط الرسم البياني", exportTitle: "بطاقة تتضمن النمط الفرداني والتنبؤ والتاريخ وإصدار المتنبئ",
@@ -43,7 +43,7 @@ const T = {
         n2: "النسبة = ثقة المسار كله انطلاقًا من {zone}. * = الفرع دون أي من فروعه الفرعية المعروفة لدى النموذج.", caption: "ثقة المسار كله انطلاقًا من {zone}؛ المخطط = محتمل، دون يقين." },
   zh: { loading: "正在加载模型…", none: "尚未发布模型：预测功能即将开放。", error: "无法加载模型，请稍后再试。",
         zone: "{zone} — 第 {v} 版（{date}）", zoneInfo: "{h} 个单倍型 · {b} 个分支 · 测试中父系正确率 {l}", router: "区域间分流：第 {v} 版",
-        confidence: "置信度 {p}", compared: "比较了 {n} 个标记", probable: "可能（不确定）：", reasons: "决定性标记：", rest: "*：{name}，但不属于模型已知的任何子分支。",
+        confidence: "置信度 {p}", compared: "比较了 {n} 个标记", probable: "可能（不确定）：", reasons: "决定性标记：", ignored: "无法识别、已忽略的标记：", rest: "*：{name}，但不属于模型已知的任何子分支。",
         few: "识别的标记太少（{n}）：至少需要 {min} 个。", unknown: "无法确定：该单倍型与模型使用的所有样本都相距很远（比较了 {n} 个标记）。",
         outside: "其他单倍群：不属于任何可用区域（{zones}）。", notZone: "非 {zone}", empty: "请先粘贴您的数值。",
         modes: ["条形", "层级", "树"], modeLabel: "图表模式", exportTitle: "包含单倍型、预测、日期和预测器版本的卡片",
@@ -54,7 +54,7 @@ const T = {
         n2: "百分比 = 从 {zone} 起整条路径的置信度。* = 该分支，但不属于模型已知的任何子分支。", caption: "从 {zone} 起整条路径的置信度；斜线 = 可能，不确定。" },
   tr: { loading: "Model yükleniyor…", none: "Henüz yayımlanmış model yok: tahmin yakında açılacak.", error: "Model yüklenemedi. Lütfen daha sonra tekrar deneyin.",
         zone: "{zone} — {date} tarihli {v}. sürüm", zoneInfo: "{h} haplotip · {b} dal · testlerin {l} kadarında doğru soy hattı", router: "Bölgeler arası yönlendirme: {v}. sürüm",
-        confidence: "güven {p}", compared: "{n} belirteç karşılaştırıldı", probable: "Olası, kesin değil:", reasons: "Belirleyici belirteçler:", rest: "*: {name}, ancak modelin bildiği alt dallarından hiçbiri değil.",
+        confidence: "güven {p}", compared: "{n} belirteç karşılaştırıldı", probable: "Olası, kesin değil:", reasons: "Belirleyici belirteçler:", ignored: "Tanınmayan, yok sayılan belirteçler:", rest: "*: {name}, ancak modelin bildiği alt dallarından hiçbiri değil.",
         few: "Tanınan belirteç sayısı çok az ({n}): en az {min} gerekir.", unknown: "Belirlenemedi: bu haplotip modelin kullandığı tüm kitlerden uzak ({n} belirteç karşılaştırıldı).",
         outside: "Başka bir haplogrup: mevcut bölgelerin hiçbiri değil ({zones}).", notZone: "{zone} değil", empty: "Önce değerlerinizi yapıştırın.",
         modes: ["Çubuklar", "Seviyeler", "Ağaç"], modeLabel: "Grafik modu", exportTitle: "Haplotip, tahmin, tarih ve tahminci sürümünü içeren kart",
@@ -67,23 +67,25 @@ const T = {
 
 // SmartDNA V0.8.136: « Y entier » (whole YFull tree) and the coverage document of each model (📄, js/predict-doc.js)
 Object.assign(T, {
-  en: { whole: "Whole Y (complete YFull tree) — version {v} of {date}", wholeInfo: "{h} haplotypes ({d} different) · {b} branches · right lineage in {l} of the tests",
+  en: { whole: "Whole Y (complete {tree} tree) — version {v} of {date}", wholeInfo: "{h} haplotypes ({d} different) · {b} branches · right lineage in {l} of the tests",
         hand: "Hands over to the specialised model of: {zones}.", cov: "Coverage", covTitle: "Coverage document: data used, haplogroups covered and depth of each",
         close: "Close", print: "Print / PDF", via: "Predictor whole Y v{w} then {zone} v{v} · model of {date}", wholeName: "whole Y" },
-  fr: { whole: "Y entier (arbre YFull complet) — version {v} du {date}", wholeInfo: "{h} haplotypes ({d} différents) · {b} branches · bonne lignée dans {l} des essais",
+  fr: { whole: "Y entier (arbre {tree} complet) — version {v} du {date}", wholeInfo: "{h} haplotypes ({d} différents) · {b} branches · bonne lignée dans {l} des essais",
         hand: "Passe la main au modèle spécialisé de : {zones}.", cov: "Couverture", covTitle: "Document de couverture : données utilisées, haplogroupes couverts et profondeur de chacun",
         close: "Fermer", print: "Imprimer / PDF", via: "Prédicteur Y entier v{w} puis {zone} v{v} · modèle du {date}", wholeName: "Y entier" },
-  ar: { whole: "كروموسوم Y كاملًا (شجرة YFull الكاملة) — الإصدار {v} بتاريخ {date}", wholeInfo: "{h} نمطًا فردانيًا ({d} مختلفًا) · {b} فرعًا · السلالة الصحيحة في {l} من الاختبارات",
+  ar: { whole: "كروموسوم Y كاملًا (شجرة {tree} الكاملة) — الإصدار {v} بتاريخ {date}", wholeInfo: "{h} نمطًا فردانيًا ({d} مختلفًا) · {b} فرعًا · السلالة الصحيحة في {l} من الاختبارات",
         hand: "يسلّم المتابعة إلى النموذج المتخصّص لـ: {zones}.", cov: "التغطية", covTitle: "وثيقة التغطية: البيانات المستعملة والمجموعات الفردانية المغطّاة وعمق كل منها",
         close: "إغلاق", print: "طباعة / PDF", via: "المتنبّئ Y كاملًا الإصدار {w} ثم {zone} الإصدار {v} · نموذج {date}", wholeName: "Y كاملًا" },
-  zh: { whole: "整条 Y（完整 YFull 树）— 第 {v} 版（{date}）", wholeInfo: "{h} 个单倍型（{d} 个不同）· {b} 个分支 · 测试中父系正确率 {l}",
+  zh: { whole: "整条 Y（完整 {tree} 树）— 第 {v} 版（{date}）", wholeInfo: "{h} 个单倍型（{d} 个不同）· {b} 个分支 · 测试中父系正确率 {l}",
         hand: "交给以下区域的专用模型：{zones}。", cov: "覆盖范围", covTitle: "覆盖范围文档：所用数据、覆盖的单倍群及各自的深度",
         close: "关闭", print: "打印 / PDF", via: "预测器：整条 Y 第 {w} 版，然后 {zone} 第 {v} 版 · 模型日期 {date}", wholeName: "整条 Y" },
-  tr: { whole: "Tüm Y (eksiksiz YFull ağacı) — {date} tarihli {v}. sürüm", wholeInfo: "{h} haplotip ({d} farklı) · {b} dal · testlerin {l} kadarında doğru soy hattı",
+  tr: { whole: "Tüm Y (eksiksiz {tree} ağacı) — {date} tarihli {v}. sürüm", wholeInfo: "{h} haplotip ({d} farklı) · {b} dal · testlerin {l} kadarında doğru soy hattı",
         hand: "Şu bölgenin uzman modeline devreder: {zones}.", cov: "Kapsam", covTitle: "Kapsam belgesi: kullanılan veriler, kapsanan haplogruplar ve her birinin derinliği",
         close: "Kapat", print: "Yazdır / PDF", via: "Tahminci tüm Y v{w}, ardından {zone} v{v} · {date} tarihli model", wholeName: "tüm Y" },
 }[LANG]);
 
+// SmartDNA V0.9.3: the names typed that the model does not know (« STR12=… ») are said (predict-core.js of V0.9.3 or later)
+const ignoredOf = (input, model) => (core?.parseHaplotypeReport && typeof input === "string" ? [...new Set(core.parseHaplotypeReport(input, model).ignored)] : []);
 const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (_, k) => (v[k] ?? ""));
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pctFmt = new Intl.NumberFormat(LOCALE, { style: "percent", maximumFractionDigits: 1 });
@@ -116,7 +118,7 @@ function showZones() {
   const d = s => new Date(s).toLocaleDateString(LOCALE, { dateStyle: "long" });
   const covBtn = f => (f ? `<button type="button" class="btn btn-outline yp-cov" data-cov="${esc(f)}" title="${esc(T.covTitle)}">📄 ${esc(T.cov)}</button>` : "");
   const w = index.router?.whole ? index.router : null;
-  const wholeLi = w ? `<li class="yp-whole"><strong>${esc(fill(T.whole, { v: w.version, date: d(w.date) }))}</strong><span>${esc(fill(T.wholeInfo, {
+  const wholeLi = w ? `<li class="yp-whole"><strong>${esc(fill(T.whole, { v: w.version, date: d(w.date), tree: w.tree || "YFull" }))}</strong><span>${esc(fill(T.wholeInfo, {
     h: num(w.haplotypes ?? 0), d: num(w.distinct ?? 0), b: num(w.branches ?? 0), l: w.lineage != null ? pct(w.lineage / 100) : "—" }))}</span>${
     w.zones?.length ? `<span>${esc(fill(T.hand, { zones: w.zones.join(", ") }))}</span>` : ""}${covBtn(w.coverage)}</li>` : "";
   box.innerHTML = `<ul class="yp-zone-list">${wholeLi}${index.zones.map(z => `<li><strong>${esc(fill(T.zone, { zone: z.zone, v: z.version, date: d(z.date) }))}</strong><span>${esc(fill(T.zoneInfo, {
@@ -177,6 +179,7 @@ function render() {
     <p class="yp-path">${out.path.map(x => `${esc(x.name)} <small>${esc(pct(x.p))}</small>`).join(" › ")}</p>
     ${probableLine ? `<p class="yp-probable">${esc(probableLine)}</p>` : ""}
     ${out.reasons?.length ? `<p class="yp-note">${esc(T.reasons)} ${esc(out.reasons.map(x => `${x.marker}=${x.value}`).join(", "))}</p>` : ""}
+    ${ignoredOf(input, model).length ? `<p class="yp-note">${esc(T.ignored)} ${esc(ignoredOf(input, model).slice(0, 12).join(", "))}</p>` : ""}
     <div class="yp-modes" role="group" aria-label="${esc(T.modeLabel)}">
       ${MODES.map((m, i) => `<button type="button" class="btn ${m === mode ? "btn-primary" : "btn-outline"}" data-mode="${m}" aria-pressed="${m === mode}">${esc(T.modes[i])}</button>`).join("")}
       <span class="yp-export"><button type="button" class="btn btn-outline" data-export="svg" title="${esc(T.exportTitle)}">⬇ SVG</button><button type="button" class="btn btn-outline" data-export="png" title="${esc(T.exportTitle)}">⬇ PNG</button></span>
