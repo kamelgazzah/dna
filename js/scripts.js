@@ -65,6 +65,21 @@ function homeIcon() {
     </svg>`;
 }
 
+/* V0.9.6 pages of the family names: noms/<name>_<lang>.html, with <base href="../"> (the addresses of the site stay those of
+   its root). Their key for the counts and comments: « noms-<name>_<lang>.html » (a key has no « / »). */
+const IN_NOMS = /\/noms\/[^/]+$/.test(location.pathname);
+window.sitePageKey = () => (IN_NOMS ? "noms-" : "") + (location.pathname.split("/").pop() || "index.html");
+/* with a <base>, a link « #x » would open the root of the site: it stays on the page */
+if (IN_NOMS) document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented) return;
+    e.preventDefault();
+    const id = decodeURIComponent(a.getAttribute("href").slice(1));
+    history.replaceState(null, "", location.pathname + location.search + (id ? "#" + id : ""));
+    const t = id && document.getElementById(id);
+    if (t) { t.scrollIntoView(); if (t.tabIndex < 0 && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
+});
+
 function currentPage() {
     const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
     return file || "index.html";
@@ -75,7 +90,8 @@ function pageInfo() {
     const m = file.match(/^(.+?)(?:_(en|fr|ar|cn|tur))?\.html$/);
     let family = m ? m[1] : null;
     let suffix = m && m[2] ? m[2] : null;
-    if (family && !LOCALIZED_FAMILIES.includes(family)) family = null;
+    if (family && IN_NOMS) family = "noms/" + family;                  // V0.9.6 the same name in the other language
+    else if (family && !LOCALIZED_FAMILIES.includes(family)) family = null;
     if (!suffix) {
         const htmlLang = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
         const found = LANGS.find(l => l.code === htmlLang || l.suffix === htmlLang);
@@ -146,7 +162,7 @@ function initSiteMeta(info) {
         parts.version = [v.version, d].filter(Boolean).join(" · ");
         render();
     }).catch(() => { });
-    const page = location.pathname.split("/").pop() || "index.html";
+    const page = window.sitePageKey();
     window.siteConfig.then(c => fetch(c.api + "/api/visits/count?page=" + encodeURIComponent(page)))
         .then(r => (r.ok ? r.json() : null)).then(d => {
             if (!d || typeof d.views !== "number") return;

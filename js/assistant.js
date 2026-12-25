@@ -158,7 +158,7 @@
     /* ---------------------------------------------------------------- API (address from site-config.json) */
     const cfg = window.siteConfig || fetch("site-config.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : {})).catch(() => ({}))
         .then(c => ({ ...c, api: String((c && c.api) || "https://ydna.onrender.com").replace(/\/+$/, "") }));
-    const pageFile = location.pathname.split("/").pop() || "index.html";
+    const pageFile = (window.sitePageKey ? window.sitePageKey() : (location.pathname.split("/").pop() || "index.html"));
     let faqState = null;          // { settings, faq } once loaded, or "error"
     function loadFaq() {
         return cfg.then(c => fetch(c.api + "/api/social/faq?lang=" + LANG, { cache: "no-store" }))

@@ -27,7 +27,7 @@
     }[LANG];
     const ename = e => EMOJI_NAMES[e] || e;
 
-    const page = location.pathname.split("/").pop() || "index.html";
+    const page = (window.sitePageKey ? window.sitePageKey() : (location.pathname.split("/").pop() || "index.html"));
     const store = {
         get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
         set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }

@@ -20,7 +20,7 @@
     } catch (e) { return; }
 
     var data = {
-        page: location.pathname.split("/").pop() || "index.html",
+        page: (window.sitePageKey ? window.sitePageKey() : (location.pathname.split("/").pop() || "index.html")),
         title: document.title,
         lang: (document.documentElement.lang || "").slice(0, 2).toLowerCase(),   // « zh-CN » counted with « zh »
         ref: document.referrer || ""

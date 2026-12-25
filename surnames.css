@@ -43,3 +43,16 @@
 .sn-all a:hover { background: var(--paper); }
 .sn-how ul { margin: .3rem 0 .8rem; padding-inline-start: 1.3rem; display: grid; gap: .35rem; }
 @media (max-width: 560px) { .sn-facts { grid-template-columns: 1fr; } .sn-facts dd { margin-bottom: .3rem; } }
+/* V0.9.6 paternal lineages (Y-DNA) of a name, and the page of each name (noms/<name>_<lang>.html) */
+.sn-lines { margin: 0 0 .4rem; padding-inline-start: 1.2rem; display: grid; gap: .4rem; }
+.sn-hg { font-family: var(--mono, ui-monospace, monospace); }
+.sn-n { color: var(--muted); }
+.sn-modal { margin-top: .3rem; }
+.sn-modal summary { cursor: pointer; color: var(--teal-dark, var(--teal)); }
+.sn-modal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .2rem .8rem; margin-top: .4rem; font-size: .9rem; }
+.sn-modal-grid small { color: var(--muted); }
+.sn-name-page .sn-head h1 { margin: 0; font-size: 1.9rem; }
+.sn-crumbs { margin: 1rem 0 .4rem; font-size: .95rem; }
+.sn-again { margin: 1rem 0 1.5rem; }
+.sn-name-page .sn-card { margin-top: .5rem; }
+.sn-name-page .sn-head { grid-template-columns: 1fr; }

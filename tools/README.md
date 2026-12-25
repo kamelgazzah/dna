@@ -56,3 +56,5 @@ python tools/gen_predict.py .
 ```bash
 python tools/gen_surnames.py .
 ```
+
+V0.9.6 de SmartDNA : la publication ajoute aussi `js/surnames-card.js` (la fiche, commune à la recherche et aux pages par nom) et une page par nom et par langue `noms/<nom>_<langue>.html` avec `noms/sitemap.xml`, fabriquées à partir de `surnames_<langue>.html` (régénérer ces pages puis republier depuis SmartDNA pour mettre à jour les pages par nom) ; ne pas modifier `noms/` à la main.

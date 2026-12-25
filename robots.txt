@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://kamelgazzah.github.io/dna/sitemap.xml
+Sitemap: https://kamelgazzah.github.io/dna/noms/sitemap.xml
