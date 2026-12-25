@@ -1,0 +1,45 @@
+/* Page « Family names of Msaken » (surnames_<lang>.html, tools/gen_surnames.py, js/surnames-page.js) — SmartDNA V0.9.5 */
+.sn { display: grid; gap: 1rem; margin: 1rem 0 1.5rem; }
+.sn-form { position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; box-shadow: var(--shadow-sm); display: grid; gap: .5rem; }
+.sn-form label { font-weight: 600; }
+.sn-form input { width: 100%; font-size: 1.15rem; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); color: var(--text); }
+.sn-form input:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+.sn-help, .sn-note { color: var(--muted); font-size: .9rem; margin: 0; }
+.sn-results { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; }
+.sn-results:empty { display: none; }
+.sn-hit { display: flex; justify-content: space-between; gap: .8rem; align-items: baseline; padding: .5rem .7rem; border-radius: var(--radius-sm); cursor: pointer; }
+.sn-hit:hover, .sn-hit.on { background: var(--paper); }
+.sn-hit .sn-q { color: var(--muted); }
+.sn-none { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; padding: .4rem .2rem; color: var(--muted); }
+.sn-name .sn-ar { font-weight: 600; }
+.sn-name .sn-sep { color: var(--muted); }
+.sn-card:empty { display: none; }
+.sn-msg { margin: 0; color: var(--muted); }
+.sn-fiche { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.3rem; box-shadow: var(--shadow-sm); display: grid; gap: .8rem; scroll-margin-top: 5rem; }
+.sn-head { display: grid; grid-template-columns: 1fr auto; gap: .2rem .8rem; align-items: start; }
+.sn-head h2 { margin: 0; font-size: 1.7rem; }
+.sn-head .sn-qsar { margin: 0; grid-column: 1; }
+.sn-close { grid-column: 2; grid-row: 1; border: 0; background: transparent; font-size: 1.2rem; cursor: pointer; color: var(--muted); padding: .2rem .5rem; }
+.sn-facts { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; margin: 0; }
+.sn-facts dt { color: var(--muted); }
+.sn-facts dd { margin: 0; font-weight: 600; }
+.sn-writings { display: flex; flex-wrap: wrap; gap: .35rem; font-weight: 400; }
+.sn-w { border: 1px solid var(--line); border-radius: 999px; padding: .05rem .6rem; background: var(--paper); }
+.sn-sec h3 { margin: .2rem 0 .4rem; font-size: 1.1rem; }
+.sn-sec p { margin: .3rem 0; }
+.sn-rel, .sn-famous, .sn-links { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: .3rem; }
+.sn-years, .sn-kind, .sn-rel small { color: var(--muted); }
+.sn-foot { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; border-top: 1px solid var(--line); padding-top: .7rem; }
+.sn-foot small { color: var(--muted); margin-inline-end: auto; }
+.sn-foot .btn, .sn-none .btn { padding: .4rem .8rem; font-size: .9rem; }
+.sn-browse h2 { font-size: 1.25rem; }
+.sn-browse h2 small { color: var(--muted); font-weight: 400; font-size: .95rem; }
+.sn-qsars { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .8rem; }
+.sn-qsars:empty { display: none; }
+.sn-chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: .3rem .8rem; cursor: pointer; font: inherit; }
+.sn-chip.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+.sn-all { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .3rem .8rem; }
+.sn-all a { display: block; padding: .3rem .5rem; border-radius: var(--radius-sm); text-decoration: none; }
+.sn-all a:hover { background: var(--paper); }
+.sn-how ul { margin: .3rem 0 .8rem; padding-inline-start: 1.3rem; display: grid; gap: .35rem; }
+@media (max-width: 560px) { .sn-facts { grid-template-columns: 1fr; } .sn-facts dd { margin-bottom: .3rem; } }

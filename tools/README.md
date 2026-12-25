@@ -51,3 +51,8 @@ python tools/page_dates.py .
 ```bash
 python tools/gen_predict.py .
 ```
+
+`tools/gen_surnames.py` écrit `surnames_<langue>.html` (5 langues), la page « Noms de famille de Msaken » (V0.9.5 de SmartDNA) ; recherche dans le navigateur (`js/surnames-page.js`, `surnames.css`) avec les fichiers publiés depuis SmartDNA → Administration → Noms de famille : `surnames/index.json`, `surnames/cards-NN.json`, `js/surnames-core.js` (ne pas les modifier à la main) :
+```bash
+python tools/gen_surnames.py .
+```

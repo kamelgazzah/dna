@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <!-- Language redirect: browser language (or the visitor's saved choice) -> translated page; default English -->
+    <script>
+        (function () {
+            try {
+                var family = "stories";
+                var map = { fr: "fr", ar: "ar", zh: "cn", tr: "tur" };
+                var target = null;
+                var pref = localStorage.getItem("langPref");
+                if (pref) {
+                    if (pref !== "en") target = pref;
+                } else {
+                    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+                    for (var i = 0; i < langs.length; i++) {
+                        var c = String(langs[i] || "").slice(0, 2).toLowerCase();
+                        if (c === "en") break;
+                        if (map[c]) { target = map[c]; break; }
+                    }
+                }
+                if (target && /^(fr|ar|cn|tur)$/.test(target)) {
+                    window.__langRedirect = true;
+                    location.replace((family === "index" ? "index_" : family + "_") + target + ".html" + location.search + location.hash);
+                }
+            } catch (e) { }
+        })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <title>Family names of Msaken | Kamel El Gazzah</title>
+    <!-- share tags: tools/og_tags.py -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Kamel El Gazzah · Msaken DNA · J-SK1382 / J-L192">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:locale:alternate" content="ar_AR">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta property="og:locale:alternate" content="tr_TR">
+    <meta property="og:title" content="Family names of Msaken | Kamel El Gazzah">
+    <meta property="og:description" content="Family names of Msaken (Tunisia): search a name in Arabic or in Latin letters and see its card — qsar, ways of writing it, associated names, estimated number and frequency, notable people and links.">
+    <meta property="og:url" content="https://kamelgazzah.github.io/dna/surnames_en.html">
+    <meta property="og:image" content="https://kamelgazzah.github.io/dna/img/share/couverture_en.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Msaken DNA — from Msaken to the world: Y-DNA haplogroups J-SK1382 and J-L192, genetic genealogy">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Family names of Msaken | Kamel El Gazzah">
+    <meta name="twitter:description" content="Family names of Msaken (Tunisia): search a name in Arabic or in Latin letters and see its card — qsar, ways of writing it, associated names, estimated number and frequency, notable people and links.">
+    <meta name="twitter:image" content="https://kamelgazzah.github.io/dna/img/share/couverture_en.jpg">
+    <meta name="twitter:image:alt" content="Msaken DNA — from Msaken to the world: Y-DNA haplogroups J-SK1382 and J-L192, genetic genealogy">
+    <meta name="keywords" content="Msaken, Tunisia, Y-DNA, J-L192, haplogroup, SNP, STR, genetic genealogy, family tree, DNA, Kamel El Gazzah, SmartDNA">
+    <meta name="description" content="Family names of Msaken (Tunisia): search a name in Arabic or in Latin letters and see its card — qsar, ways of writing it, associated names, estimated number and frequency, notable people and links.">
+    <meta name="author" content="Kamel El Gazzah">
+    <link rel="canonical" href="https://kamelgazzah.github.io/dna/surnames_en.html" />
+    <link rel="alternate" hreflang="en" href="https://kamelgazzah.github.io/dna/surnames_en.html" />
+    <link rel="alternate" hreflang="fr" href="https://kamelgazzah.github.io/dna/surnames_fr.html" />
+    <link rel="alternate" hreflang="ar" href="https://kamelgazzah.github.io/dna/surnames_ar.html" />
+    <link rel="alternate" hreflang="zh" href="https://kamelgazzah.github.io/dna/surnames_cn.html" />
+    <link rel="alternate" hreflang="tr" href="https://kamelgazzah.github.io/dna/surnames_tur.html" />
+    <link rel="alternate" hreflang="x-default" href="https://kamelgazzah.github.io/dna/surnames_en.html" />
+    <meta name="theme-color" content="#0b1a2a">
+    <link rel="stylesheet" href="styles.css?v=2.0" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M5R0HK2H98"></script>
+    <script src="js/scripts.js?v=2.0"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/track.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div id="header"></div>
+    <nav>
+        <ul>
+            <li><a href="intro_en.html">An Endless Quest...</a></li>
+            <li><a href="ijbic_paper_msaken.html">Msaken DNA Paper</a></li>
+            <li><a href="search_en.html">Searching my origins</a></li>
+            <li><a href="j_l192.html">Resources about J-L192</a></li>
+            <li><a href="jl192_map.html">J-L192 Map</a></li>
+            <li><a href="salar_en.html">Msaken–China link</a></li>
+        </ul>
+    </nav>
+
+    <main class="wide surnames-page" id="content">
+        <!-- generated by tools/gen_surnames.py — edit the script, not this block -->
+        <link rel="stylesheet" href="surnames.css?v=1">
+        <section class="sd-hero sn-hero">
+            <p class="sd-kicker">Msaken DNA</p>
+            <h1>The family names of Msaken</h1>
+            <p class="sd-lead">Type a family name in Arabic or in Latin letters, in any of its usual spellings: its card gives the qsar, the ways of writing it, the associated names, an estimate of its number in Msaken, notable people and links.</p>
+        </section>
+        <section id="surnames" class="sn" data-lang="en">
+            <form class="sn-form" id="sn-form" role="search">
+                <label for="sn-q">Family name</label>
+                <input id="sn-q" type="search" dir="auto" autocomplete="off" spellcheck="false" placeholder="e.g. Gazzah, القزاح…" aria-controls="sn-results">
+                <p class="sn-help">Spelling does not matter much: « Ouertani », « Wertani » and « الورتاني » lead to the same card.</p>
+                <ul class="sn-results" id="sn-results" role="listbox" aria-live="polite"></ul>
+            </form>
+            <div class="sn-card" id="sn-card" aria-live="polite"></div>
+            <div class="sn-browse" id="sn-browse">
+                <h2>All the names <small id="sn-count"></small></h2>
+                <div class="sn-qsars" id="sn-qsars" role="group"></div>
+                <ul class="sn-all" id="sn-all"></ul>
+            </div>
+        </section>
+        <section class="sd-box sn-how">
+            <h2>About these cards</h2>
+            <ul><li>Each card is written and checked by hand before being published; new cards are added regularly.</li><li>Numbers are estimates computed from a population list of the city of Msaken, rounded; no person is published.</li><li>A name missing or a correction? Use « Suggest this name » or « Suggest a correction »: the message reaches the author of the site.</li></ul>
+            <p>Members of SmartDNA can also build their family tree and follow their paternal line. <a href="smartdna_en.html">Discover SmartDNA →</a></p>
+        </section>
+        <script type="module" src="js/surnames-page.js?v=1"></script>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Kamel El Gazzah — All rights reserved.</p>
+    </footer>
+    <script>
+        menu();
+    </script>
+</body>
+
+</html>
