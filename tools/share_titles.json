@@ -4,7 +4,8 @@
     "fr": "J-SK1382 · J-L192 · ADN-Y",
     "ar": "J-SK1382 · J-L192 · الكروموسوم Y",
     "zh": "J-SK1382 · J-L192 · Y-DNA",
-    "tr": "J-SK1382 · J-L192 · Y-DNA"
+    "tr": "J-SK1382 · J-L192 · Y-DNA",
+    "ru": "J-SK1382 · J-L192 · Y-ДНК"
   },
   "brand": {
     "ar": "Msaken DNA · مساكن",
@@ -59,6 +60,14 @@
       "ar": "<em>روايات</em>: عائلات مساكن وقبائلها وأماكنها",
       "zh": "<em>故事</em>：马萨肯的家族、部落与地方",
       "tr": "<em>Hikâyeler</em>: Msaken’in aileleri, kabileleri ve yerleri"
+    },
+    "msaken_khorasan": {
+      "en": "<em>Msaken</em> and the Khorasanians: what does DNA reveal?",
+      "fr": "<em>Msaken</em> et les Khorassaniens : que révèle l’ADN ?",
+      "ar": "<em>مساكن</em> والخراسانيون: ماذا تكشف نتائج الحمض النووي؟",
+      "zh": "<em>马萨肯</em>与呼罗珊人：DNA 揭示了什么？",
+      "tr": "<em>Msaken</em> ve Horasanlılar: DNA ne söylüyor?",
+      "ru": "<em>Мсакен</em> и хорасанцы: что открывает ДНК?"
     }
   }
 }

@@ -16,20 +16,22 @@ from pathlib import Path
 
 BASE = "https://kamelgazzah.github.io/dna/"
 SKIP = {"header.html", "menu.html", "menu_en.html", "template.html"}
-SUFFIX = {"en": "en", "fr": "fr", "ar": "ar", "zh": "cn", "tr": "tur"}
-LOCALE = {"en": "en_GB", "fr": "fr_FR", "ar": "ar_AR", "zh": "zh_CN", "tr": "tr_TR"}
+SUFFIX = {"en": "en", "fr": "fr", "ar": "ar", "zh": "cn", "tr": "tur", "ru": "ru"}   # ru: only the pages translated into Russian
+LOCALE = {"en": "en_GB", "fr": "fr_FR", "ar": "ar_AR", "zh": "zh_CN", "tr": "tr_TR", "ru": "ru_RU"}
 SITE = {"en": "Kamel El Gazzah · Msaken DNA · J-SK1382 / J-L192", "fr": "Kamel El Gazzah · Msaken DNA · J-SK1382 / J-L192",
-        "ar": "كمال القزاح · Msaken DNA · J-SK1382 / J-L192", "zh": "Kamel El Gazzah · 马萨肯 DNA · J-SK1382 / J-L192", "tr": "Kamel El Gazzah · Msaken DNA · J-SK1382 / J-L192"}
+        "ar": "كمال القزاح · Msaken DNA · J-SK1382 / J-L192", "zh": "Kamel El Gazzah · 马萨肯 DNA · J-SK1382 / J-L192", "tr": "Kamel El Gazzah · Msaken DNA · J-SK1382 / J-L192", "ru": "Kamel El Gazzah · Msaken DNA · J-SK1382 / J-L192"}
 ALT = {"en": "Msaken DNA — from Msaken to the world: Y-DNA haplogroups J-SK1382 and J-L192, genetic genealogy",
        "fr": "Msaken DNA — de Msaken au monde : haplogroupes Y-ADN J-SK1382 et J-L192, généalogie génétique",
        "ar": "Msaken DNA — من مساكن إلى العالم: المجموعتان الفردانيتان J-SK1382 وJ-L192، علم الأنساب الجيني",
        "zh": "马萨肯 DNA — 从马萨肯到全世界：Y-DNA 单倍群 J-SK1382 与 J-L192、遗传谱系学",
-       "tr": "Msaken DNA — Msaken’den dünyaya: Y-DNA haplogrupları J-SK1382 ve J-L192, genetik soybilim"}
+       "tr": "Msaken DNA — Msaken’den dünyaya: Y-DNA haplogrupları J-SK1382 ve J-L192, genetik soybilim",
+       "ru": "Msaken DNA — от Мсакена до всего мира: гаплогруппы Y-ДНК J-SK1382 и J-L192, генетическая генеалогия"}
 KEYWORDS = {"en": "Msaken, Tunisia, Y-DNA, J-L192, J-SK1382, haplogroup, SNP, STR, genetic genealogy, family tree, DNA, Kamel El Gazzah, SmartDNA",
             "fr": "Msaken, Tunisie, ADN-Y, J-L192, J-SK1382, haplogroupe, SNP, STR, généalogie génétique, arbre généalogique, ADN, Kamel El Gazzah, SmartDNA",
             "ar": "مساكن، تونس، الكروموسوم Y، J-L192، J-SK1382، هابلوغروب، SNP، STR، علم الأنساب الجيني، شجرة العائلة، الحمض النووي، كمال القزاح، SmartDNA",
             "zh": "马萨肯, 突尼斯, Y-DNA, J-L192, J-SK1382, 单倍群, SNP, STR, 遗传谱系学, 家谱, DNA, Kamel El Gazzah, SmartDNA",
-            "tr": "Msaken, Tunus, Y-DNA, J-L192, J-SK1382, haplogrup, SNP, STR, genetik soybilim, soy ağacı, DNA, Kamel El Gazzah, SmartDNA"}
+            "tr": "Msaken, Tunus, Y-DNA, J-L192, J-SK1382, haplogrup, SNP, STR, genetik soybilim, soy ağacı, DNA, Kamel El Gazzah, SmartDNA",
+            "ru": "Мсакен, Msaken, Тунис, Y-ДНК, J-L192, J-SK1382, гаплогруппа, SNP, STR, генетическая генеалогия, ДНК, Kamel El Gazzah, SmartDNA"}
 TAG = re.compile(r'[ \t]*<meta (?:property="og:[^"]*"|name="twitter:[^"]*")[^>]*>[ \t]*\r?\n', re.I)
 e = lambda s: html.escape(s, quote=True)
 
@@ -65,7 +67,7 @@ def process(path: Path):
     # share image: the page's own card (img/share/<page>_<lang>.jpg, tools/share_pages.py from img/share/<page>.png),
     # else the cover card of the language (img/share/couverture_<lang>.jpg), else the branded image img/share_<lang>.jpg
     sfx = SUFFIX[lang]
-    page = re.sub(r"_(en|fr|ar|cn|tur)\.html$", "", path.name).removesuffix(".html")
+    page = re.sub(r"_(en|fr|ar|cn|tur|ru)\.html$", "", path.name).removesuffix(".html")
     own = path.parent / "img" / "share" / f"{page}_{sfx}.jpg"
     cover = path.parent / "img" / "share" / f"couverture_{sfx}.jpg"
     card = CARD_TITLES.get(page, {})
@@ -80,7 +82,8 @@ def process(path: Path):
         f'<meta property="og:type" content="{kind}">',
         f'<meta property="og:site_name" content="{e(SITE[lang])}">',
         f'<meta property="og:locale" content="{LOCALE[lang]}">',
-        *[f'<meta property="og:locale:alternate" content="{LOCALE[l]}">' for l in LOCALE if l != lang],
+        *[f'<meta property="og:locale:alternate" content="{LOCALE[l]}">' for l in LOCALE
+          if l != lang and (l != "ru" or (path.parent / f"{page}_ru.html").exists())],
         f'<meta property="og:title" content="{e(title)}">',
         f'<meta property="og:description" content="{e(desc)}">',
         f'<meta property="og:url" content="{BASE}{path.name}">',

@@ -1,0 +1,54 @@
+/* Long articles of the site (msaken_khorasan_<lang>.html, tools/gen_khorasan.py): reading column, figures,
+   highlighted boxes, contents, sources and rights. Colours and fonts from styles.css. */
+.lr { --lr-accent: #a47743; --lr-soft: #f7f3eb; }
+.lr-langs { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0 0 1.6rem; font-size: .92rem; color: var(--muted); }
+.lr-langs a, .lr-langs span[aria-current] { display: inline-block; padding: .22rem .7rem; border: 1px solid var(--line); border-radius: 999px;
+    text-decoration: none; color: var(--text); background: #fff; line-height: 1.5; }
+.lr-langs a:hover { border-color: var(--teal); color: var(--teal); }
+.lr-langs span[aria-current] { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+.lr-kicker { color: var(--lr-accent); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 .4rem; }
+html[lang="ar"] .lr-kicker, html[lang="zh"] .lr-kicker { letter-spacing: .02em; }
+.lr h1 { margin: .2rem 0 .8rem; line-height: 1.2; }
+html[lang="ar"] .lr h1 { line-height: 1.6; }
+.lr-sub { font-size: 1.2rem; color: var(--muted); line-height: 1.7; margin: 0 0 1rem; }
+.lr-byline { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .92rem; color: var(--muted); padding-bottom: 1.2rem; border-bottom: 1px solid var(--line); margin-bottom: 1.6rem; }
+.lr-byline strong { color: var(--text); }
+.lr-toc { background: var(--lr-soft); border-radius: var(--radius-sm); padding: 1rem 1.3rem; margin: 0 0 2rem; }
+.lr-toc h2 { font-size: 1rem; margin: 0 0 .5rem; font-family: var(--font-sans); text-transform: uppercase; letter-spacing: .06em; color: var(--lr-accent); }
+.lr-toc ol { margin: 0; padding-inline-start: 1.3rem; display: grid; gap: .25rem; }
+.lr-toc a { text-decoration: none; }
+.lr-toc a:hover { text-decoration: underline; }
+.lr h2 { scroll-margin-top: calc(var(--header-h) + 1rem); }
+.lr h3 { margin-top: 1.8em; }
+.lr figure { margin: 2rem 0; text-align: center; }
+.lr figure img { margin: 0; width: 100%; height: auto; max-height: 480px; object-fit: cover; border-radius: var(--radius-sm); box-shadow: var(--shadow); display: block; }
+.lr figure.lr-contain img { object-fit: contain; background: #0b1a2a; }
+.lr figcaption { font-size: .9rem; color: var(--muted); margin-top: .7rem; line-height: 1.6; }
+.lr-box { background: var(--lr-soft); border-inline-start: 4px solid var(--lr-accent); padding: 1.1rem 1.4rem; margin: 2rem 0; border-radius: 6px; }
+.lr-box p { margin: 0; }
+.lr-note { font-size: .95rem; color: var(--muted); border-inline-start: 3px solid var(--line); padding-inline-start: 1rem; }
+.lr-question { color: var(--ink); font-family: var(--font-serif); font-weight: 600; font-size: 1.3rem; text-align: center; padding: 1.4rem 1rem; margin: 2.2rem 0;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); line-height: 1.6; }
+html[lang="ar"] .lr-question { font-family: var(--font-ar); }
+.lr-cta { background: linear-gradient(135deg, var(--ink), #16324a); color: var(--on-dark); border-radius: var(--radius); padding: 1.4rem 1.5rem; margin: 2.5rem 0; }
+.lr-cta h2 { color: #fff; margin: 0 0 .5rem; font-size: 1.35rem; }
+.lr-cta p { color: var(--on-dark); margin: 0 0 .9rem; }
+.lr-cta .lr-cta-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+.lr-cta a { display: inline-block; padding: .45rem .95rem; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff; text-decoration: none; font-weight: 600; font-size: .95rem; }
+.lr-cta a:hover { background: rgba(255,255,255,.2); }
+.lr-sources { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .95rem; }
+.lr-sources h2 { font-size: 1.4rem; }
+.lr-sources h3 { font-size: 1.05rem; margin: 1.4rem 0 .5rem; color: var(--lr-accent); }
+.lr-sources ul { margin: 0; padding-inline-start: 1.2rem; }
+.lr-sources li { margin-bottom: .45rem; line-height: 1.6; }
+.lr-sources .src-what { color: var(--muted); }
+.lr-sources a[dir="ltr"], .lr-sources cite[dir="ltr"] { unicode-bidi: isolate; }
+.lr-rights { margin-top: 2rem; padding: 1.1rem 1.3rem; border: 1px dashed var(--lr-accent); border-radius: var(--radius-sm); font-size: .95rem; background: #fffaf1; }
+.lr-rights p { margin: 0 0 .4rem; font-size: .95rem; }
+.lr-rights p:last-child { margin-bottom: 0; }
+.lr-rights .lr-cite { display: block; margin-top: .3rem; padding: .5rem .75rem; background: #fff; border: 1px solid var(--line); border-radius: 8px; font-style: italic; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+    .lr-sub { font-size: 1.08rem; }
+    .lr-question { font-size: 1.12rem; }
+    .lr figure { margin: 1.5rem -.3rem; }
+}

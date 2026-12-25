@@ -58,3 +58,8 @@ python tools/gen_surnames.py .
 ```
 
 V0.9.6 de SmartDNA : la publication ajoute aussi `js/surnames-card.js` (la fiche, commune à la recherche et aux pages par nom) et une page par nom et par langue `noms/<nom>_<langue>.html` avec `noms/sitemap.xml`, fabriquées à partir de `surnames_<langue>.html` (régénérer ces pages puis republier depuis SmartDNA pour mettre à jour les pages par nom) ; ne pas modifier `noms/` à la main.
+
+`tools/gen_khorasan.py` écrit `msaken_khorasan_<langue>.html` (ar, fr, en, tur, cn, ru), l’article « Msaken et les Khorassaniens » : textes dans `tools/articles/msaken_khorasan/<langue>.html`, en-tête (description, mots-clés, hreflang, schema.org Article), liens vers les autres langues, sommaire, sources vérifiées et droits ajoutés par le script ; puis `og_tags.py` et `share_pages.py . msaken_khorasan` (fond `img/share/msaken_khorasan.png`) :
+```bash
+python tools/gen_khorasan.py .
+```

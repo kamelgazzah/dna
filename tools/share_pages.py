@@ -17,7 +17,7 @@ from pathlib import Path
 
 from PIL import Image
 
-LANGS = {"en": "en", "fr": "fr", "ar": "ar", "zh": "cn", "tr": "tur"}   # language of the template → suffix of the pages
+LANGS = {"en": "en", "fr": "fr", "ar": "ar", "zh": "cn", "tr": "tur", "ru": "ru"}   # language of the template → suffix of the pages
 CHROME = [r"C:\Program Files\Google\Chrome\Application\chrome.exe", r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
           r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", "google-chrome", "chromium", "chromium-browser"]
 
@@ -34,6 +34,8 @@ def render(root: Path, page: str, exe: str):
     out = []
     with tempfile.TemporaryDirectory() as tmp:
         for lang, suffix in LANGS.items():
+            if suffix == "ru" and not (root / f"{page}_ru.html").exists():    # Russian: only the pages translated into it
+                continue
             png = Path(tmp) / f"{page}_{suffix}.png"
             subprocess.run([exe, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
                             "--allow-file-access-from-files", "--virtual-time-budget=15000", "--window-size=1200,630",

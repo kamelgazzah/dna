@@ -8,11 +8,15 @@ const LANGS = [
     { code: "zh", suffix: "cn", label: "中文", short: "中文" },
     { code: "tr", suffix: "tur", label: "Türkçe", short: "TR" }
 ];
+/* Languages of a few pages only (an article translated into Russian): <family>_<suffix>.html exists for the families
+   listed; elsewhere the links of such a page lead to the English version. */
+const EXTRA_LANGS = [{ code: "ru", suffix: "ru", label: "Русский", short: "RU", families: ["msaken_khorasan"] }];
+const ALL_LANGS = LANGS.concat(EXTRA_LANGS);
 
 /* Pages that exist in every language: <family>_<suffix>.html.
    For BARE_EN families the English version has no suffix (index.html, j_l192.html, ...). */
 const LOCALIZED_FAMILIES = ["index", "intro", "search", "salar", "ijbic_paper_msaken", "j_l192", "jl192_map", "privacy",
-    "ftdna_projects", "dna_tests", "scientific_articles", "my_articles", "stories", "smartdna", "predict", "surnames"];
+    "ftdna_projects", "dna_tests", "scientific_articles", "my_articles", "stories", "smartdna", "predict", "surnames", "msaken_khorasan"];
 
 /* « Resources » menu: replaces the J-L192 links item of the page's <nav> (pages managed from SmartDNA) */
 const RESOURCES = {
@@ -35,7 +39,8 @@ const UI = {
     fr: { search: "Rechercher dans le site", privacy: "Confidentialité", home: "Accueil", menu: "Menu", language: "Langue", contact: "Contact", top: "Haut de page", title: "Kamel El Gazzah", sub: "Msaken · J-SK1382 / J-L192 · ADN-Y" },
     ar: { search: "ابحث في الموقع", privacy: "الخصوصية", home: "الرئيسية", menu: "القائمة", language: "اللغة", contact: "تواصل", top: "إلى الأعلى", title: "كمال القزاح", sub: "مساكن · J-SK1382 / J-L192 · الكروموسوم Y" },
     zh: { search: "搜索本站", privacy: "隐私政策", home: "首页", menu: "菜单", language: "语言", contact: "联系", top: "返回顶部", title: "Kamel El Gazzah", sub: "马萨肯 · J-SK1382 / J-L192 · Y-DNA" },
-    tr: { search: "Sitede ara", privacy: "Gizlilik", home: "Ana sayfa", menu: "Menü", language: "Dil", contact: "İletişim", top: "Yukarı", title: "Kamel El Gazzah", sub: "Msaken · J-SK1382 / J-L192 · Y-DNA" }
+    tr: { search: "Sitede ara", privacy: "Gizlilik", home: "Ana sayfa", menu: "Menü", language: "Dil", contact: "İletişim", top: "Yukarı", title: "Kamel El Gazzah", sub: "Msaken · J-SK1382 / J-L192 · Y-DNA" },
+    ru: { search: "Поиск по сайту", privacy: "Конфиденциальность", home: "Главная", menu: "Меню", language: "Язык", contact: "Контакты", top: "Наверх", title: "Kamel El Gazzah", sub: "Мсакен · J-SK1382 / J-L192 · Y-ДНК" }
 };
 
 /* Home icon: a house whose door is a DNA double helix (unique gradient id per instance) */
@@ -87,22 +92,23 @@ function currentPage() {
 
 function pageInfo() {
     const file = currentPage();
-    const m = file.match(/^(.+?)(?:_(en|fr|ar|cn|tur))?\.html$/);
+    const m = file.match(/^(.+?)(?:_(en|fr|ar|cn|tur|ru))?\.html$/);
     let family = m ? m[1] : null;
     let suffix = m && m[2] ? m[2] : null;
     if (family && IN_NOMS) family = "noms/" + family;                  // V0.9.6 the same name in the other language
     else if (family && !LOCALIZED_FAMILIES.includes(family)) family = null;
     if (!suffix) {
         const htmlLang = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
-        const found = LANGS.find(l => l.code === htmlLang || l.suffix === htmlLang);
+        const found = ALL_LANGS.find(l => l.code === htmlLang || l.suffix === htmlLang);
         suffix = found ? found.suffix : "en";
     }
-    const lang = LANGS.find(l => l.suffix === suffix) || LANGS[0];
+    const lang = ALL_LANGS.find(l => l.suffix === suffix) || LANGS[0];
     return { file, family, lang };
 }
 
 function urlFor(family, lang) {
     const fam = family || "index";
+    if (lang.families && !lang.families.includes(fam)) lang = LANGS[0];     // page not translated into that language
     if (lang.suffix === "en" && BARE_EN.includes(fam)) return `${fam}.html`;
     return `${fam}_${lang.suffix}.html`;
 }
@@ -242,7 +248,7 @@ function buildHeader() {
     document.getElementById("langCurrent").textContent = info.lang.short;
     const desk = document.querySelector("[data-lang-list]");
     const mob = document.querySelector("[data-lang-list-mobile]");
-    LANGS.forEach(l => {
+    ALL_LANGS.filter(l => !l.families || l.families.includes(info.family)).forEach(l => {
         const href = urlFor(info.family, l);
         const current = l.code === info.lang.code && (info.family || info.file === "index.html");
         if (desk) {
@@ -261,7 +267,7 @@ function buildHeader() {
     // Remember an explicit language choice (used by the redirect on English pages)
     document.querySelectorAll("[data-lang-list] a, [data-lang-list-mobile] a").forEach(a => {
         a.addEventListener("click", () => {
-            const l = LANGS.find(x => x.code === a.getAttribute("hreflang"));
+            const l = ALL_LANGS.find(x => x.code === a.getAttribute("hreflang"));
             if (l) { try { localStorage.setItem("langPref", l.suffix); } catch (e) { } }
         });
     });
