@@ -26,7 +26,7 @@ LABEL = {"ar": "العربية", "fr": "Français", "en": "English", "tur": "Tü
 e = html.escape
 
 KW_COMMON = ("Msaken, Tunisia, Kairouan, Khorasan, Khurasan, Ifriqiya, Y-DNA, J2, J-SK1382, J-L192, J-L271, J-FGC32618, "
-             "R1a, R-Z91, BMAC, Bactria-Margiana, Oxus civilization, Sapalli Tepe, Sapallitepa, Uzbekistan, Samarkand, Salar, "
+             "R1a, R-Z93, BMAC, Bactria-Margiana, Oxus civilization, Sapalli Tepe, Sapallitepa, Uzbekistan, Samarkand, Salar, "
              "Asad ibn al-Furat, Muhammad ibn al-Ash'ath, Aghlabids, Abbasids, Kamel El Gazzah, SmartDNA")
 
 T = {
@@ -34,8 +34,8 @@ T = {
         "title": "مساكن والخراسانيون: ماذا تكشف نتائج الحمض النووي؟",
         "h1": "مساكن والخراسانيون: ماذا تكشف نتائج الحمض النووي عن أصول سكان المدينة؟",
         "sub": "قراءة في نتائج الحمض النووي لكروموسوم Y، والهجرات المشرقية إلى إفريقية، والروابط التاريخية المحتملة مع خراسان وآسيا الوسطى.",
-        "desc": "هل تعود جذور بعض عائلات مساكن إلى خراسان؟ قراءة في نتائج الحمض النووي لكروموسوم Y (J-L271، J-L192، J-SK1382، R-Z91)، والخراسانيين في القيروان وإفريقية، وحضارة باكتريا-مارجيانا وسابالي تيبي والسالار.",
-        "kw": "مساكن، تونس، القيروان، خراسان، الخراسانيون، إفريقية، الحمض النووي، كروموسوم Y، المجموعة الفردانية، J2، J-L271، J-L192، J-SK1382، R1a، R-Z91، حضارة باكتريا-مارجيانا، BMAC، حضارة أوكسوس، سابالي تيبي، أوزبكستان، سمرقند، السالار، أسد بن الفرات، محمد بن الأشعث، الأغالبة، العباسيون، الأشراف، الكرامصة، وفيم، علم الأنساب الجيني، كمال القزاح",
+        "desc": "هل تعود جذور بعض عائلات مساكن إلى خراسان؟ قراءة في نتائج الحمض النووي لكروموسوم Y (J-L271، J-L192، J-SK1382، R-Z93)، والخراسانيين في القيروان وإفريقية، وحضارة باكتريا-مارجيانا وسابالي تيبي والسالار.",
+        "kw": "مساكن، تونس، القيروان، خراسان، الخراسانيون، إفريقية، الحمض النووي، كروموسوم Y، المجموعة الفردانية، J2، J-L271، J-L192، J-SK1382، R1a، R-Z93، حضارة باكتريا-مارجيانا، BMAC، حضارة أوكسوس، سابالي تيبي، أوزبكستان، سمرقند، السالار، أسد بن الفرات، محمد بن الأشعث، الأغالبة، العباسيون، الأشراف، الكرامصة، وفيم، علم الأنساب الجيني، كمال القزاح",
         "kicker": "تاريخ · الحمض النووي Y · مساكن",
         "by": "بقلم", "author": "كمال القزاح", "read": "دقائق قراءة", "toc": "محتويات المقال", "langs": "اقرأ المقال بـ:",
         "orig": None,
@@ -51,8 +51,8 @@ T = {
         "title": "Msaken et les Khorassaniens : que révèle l’ADN ?",
         "h1": "Msaken et les Khorassaniens : que révèle l’ADN sur les origines de ses habitants ?",
         "sub": "Les résultats ADN du chromosome Y, les migrations venues d’Orient en Ifriqiya et les liens historiques possibles avec le Khorassan et l’Asie centrale.",
-        "desc": "Des familles de Msaken (Tunisie) ont-elles des racines au Khorassan ? ADN-Y (J-L271, J-L192, J-SK1382, R-Z91), Khorassaniens de Kairouan et d’Ifriqiya, civilisation de l’Oxus (BMAC), Sapalli Tepe et Salars de Chine.",
-        "kw": "Msaken, Tunisie, Kairouan, Khorassan, Khorasan, Khorassaniens, Ifriqiya, ADN, ADN-Y, chromosome Y, haplogroupe, J2, J-L271, J-L192, J-SK1382, R1a, R-Z91, BMAC, complexe bactro-margien, civilisation de l’Oxus, Sapalli Tepe, Sapallitepa, Ouzbékistan, Samarcande, Salars, Asad ibn al-Furat, Muhammad ibn al-Ash‘ath, Aghlabides, Abbassides, chorfa, Keramsa, Wafim, généalogie génétique, Kamel El Gazzah",
+        "desc": "Des familles de Msaken (Tunisie) ont-elles des racines au Khorassan ? ADN-Y (J-L271, J-L192, J-SK1382, R-Z93), Khorassaniens de Kairouan et d’Ifriqiya, civilisation de l’Oxus (BMAC), Sapalli Tepe et Salars de Chine.",
+        "kw": "Msaken, Tunisie, Kairouan, Khorassan, Khorasan, Khorassaniens, Ifriqiya, ADN, ADN-Y, chromosome Y, haplogroupe, J2, J-L271, J-L192, J-SK1382, R1a, R-Z93, BMAC, complexe bactro-margien, civilisation de l’Oxus, Sapalli Tepe, Sapallitepa, Ouzbékistan, Samarcande, Salars, Asad ibn al-Furat, Muhammad ibn al-Ash‘ath, Aghlabides, Abbassides, chorfa, Keramsa, Wafim, généalogie génétique, Kamel El Gazzah",
         "kicker": "Histoire · ADN-Y · Msaken",
         "by": "Par", "author": "Kamel El Gazzah", "read": "min de lecture", "toc": "Sommaire", "langs": "Lire en :",
         "orig": "Traduit et révisé à partir de la <a href=\"msaken_khorasan_ar.html\" lang=\"ar\">version originale en arabe</a>.",
@@ -68,8 +68,8 @@ T = {
         "title": "Msaken and the Khorasanians: what does DNA reveal?",
         "h1": "Msaken and the Khorasanians: what does DNA reveal about the origins of its people?",
         "sub": "Y-chromosome DNA results, the migrations from the East to Ifriqiya and the possible historical links with Khorasan and Central Asia.",
-        "desc": "Do some families of Msaken (Tunisia) have roots in Khorasan? Y-DNA (J-L271, J-L192, J-SK1382, R-Z91), the Khorasanians of Kairouan and Ifriqiya, the Oxus civilisation (BMAC), Sapalli Tepe and the Salars of China.",
-        "kw": "Msaken, Tunisia, Kairouan, Khorasan, Khurasan, Khorasanians, Ifriqiya, DNA, Y-DNA, Y chromosome, haplogroup, J2, J-L271, J-L192, J-SK1382, R1a, R-Z91, BMAC, Bactria-Margiana Archaeological Complex, Oxus civilization, Sapalli Tepe, Sapallitepa, Uzbekistan, Samarkand, Salar people, Asad ibn al-Furat, Muhammad ibn al-Ash'ath, Aghlabids, Abbasids, Ashraf, Keramsa, Wafim, genetic genealogy, Kamel El Gazzah",
+        "desc": "Do some families of Msaken (Tunisia) have roots in Khorasan? Y-DNA (J-L271, J-L192, J-SK1382, R-Z93), the Khorasanians of Kairouan and Ifriqiya, the Oxus civilisation (BMAC), Sapalli Tepe and the Salars of China.",
+        "kw": "Msaken, Tunisia, Kairouan, Khorasan, Khurasan, Khorasanians, Ifriqiya, DNA, Y-DNA, Y chromosome, haplogroup, J2, J-L271, J-L192, J-SK1382, R1a, R-Z93, BMAC, Bactria-Margiana Archaeological Complex, Oxus civilization, Sapalli Tepe, Sapallitepa, Uzbekistan, Samarkand, Salar people, Asad ibn al-Furat, Muhammad ibn al-Ash'ath, Aghlabids, Abbasids, Ashraf, Keramsa, Wafim, genetic genealogy, Kamel El Gazzah",
         "kicker": "History · Y-DNA · Msaken",
         "by": "By", "author": "Kamel El Gazzah", "read": "min read", "toc": "Contents", "langs": "Read in:",
         "orig": "Translated and revised from the <a href=\"msaken_khorasan_ar.html\" lang=\"ar\">original Arabic version</a>.",
@@ -85,8 +85,8 @@ T = {
         "title": "Msaken ve Horasanlılar: DNA ne söylüyor?",
         "h1": "Msaken ve Horasanlılar: DNA, şehrin halkının kökenleri hakkında ne söylüyor?",
         "sub": "Y kromozomu DNA sonuçları, Doğu’dan İfrîkıye’ye göçler ve Horasan ve Orta Asya ile olası tarihî bağlar.",
-        "desc": "Msaken’in (Tunus) bazı ailelerinin kökleri Horasan’da mı? Y-DNA (J-L271, J-L192, J-SK1382, R-Z91), Kayrevan ve İfrîkıye’nin Horasanlıları, Oxus medeniyeti (BMAC), Sapalli Tepe ve Çin’in Salarları.",
-        "kw": "Msaken, Tunus, Kayrevan, Horasan, Horasanlılar, İfrîkıye, DNA, Y-DNA, Y kromozomu, haplogrup, J2, J-L271, J-L192, J-SK1382, R1a, R-Z91, BMAC, Baktriya-Margiana, Oxus medeniyeti, Sapalli Tepe, Sapallitepa, Özbekistan, Semerkant, Salarlar, Esed b. el-Furât, Muhammed b. el-Eş'as, Ağlebîler, Abbâsîler, Eşraf, Keramsa, Vafim, genetik soybilim, Kamel El Gazzah",
+        "desc": "Msaken’in (Tunus) bazı ailelerinin kökleri Horasan’da mı? Y-DNA (J-L271, J-L192, J-SK1382, R-Z93), Kayrevan ve İfrîkıye’nin Horasanlıları, Oxus medeniyeti (BMAC), Sapalli Tepe ve Çin’in Salarları.",
+        "kw": "Msaken, Tunus, Kayrevan, Horasan, Horasanlılar, İfrîkıye, DNA, Y-DNA, Y kromozomu, haplogrup, J2, J-L271, J-L192, J-SK1382, R1a, R-Z93, BMAC, Baktriya-Margiana, Oxus medeniyeti, Sapalli Tepe, Sapallitepa, Özbekistan, Semerkant, Salarlar, Esed b. el-Furât, Muhammed b. el-Eş'as, Ağlebîler, Abbâsîler, Eşraf, Keramsa, Vafim, genetik soybilim, Kamel El Gazzah",
         "kicker": "Tarih · Y-DNA · Msaken",
         "by": "Yazar:", "author": "Kamel El Gazzah", "read": "dk okuma", "toc": "İçindekiler", "langs": "Bu makaleyi oku:",
         "orig": "<a href=\"msaken_khorasan_ar.html\" lang=\"ar\">Arapça orijinal metinden</a> çevrilmiş ve gözden geçirilmiştir.",
@@ -102,8 +102,8 @@ T = {
         "title": "马萨肯与呼罗珊人：DNA 揭示了什么？",
         "h1": "马萨肯与呼罗珊人：DNA 揭示了这座城市居民的哪些起源？",
         "sub": "Y 染色体 DNA 结果、从东方迁往伊弗里基叶的移民，以及与呼罗珊和中亚可能存在的历史联系。",
-        "desc": "突尼斯马萨肯（Msaken）的一些家族是否源自呼罗珊？Y-DNA（J-L271、J-L192、J-SK1382、R-Z91）、凯鲁万与伊弗里基叶的呼罗珊人、阿姆河文明（BMAC）、萨帕利特佩与中国撒拉族。",
-        "kw": "马萨肯, Msaken, 突尼斯, 凯鲁万, 呼罗珊, Khorasan, 伊弗里基叶, DNA, Y-DNA, Y染色体, 单倍群, J2, J-L271, J-L192, J-SK1382, R1a, R-Z91, BMAC, 巴克特里亚-马尔吉亚纳, 阿姆河文明, 萨帕利特佩, Sapalli Tepe, 乌兹别克斯坦, 撒马尔罕, 撒拉族, 阿萨德·伊本·富拉特, 阿格拉布王朝, 阿拔斯王朝, 凯拉姆萨, Keramsa, 遗传谱系学, Kamel El Gazzah",
+        "desc": "突尼斯马萨肯（Msaken）的一些家族是否源自呼罗珊？Y-DNA（J-L271、J-L192、J-SK1382、R-Z93）、凯鲁万与伊弗里基叶的呼罗珊人、阿姆河文明（BMAC）、萨帕利特佩与中国撒拉族。",
+        "kw": "马萨肯, Msaken, 突尼斯, 凯鲁万, 呼罗珊, Khorasan, 伊弗里基叶, DNA, Y-DNA, Y染色体, 单倍群, J2, J-L271, J-L192, J-SK1382, R1a, R-Z93, BMAC, 巴克特里亚-马尔吉亚纳, 阿姆河文明, 萨帕利特佩, Sapalli Tepe, 乌兹别克斯坦, 撒马尔罕, 撒拉族, 阿萨德·伊本·富拉特, 阿格拉布王朝, 阿拔斯王朝, 凯拉姆萨, Keramsa, 遗传谱系学, Kamel El Gazzah",
         "kicker": "历史 · Y-DNA · 马萨肯",
         "by": "作者", "author": "Kamel El Gazzah", "read": "分钟阅读", "toc": "目录", "langs": "阅读语言：",
         "orig": "译自<a href=\"msaken_khorasan_ar.html\" lang=\"ar\">阿拉伯语原文</a>并经修订。",
@@ -119,8 +119,8 @@ T = {
         "title": "Мсакен и хорасанцы: что открывает ДНК?",
         "h1": "Мсакен и хорасанцы: что ДНК рассказывает о происхождении жителей города?",
         "sub": "Результаты анализа Y-хромосомы, миграции с Востока в Ифрикию и возможные исторические связи с Хорасаном и Центральной Азией.",
-        "desc": "Есть ли у некоторых семей Мсакена (Тунис) корни в Хорасане? Y-ДНК (J-L271, J-L192, J-SK1382, R-Z91), хорасанцы Кайруана и Ифрикии, цивилизация Окса (BMAC), Сапаллитепа и салары Китая.",
-        "kw": "Мсакен, Msaken, Тунис, Кайруан, Хорасан, хорасанцы, Ифрикия, ДНК, Y-ДНК, Y-хромосома, гаплогруппа, J2, J-L271, J-L192, J-SK1382, R1a, R-Z91, BMAC, Бактрийско-Маргианский археологический комплекс, цивилизация Окса, Сапаллитепа, Sapalli Tepe, Узбекистан, Самарканд, салары, Асад ибн аль-Фурат, Мухаммад ибн аль-Ашас, Аглабиды, Аббасиды, ашрафы, Керамса, Keramsa, генетическая генеалогия, Kamel El Gazzah",
+        "desc": "Есть ли у некоторых семей Мсакена (Тунис) корни в Хорасане? Y-ДНК (J-L271, J-L192, J-SK1382, R-Z93), хорасанцы Кайруана и Ифрикии, цивилизация Окса (BMAC), Сапаллитепа и салары Китая.",
+        "kw": "Мсакен, Msaken, Тунис, Кайруан, Хорасан, хорасанцы, Ифрикия, ДНК, Y-ДНК, Y-хромосома, гаплогруппа, J2, J-L271, J-L192, J-SK1382, R1a, R-Z93, BMAC, Бактрийско-Маргианский археологический комплекс, цивилизация Окса, Сапаллитепа, Sapalli Tepe, Узбекистан, Самарканд, салары, Асад ибн аль-Фурат, Мухаммад ибн аль-Ашас, Аглабиды, Аббасиды, ашрафы, Керамса, Keramsa, генетическая генеалогия, Kamel El Gazzah",
         "kicker": "История · Y-ДНК · Мсакен",
         "by": "Автор:", "author": "Kamel El Gazzah", "read": "мин чтения", "toc": "Содержание", "langs": "Читать на:",
         "orig": "Перевод с <a href=\"msaken_khorasan_ar.html\" lang=\"ar\">арабского оригинала</a> с исправлениями.",
@@ -278,7 +278,7 @@ def json_ld(sfx):
         "keywords": t["kw"] + ", " + KW_COMMON,
         "about": [{"@type": "Place", "name": "Msaken, Tunisia"}, {"@type": "Place", "name": "Kairouan"}, {"@type": "Place", "name": "Khorasan"},
                   {"@type": "Thing", "name": "Y-DNA haplogroup J-L271"}, {"@type": "Thing", "name": "Y-DNA haplogroup J-L192"},
-                  {"@type": "Thing", "name": "Y-DNA haplogroup J-SK1382"}, {"@type": "Thing", "name": "Y-DNA haplogroup R-Z91"},
+                  {"@type": "Thing", "name": "Y-DNA haplogroup J-SK1382"}, {"@type": "Thing", "name": "Y-DNA haplogroup R-Z93"},
                   {"@type": "Thing", "name": "Bactria–Margiana Archaeological Complex (BMAC)"}, {"@type": "Place", "name": "Sapalli Tepe"},
                   {"@type": "Thing", "name": "Salar people"}],
         "citation": [w[2] for w in WIKI] + [w[1] for w in EN_ONLY] + [SCIENCE[1]] + [g[1] for g in GENETIC],
