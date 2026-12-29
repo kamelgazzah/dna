@@ -126,12 +126,16 @@ def build(root: Path):
     for lang, t in LANGS.items():
         src = (root / f"stories_{lang}.html").read_text(encoding="utf-8")
         out = src.replace("stories_", "predict_")
+        # the language redirect of the English page names its family: the predictor, not the stories it is copied from
+        out = out.replace('var family = "stories";', 'var family = "predict";')
         out = re.sub(r"<title>.*?</title>", f"<title>{e(t['title'])} | Kamel El Gazzah</title>", out, count=1, flags=re.S)
         out = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + e(t["desc"]), out, count=1)
         out = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + e(t["title"]) + " | Kamel El Gazzah", out, count=1)
         out = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + e(t["desc"]), out, count=1)
         out = re.sub(r'(<meta name="twitter:title" content=")[^"]*', lambda m: m.group(1) + e(t["title"]) + " | Kamel El Gazzah", out, count=1)
         out = re.sub(r'(<meta name="twitter:description" content=")[^"]*', lambda m: m.group(1) + e(t["desc"]), out, count=1)
+        # share, reactions and comments only once, at the bottom of the page (js/social.js), to keep the page compact
+        out = re.sub(r"<body(?![^>]*data-social)([^>]*)>", r'<body\1 data-social="bottom">', out, count=1)
         out = re.sub(r'<main class="wide" id="content">.*?</main>', lambda m: f'<main class="wide predict-page" id="content">{main_html(t, lang)}    </main>', out, count=1, flags=re.S)
         assert "smartdna:content" not in out
         (root / f"predict_{lang}.html").write_text(out, encoding="utf-8", newline="")

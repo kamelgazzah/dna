@@ -13,6 +13,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import og_tags  # noqa: E402
+
 LANGS = {
     "en": {
         "title": "Family names of Msaken",
@@ -151,6 +154,8 @@ def build(root: Path):
     for lang, t in LANGS.items():
         src = (root / f"stories_{lang}.html").read_text(encoding="utf-8")
         out = src.replace("stories_", "surnames_")
+        # the language redirect of the English page names its family: this page, not the stories it is copied from
+        out = out.replace('var family = "stories";', 'var family = "surnames";')
         out = re.sub(r"<title>.*?</title>", f"<title>{e(t['title'])} | Kamel El Gazzah</title>", out, count=1, flags=re.S)
         out = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + e(t["desc"]), out, count=1)
         out = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + e(t["title"]) + " | Kamel El Gazzah", out, count=1)
@@ -160,6 +165,8 @@ def build(root: Path):
         out = re.sub(r'<main class="wide" id="content">.*?</main>', lambda m: f'<main class="wide surnames-page" id="content">{main_html(t, lang)}    </main>', out, count=1, flags=re.S)
         assert "smartdna:content" not in out
         (root / f"surnames_{lang}.html").write_text(out, encoding="utf-8", newline="")
+        # the share tags copied from stories_<lang>.html are written again for this page (tools/og_tags.py)
+        og_tags.process(root / f"surnames_{lang}.html")
         print("written", f"surnames_{lang}.html")
 
 
