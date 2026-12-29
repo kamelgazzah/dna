@@ -1,0 +1,48 @@
+Copyright (c) 2025-2026 Kamel El Gazzah. All rights reserved.
+Copyright (c) 2025-2026 Kamel El Gazzah. Tous droits réservés.
+
+English
+-------
+This repository holds the source of the Msaken DNA website
+(https://kamelgazzah.github.io/dna/): its pages, texts, articles, images,
+drawings, style sheets, scripts and tools.
+
+It is published so that the website can be served and read. No licence is
+granted: without the prior written permission of the author, you may not copy,
+reproduce, modify, translate, publish, distribute, sell or reuse all or part of
+its content, in any form, except as allowed by law (private copy, short
+quotation with the name of the author and a link to the source).
+
+Exceptions:
+- Pages that state their own terms keep them. For instance, the article
+  « Msaken and the Khorasanians » may be shared and reused provided the source
+  is cited: the name of the author, Kamel El Gazzah, and a link to the page.
+- Third-party works keep their own licences and copyrights, notably
+  js/vendor/minisearch.min.js (MIT licence, its authors), as well as the
+  publications, trees, maps, logos and sites quoted or linked to.
+
+Permission requests: through the contact form of the website.
+
+Français
+--------
+Ce dépôt contient la source du site Msaken DNA
+(https://kamelgazzah.github.io/dna/) : ses pages, textes, articles, images,
+dessins, feuilles de style, scripts et outils.
+
+Il est publié pour que le site puisse être servi et lu. Aucune licence n'est
+accordée : sans l'autorisation écrite préalable de l'auteur, il est interdit de
+copier, reproduire, modifier, traduire, publier, diffuser, vendre ou réutiliser
+tout ou partie de son contenu, sous quelque forme que ce soit, hors des cas
+permis par la loi (copie privée, courte citation avec le nom de l'auteur et un
+lien vers la source).
+
+Exceptions :
+- Les pages qui indiquent leurs propres conditions les conservent. Par exemple,
+  l'article « Msaken et les Khorassaniens » peut être partagé et repris à
+  condition de citer la source : le nom de l'auteur, Kamel El Gazzah, et un lien
+  vers la page.
+- Les œuvres de tiers gardent leurs propres licences et droits, notamment
+  js/vendor/minisearch.min.js (licence MIT, ses auteurs), ainsi que les
+  publications, arbres, cartes, logos et sites cités ou liés.
+
+Demandes d'autorisation : par le formulaire de contact du site.
