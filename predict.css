@@ -6,3 +6,10 @@
 .yp-frame.yp-ready { opacity: 1; }
 .yp-privacy, .yp-note { color: var(--muted); font-size: .9rem; margin: 0 0 1rem; }
 .yp-soon { font-weight: 600; }
+/* V0.9.35 compact page: short title, the predictor right below, one line for privacy (share and comments at the bottom) */
+.predict-page .yp-head { text-align: center; padding: .6rem 0 0; max-width: 760px; margin: 0 auto; }
+.predict-page .yp-head h1 { font-size: clamp(1.25rem, 3.2vw, 1.75rem); line-height: 1.25; margin: 0 0 .3rem; }
+.predict-page .yp-head p { margin: 0; color: var(--muted); font-size: .95rem; }
+.predict-page .yp { margin: .7rem 0 .5rem; }
+.predict-page .yp-privacy { font-size: .8rem; text-align: center; margin: 0 0 .8rem; }
+@media (max-width: 560px) { .predict-page .yp-head p { font-size: .88rem; } }
