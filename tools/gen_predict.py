@@ -13,6 +13,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import og_tags  # noqa: E402
+
 LANGS = {
     "en": {
         "title": "Y haplogroup prediction from your STR markers",
@@ -132,6 +135,8 @@ def build(root: Path):
         out = re.sub(r'<main class="wide" id="content">.*?</main>', lambda m: f'<main class="wide predict-page" id="content">{main_html(t, lang)}    </main>', out, count=1, flags=re.S)
         assert "smartdna:content" not in out
         (root / f"predict_{lang}.html").write_text(out, encoding="utf-8", newline="")
+        # the share tags copied from stories_<lang>.html are written again for this page (image img/share/predict_<lang>.jpg)
+        og_tags.process(root / f"predict_{lang}.html")
         print("written", f"predict_{lang}.html")
 
 

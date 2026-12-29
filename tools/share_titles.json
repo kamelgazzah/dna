@@ -12,6 +12,13 @@
     "zh": "马萨肯 DNA"
   },
   "titles": {
+    "predict": {
+      "en": "Predict your <em>Y haplogroup</em> from your STR results",
+      "fr": "Prédisez votre <em>haplogroupe Y</em> à partir de vos STR",
+      "ar": "تنبّأ بـ<em>مجموعتك الفردانية Y</em> انطلاقًا من نتائج STR",
+      "zh": "用您的 STR 结果预测 <em>Y 单倍群</em>",
+      "tr": "STR sonuçlarınızdan <em>Y haplogrubunuzu</em> tahmin edin"
+    },
     "couverture": {
       "en": "From <em>Msaken</em> to the world",
       "fr": "De <em>Msaken</em> au monde",
