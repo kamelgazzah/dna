@@ -47,7 +47,7 @@ python tools/check_links.py .
 python tools/page_dates.py .
 ```
 
-`tools/gen_predict.py` écrit `predict_<langue>.html` (5 langues), la page de prédiction d’haplogroupe à partir des STR (V0.8.119 de SmartDNA) ; en-tête, menu et pied copiés de `stories_<langue>.html` :
+`tools/gen_predict.py` écrit `predict_<langue>.html` (5 langues), la page de prédiction d’haplogroupe à partir des STR (V0.8.119 de SmartDNA) ; en-tête, menu et pied copiés de `stories_<langue>.html`. Depuis la V0.9.29 de SmartDNA, la page affiche dans un cadre la page de prédiction publique de SmartDNA (`js/predict-frame.js`, adresse lue dans `site-config.json`) : le calcul se fait sur le serveur, aucun modèle n’est publié sur le site :
 ```bash
 python tools/gen_predict.py .
 ```
