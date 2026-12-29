@@ -17,7 +17,7 @@ LANGS = {
     "en": {
         "title": "Y haplogroup prediction from your STR markers",
         "desc": "Predict your Y-DNA haplogroup and branch from your Y-STR values (FTDNA order): free, with the Y-SNP tree of your lineage, the probable continuation and an image to save. The whole Y tree, as deep as the available haplotypes allow; J2 with its own model.",
-        "kicker": "SmartDNA prediction",
+        "kicker": "SmartDNA prediction · by Kamel El Gazzah",
         "h1": "Which branch of the Y tree? Predict it from your STR markers",
         "lead": "Paste the Y-STR values of your test. The predictor compares them with the haplotypes of known branches and gives the most precise branch it can reach with confidence, then the probable continuation — a statistical estimate that only a SNP test can confirm.",
         "privacy": "The prediction is computed by the SmartDNA server. With your consent, your values, the prediction, your IP address and the date are recorded to improve the predictor: kept 12 months, deleted on request.",
@@ -32,7 +32,7 @@ LANGS = {
     "fr": {
         "title": "Prédiction de l’haplogroupe Y à partir de vos marqueurs STR",
         "desc": "Prédisez votre haplogroupe ADN-Y et votre branche à partir de vos valeurs Y-STR (ordre FTDNA) : gratuit, avec l’arbre Y-SNP de votre lignée, la suite probable et une image à enregistrer. Tout l’arbre Y, aussi profond que les haplotypes disponibles le permettent ; J2 avec son propre modèle.",
-        "kicker": "Prédiction SmartDNA",
+        "kicker": "Prédiction SmartDNA · par Kamel El Gazzah",
         "h1": "Quelle branche de l’arbre Y ? Prédisez-la à partir de vos STR",
         "lead": "Collez les valeurs Y-STR de votre test. Le prédicteur les compare aux haplotypes des branches connues et donne la branche la plus précise atteinte avec confiance, puis la suite probable — une estimation statistique que seul un test SNP peut confirmer.",
         "privacy": "La prédiction est calculée par le serveur SmartDNA. Avec votre accord, vos valeurs, la prédiction, votre adresse IP et la date sont enregistrées pour améliorer le prédicteur : conservées 12 mois, supprimées sur demande.",
@@ -47,7 +47,7 @@ LANGS = {
     "ar": {
         "title": "التنبؤ بالمجموعة الفردانية Y انطلاقًا من واسمات STR",
         "desc": "تنبّأ بمجموعتك الفردانية على الكروموسوم Y وبفرعك انطلاقًا من قيم Y-STR (ترتيب FTDNA): مجانًا، مع شجرة Y-SNP لسلالتك والتتمة المحتملة وصورة يمكن حفظها. شجرة Y كلها بالعمق الذي تسمح به الأنماط الفردانية المتاحة؛ وJ2 بنموذجه الخاص.",
-        "kicker": "تنبؤ SmartDNA",
+        "kicker": "تنبؤ SmartDNA · من إعداد كمال القزاح",
         "h1": "أيّ فرع من شجرة Y؟ تنبّأ به انطلاقًا من واسمات STR",
         "lead": "الصق قيم Y-STR الخاصة باختبارك. يقارنها المتنبئ بالأنماط الفردانية للفروع المعروفة ويعطي أدق فرع يبلغه بثقة، ثم التتمة المحتملة — وهو تقدير إحصائي لا يؤكده إلا اختبار SNP.",
         "privacy": "يحسب خادم SmartDNA التنبؤ. وبموافقتك تُسجَّل قيمك والتنبؤ وعنوان IP الخاص بك والتاريخ لتحسين المتنبئ: تُحفظ 12 شهرًا وتُحذف عند الطلب.",
@@ -62,7 +62,7 @@ LANGS = {
     "cn": {
         "title": "根据 STR 标记预测 Y 单倍群",
         "desc": "根据您的 Y-STR 数值（FTDNA 顺序）预测 Y-DNA 单倍群和分支：免费，附带您父系的 Y-SNP 树、可能的后续分支以及可保存的图片。覆盖整棵 Y 树，深度以现有单倍型允许为限；J2 有专用模型。",
-        "kicker": "SmartDNA 预测",
+        "kicker": "SmartDNA 预测 · Kamel El Gazzah 制作",
         "h1": "属于 Y 树的哪个分支？用您的 STR 标记来预测",
         "lead": "粘贴您检测结果中的 Y-STR 数值。预测器将其与已知分支的单倍型比较，给出能够可靠到达的最精确分支，再给出可能的后续分支——这是统计估计，只有 SNP 检测才能确认。",
         "privacy": "预测由 SmartDNA 服务器计算。经您同意，您的数值、预测结果、IP 地址和日期会被记录以改进预测器：保存 12 个月，可应要求删除。",
@@ -77,7 +77,7 @@ LANGS = {
     "tur": {
         "title": "STR belirteçlerinizden Y haplogrup tahmini",
         "desc": "Y-STR değerlerinizden (FTDNA sırası) Y-DNA haplogrubunuzu ve dalınızı tahmin edin: ücretsiz, soy hattınızın Y-SNP ağacı, olası devamı ve kaydedilebilir bir görselle. Tüm Y ağacı, mevcut haplotiplerin izin verdiği derinlikte; J2 kendi modeliyle.",
-        "kicker": "SmartDNA tahmini",
+        "kicker": "SmartDNA tahmini · Kamel El Gazzah tarafından",
         "h1": "Y ağacının hangi dalı? STR belirteçlerinizden tahmin edin",
         "lead": "Testinizin Y-STR değerlerini yapıştırın. Tahminci bunları bilinen dalların haplotipleriyle karşılaştırır ve güvenle ulaşabildiği en kesin dalı, ardından olası devamını verir — yalnızca bir SNP testinin doğrulayabileceği istatistiksel bir tahmin.",
         "privacy": "Tahmin SmartDNA sunucusu tarafından hesaplanır. İzninizle değerleriniz, tahmin, IP adresiniz ve tarih tahminciyi geliştirmek için kaydedilir: 12 ay saklanır, istek üzerine silinir.",
