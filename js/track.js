@@ -51,7 +51,36 @@
             return c;
         });
     var excluded = window.siteConfig.then(function (c) { return post(c.api + "/api/visits", data, "cors"); })
-        .then(function (r) { return r.status === 202; }, function () { return false; });
+        .then(function (r) {
+            // V0.9.57 (SmartDNA): an address blocked by SmartDNA (Administration → Sécurité): notice over the page
+            if (r.status === 403) r.json().then(function (j) { if (j && j.code === "blocked") blockedNotice(j.ref); }, function () { });
+            return r.status === 202 || r.status === 403;
+        }, function () { return false; });
+
+    function blockedNotice(ref) {
+        var T = {
+            fr: ["Accès refusé", "Votre adresse a été bloquée pour protéger ce site (trop de requêtes, outil d’attaque ou adresse signalée comme malveillante). S’il s’agit d’une erreur, écrivez à kamelgazzah@gmail.com en indiquant cette référence :"],
+            en: ["Access denied", "Your address has been blocked to protect this site (too many requests, attack tool or address reported as malicious). If this is a mistake, write to kamelgazzah@gmail.com giving this reference:"],
+            ar: ["الدخول مرفوض", "حُظر عنوانك لحماية هذا الموقع (طلبات كثيرة جدًا، أو أداة هجوم، أو عنوان مُبلَّغ عنه كعنوان ضارّ). إن كان ذلك خطأ، اكتب إلى kamelgazzah@gmail.com مع ذكر هذا المرجع:"],
+            zh: ["拒绝访问", "为保护本网站，您的地址已被封禁（请求过多、攻击工具或被报告为恶意的地址）。如属误封，请写信至 kamelgazzah@gmail.com 并提供此参考编号："],
+            tr: ["Erişim reddedildi", "Adresiniz bu siteyi korumak için engellendi (aşırı istek, saldırı aracı veya kötü amaçlı olarak bildirilen adres). Bir hata ise bu referansı belirterek kamelgazzah@gmail.com adresine yazın:"],
+            ru: ["Доступ запрещён", "Ваш адрес заблокирован для защиты сайта (слишком много запросов, инструмент атаки или адрес, отмеченный как вредоносный). Если это ошибка, напишите на kamelgazzah@gmail.com, указав этот номер:"]
+        };
+        var t = T[data.lang] || T.en, d = document.createElement("div");
+        d.setAttribute("role", "alertdialog");
+        d.setAttribute("dir", data.lang === "ar" ? "rtl" : "ltr");
+        d.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:rgba(246,241,234,.97);font:16px/1.6 system-ui,Segoe UI,Tahoma,Arial,sans-serif;color:#14213d;padding:1rem";
+        var box = document.createElement("div");
+        box.style.cssText = "max-width:34rem;padding:2rem;background:#fffdf9;border:1px solid #e4dccd;border-radius:14px;box-shadow:0 10px 30px rgba(20,33,61,.1)";
+        var h = document.createElement("h2"), p = document.createElement("p"), c = document.createElement("code");
+        h.textContent = "403 · " + t[0]; h.style.margin = "0 0 .6rem";
+        p.textContent = t[1];
+        c.textContent = String(ref || "").slice(0, 16); c.dir = "ltr";
+        c.style.cssText = "display:inline-block;padding:.2rem .6rem;border-radius:6px;background:#efe7da";
+        box.appendChild(h); box.appendChild(p); box.appendChild(c); d.appendChild(box);
+        (document.body || document.documentElement).appendChild(d);
+        document.documentElement.style.overflow = "hidden";
+    }
 
     // 2. Google Sheet (transition), after the API answered: the IP is fetched from ipify
     if (SHEETS_ENDPOINT) {
