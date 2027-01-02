@@ -19,7 +19,7 @@ import og_tags  # noqa: E402
 LANGS = {
     "en": {
         "title": "Family names of Msaken",
-        "desc": "Family names of Msaken (Tunisia): search a name in Arabic or in Latin letters and see its card — qsar, ways of writing it, associated names, estimated number and frequency, notable people and links.",
+        "desc": "Family names of Msaken (Tunisia): search a name in Arabic or Latin letters and see its card — qsar, spellings, related names, estimated number, notable people.",
         "kicker": "Msaken DNA",
         "h1": "The family names of Msaken",
         "lead": "Type a family name in Arabic or in Latin letters, in any of its usual spellings: its card gives the qsar, the ways of writing it, the associated names, an estimate of its number in Msaken, notable people and links.",
@@ -38,7 +38,7 @@ LANGS = {
     },
     "fr": {
         "title": "Noms de famille de Msaken",
-        "desc": "Noms de famille de Msaken (Tunisie) : cherchez un nom en arabe ou en lettres latines et consultez sa fiche — qsar, écritures, noms associés, nombre et fréquence estimés, personnalités et liens.",
+        "desc": "Noms de famille de Msaken (Tunisie) : cherchez un nom en arabe ou en lettres latines et voyez sa fiche — qsar, écritures, noms associés, nombre estimé.",
         "kicker": "Msaken DNA",
         "h1": "Les noms de famille de Msaken",
         "lead": "Tapez un nom de famille en arabe ou en lettres latines, dans l’une de ses écritures habituelles : sa fiche donne le qsar, les écritures, les noms associés, une estimation de son nombre à Msaken, des personnalités et des liens.",
@@ -95,7 +95,7 @@ LANGS = {
     },
     "tur": {
         "title": "Msaken’in soyadları",
-        "desc": "Msaken’in (Tunus) soyadları: bir soyadını Arap ya da Latin harfleriyle arayın ve kartını görün — qsar, yazılışlar, ilişkili adlar, tahmini sayı ve sıklık, tanınmış kişiler ve bağlantılar.",
+        "desc": "Msaken’in (Tunus) soyadları: bir soyadını Arap ya da Latin harfleriyle arayın ve kartını görün — qsar, yazılışlar, ilişkili adlar, tahmini sayı.",
         "kicker": "Msaken DNA",
         "h1": "Msaken’in soyadları",
         "lead": "Bir soyadını Arap ya da Latin harfleriyle, olağan yazılışlarından biriyle yazın: kartı qsar’ı, yazılışları, ilişkili adları, Msaken’deki sayısının tahminini, tanınmış kişileri ve bağlantıları verir.",

@@ -20,7 +20,7 @@ LANGS = {
     "en": {
         "short": "Paste your Y-STR values: the most precise branch reached with confidence, its lineage on the Y-SNP tree and how to confirm it.",
         "title": "Y haplogroup prediction from your STR markers",
-        "desc": "Predict your Y-DNA haplogroup and branch from your Y-STR values (FTDNA order): free, with the Y-SNP tree of your lineage, the probable continuation and an image to save. The whole Y tree, as deep as the available haplotypes allow; J2 with its own model.",
+        "desc": "Predict your Y-DNA haplogroup and branch from your Y-STR values (FTDNA order): free, with the Y-SNP tree of your lineage and the SNPs to test next.",
         "kicker": "SmartDNA prediction · by Kamel El Gazzah",
         "h1": "Which branch of the Y tree? Predict it from your STR markers",
         "lead": "Paste the Y-STR values of your test. The predictor compares them with the haplotypes of known branches and gives the most precise branch it can reach with confidence, then the probable continuation — a statistical estimate that only a SNP test can confirm.",
@@ -36,7 +36,7 @@ LANGS = {
     "fr": {
         "short": "Collez vos valeurs Y-STR : la branche la plus précise atteinte avec confiance, sa lignée sur l’arbre Y-SNP et comment la confirmer.",
         "title": "Prédiction de l’haplogroupe Y à partir de vos marqueurs STR",
-        "desc": "Prédisez votre haplogroupe ADN-Y et votre branche à partir de vos valeurs Y-STR (ordre FTDNA) : gratuit, avec l’arbre Y-SNP de votre lignée, la suite probable et une image à enregistrer. Tout l’arbre Y, aussi profond que les haplotypes disponibles le permettent ; J2 avec son propre modèle.",
+        "desc": "Prédisez votre haplogroupe ADN-Y et votre branche à partir de vos valeurs Y-STR (ordre FTDNA) : gratuit, avec l’arbre Y-SNP de votre lignée et les SNP à tester.",
         "kicker": "Prédiction SmartDNA · par Kamel El Gazzah",
         "h1": "Quelle branche de l’arbre Y ? Prédisez-la à partir de vos STR",
         "lead": "Collez les valeurs Y-STR de votre test. Le prédicteur les compare aux haplotypes des branches connues et donne la branche la plus précise atteinte avec confiance, puis la suite probable — une estimation statistique que seul un test SNP peut confirmer.",
@@ -52,7 +52,7 @@ LANGS = {
     "ar": {
         "short": "الصق قيم Y-STR الخاصة بك: أدق فرع يُبلَغ بثقة، وسلالته على شجرة Y-SNP، وكيف تؤكّده.",
         "title": "التنبؤ بالمجموعة الفردانية Y انطلاقًا من واسمات STR",
-        "desc": "تنبّأ بمجموعتك الفردانية على الكروموسوم Y وبفرعك انطلاقًا من قيم Y-STR (ترتيب FTDNA): مجانًا، مع شجرة Y-SNP لسلالتك والتتمة المحتملة وصورة يمكن حفظها. شجرة Y كلها بالعمق الذي تسمح به الأنماط الفردانية المتاحة؛ وJ2 بنموذجه الخاص.",
+        "desc": "تنبّأ بمجموعتك الفردانية على الكروموسوم Y وبفرعك انطلاقًا من قيم Y-STR (ترتيب FTDNA): مجانًا، مع شجرة Y-SNP لسلالتك وطفرات SNP المقترح اختبارها.",
         "kicker": "تنبؤ SmartDNA · من إعداد كمال القزاح",
         "h1": "أيّ فرع من شجرة Y؟ تنبّأ به انطلاقًا من واسمات STR",
         "lead": "الصق قيم Y-STR الخاصة باختبارك. يقارنها المتنبئ بالأنماط الفردانية للفروع المعروفة ويعطي أدق فرع يبلغه بثقة، ثم التتمة المحتملة — وهو تقدير إحصائي لا يؤكده إلا اختبار SNP.",
@@ -84,7 +84,7 @@ LANGS = {
     "tur": {
         "short": "Y-STR değerlerinizi yapıştırın: güvenle ulaşılan en kesin dal, Y-SNP ağacındaki soyu ve nasıl doğrulanacağı.",
         "title": "STR belirteçlerinizden Y haplogrup tahmini",
-        "desc": "Y-STR değerlerinizden (FTDNA sırası) Y-DNA haplogrubunuzu ve dalınızı tahmin edin: ücretsiz, soy hattınızın Y-SNP ağacı, olası devamı ve kaydedilebilir bir görselle. Tüm Y ağacı, mevcut haplotiplerin izin verdiği derinlikte; J2 kendi modeliyle.",
+        "desc": "Y-STR değerlerinizden (FTDNA sırası) Y-DNA haplogrubunuzu ve dalınızı tahmin edin: ücretsiz, soy hattınızın Y-SNP ağacı ve test edilecek SNP’lerle.",
         "kicker": "SmartDNA tahmini · Kamel El Gazzah tarafından",
         "h1": "Y ağacının hangi dalı? STR belirteçlerinizden tahmin edin",
         "lead": "Testinizin Y-STR değerlerini yapıştırın. Tahminci bunları bilinen dalların haplotipleriyle karşılaştırır ve güvenle ulaşabildiği en kesin dalı, ardından olası devamını verir — yalnızca bir SNP testinin doğrulayabileceği istatistiksel bir tahmin.",

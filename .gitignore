@@ -4,3 +4,5 @@ test.html
 version.json
 # Dates of the pages: written by the GitHub Action (python tools/page_dates.py . locally)
 pages.json
+# Sitemap: written by the GitHub Action with the dates of pages.json (python tools/seo_build.py . locally)
+sitemap.xml

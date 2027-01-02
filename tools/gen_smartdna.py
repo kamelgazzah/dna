@@ -46,7 +46,7 @@ LANGS = {
     },
     "fr": {
         "title": "SmartDNA — l’espace des membres",
-        "desc": "SmartDNA, le site dynamique du projet ADN de Msaken : arbre Y-SNP et branches, prédiction à partir de vos marqueurs STR, arbres généalogiques, carte des lignées. Compte gratuit.",
+        "desc": "SmartDNA, le site dynamique du projet ADN de Msaken : arbre Y-SNP, prédiction par vos marqueurs STR, arbres généalogiques, carte des lignées. Compte gratuit.",
         "kicker": "Espace des membres",
         "h1": "SmartDNA : allez plus loin avec votre ADN et votre famille",
         "lead": "Ce site public raconte. SmartDNA, son compagnon dynamique, permet de chercher, comparer et contribuer : l’arbre ADN-Y des lignées de Msaken, les arbres généalogiques et les outils qui les relient.",

@@ -101,6 +101,7 @@ html[lang="cn"] :is(h1, h2, h3, h4) { font-family: var(--font-serif), var(--font
 
 h1 { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.2rem); }
 h2 { font-size: clamp(1.45rem, 1.1rem + 1.3vw, 2rem); margin-top: 2.2em; }
+h2.article-title { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.2rem); margin-top: 2.6em; }   /* second article of a page: looks like a title, h2 for search engines (one h1 per page) */
 h3 { font-size: 1.2rem; }
 p { margin: 0 0 1.15em; }
 strong { color: var(--ink); font-weight: 650; }
@@ -494,7 +495,7 @@ body > footer.home-footer {
 html[dir="rtl"] .dialog-close { margin: .75rem 0 0 .75rem; }
 .dialog-close:hover { border-color: var(--gold); }
 .dialog-head { display: grid; grid-template-columns: 120px 1fr; gap: 1.4rem; align-items: start; }
-.dialog-head img { width: 120px; border-radius: 16px; background: var(--ink-3); padding: .6rem; box-shadow: var(--shadow); }
+.dialog-head img { width: 120px; height: auto; border-radius: 16px; background: var(--ink-3); padding: .6rem; box-shadow: var(--shadow); }
 .dialog-head h2 { margin: 0 0 .6rem; }
 .dialog-head p { font-size: 1.02rem; line-height: 1.75; }
 .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: .4rem 0 0; padding: 0; list-style: none; }
@@ -620,7 +621,7 @@ body > main:not(.home) > h1:first-child::before {
   background: linear-gradient(90deg, var(--teal), var(--gold));
 }
 article h2 { position: relative; }
-article img { margin: 1.5rem 0 2rem; border-radius: var(--radius-sm); box-shadow: var(--shadow); width: 100%; }
+article img { margin: 1.5rem 0 2rem; border-radius: var(--radius-sm); box-shadow: var(--shadow); width: 100%; height: auto; }
 article ul, article ol { padding-inline-start: 1.3rem; }
 article li { margin-bottom: .4rem; }
 article > footer {

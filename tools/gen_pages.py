@@ -419,14 +419,4 @@ for sfx, lang, d_ in LANGS:
     print("generated", url("privacy", sfx))
 
 
-# 3) sitemap
-fams = [("index", "1.0"), ("intro", "0.8"), ("search", "0.8"), ("salar", "0.8"),
-        ("ijbic_paper_msaken", "0.8"), ("j_l192", "0.7"), ("jl192_map", "0.6"), ("privacy", "0.3")]
-entries = []
-for fam, prio in fams:
-    for sx, _, _ in LANGS:
-        u = url(fam, sx)
-        if (ROOT / u).exists():
-            entries.append(f"  <url>\n    <loc>{BASE}{u}</loc>\n    <lastmod>2026-12-05</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{prio}</priority>\n  </url>")
-(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(entries) + "\n</urlset>\n", encoding="utf-8", newline="\n")
-print("sitemap", len(entries), "urls")
+# 3) sitemap: no longer written here; tools/seo_build.py writes it at each deploy (GitHub Action), with the real dates
