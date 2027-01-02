@@ -1,5 +1,6 @@
 /* Minimal visit tracker. See tracking/README.md
-   Logged per page view: date, time (server side), IP, page, title, language, referrer.
+   Logged per page view: date, time (server side), IP, page, title, language, referrer; since V0.9.92 (SmartDNA), in the
+   own API only: browser (user-agent, read by the server), time zone, rounded screen size, time spent on the page.
    Sent to the site's own API (https://ydna.onrender.com, PostgreSQL) and, during the
    transition, also to the Google Sheet (Apps Script). Set SHEETS_ENDPOINT to "" to stop it.
    Opt-out: open any page with ?notrack (undo with ?track); SmartDNA can also exclude the owner's IP addresses. */
@@ -50,12 +51,30 @@
             if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) c.api = String(c.localApi || "http://localhost:3001").replace(/\/+$/, "");
             return c;
         });
-    var excluded = window.siteConfig.then(function (c) { return post(c.api + "/api/visits", data, "cors"); })
+    // V0.9.92 (SmartDNA): to tell robots from people, only to the own API (not to the Google Sheet): time zone, screen size
+    // rounded to 10 pixels, a random id of this view; the time spent on the page is sent when the page is left. No cookie.
+    var vid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36), t0 = Date.now(), extra = { vid: vid };
+    try { extra.tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { }
+    try { extra.scr = (Math.round(screen.width / 10) * 10) + "x" + (Math.round(screen.height / 10) * 10); } catch (e) { }
+    var full = {}; for (var k in data) full[k] = data[k]; for (var k2 in extra) full[k2] = extra[k2];
+    var excluded = window.siteConfig.then(function (c) { return post(c.api + "/api/visits", full, "cors"); })
         .then(function (r) {
             // V0.9.57 (SmartDNA): an address blocked by SmartDNA (Administration → Sécurité): notice over the page
             if (r.status === 403) r.json().then(function (j) { if (j && j.code === "blocked") blockedNotice(j.ref); }, function () { });
             return r.status === 202 || r.status === 403;
         }, function () { return false; });
+
+    var durSent = false;
+    function sendDuration() {
+        if (durSent) return; durSent = true;
+        window.siteConfig.then(function (c) {
+            var body = JSON.stringify({ vid: vid, dur: Math.round((Date.now() - t0) / 1000) });
+            try { if (navigator.sendBeacon && navigator.sendBeacon(c.api + "/api/visits/dur", body)) return; } catch (e) { }
+            post(c.api + "/api/visits/dur", { vid: vid, dur: Math.round((Date.now() - t0) / 1000) });
+        });
+    }
+    window.addEventListener("pagehide", sendDuration);
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") sendDuration(); });
 
     function blockedNotice(ref) {
         var T = {
